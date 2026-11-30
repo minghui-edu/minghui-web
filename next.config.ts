@@ -37,6 +37,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Vercel 圖片優化額度用完會回 402（破圖）。Sanity CDN 本身已依 urlFor 的寬高裁切，直接用原網址。
+    unoptimized: true,
     remotePatterns: [
       { protocol: 'https', hostname: 'cdn.sanity.io' },
       { protocol: 'https', hostname: 'img.youtube.com' },
