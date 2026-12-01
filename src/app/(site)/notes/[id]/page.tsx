@@ -20,6 +20,8 @@ type SanityNote = {
   slug: { current: string };
   cover?: { asset: { _ref: string } };
   subject?: string;
+  tagline?: string;
+  trialKeyword?: string;
   level?: string;
   author?: string;
   pages?: number;
@@ -47,14 +49,14 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
-  const note: Pick<SanityNote, 'title' | 'description' | 'targetAudience'> | null = await sanityClient.fetch(
-    `*[_type == "note" && slug.current == $slug][0]{ title, description, targetAudience }`,
+  const note: Pick<SanityNote, 'title' | 'description' | 'targetAudience' | 'tagline'> | null = await sanityClient.fetch(
+    `*[_type == "note" && slug.current == $slug][0]{ title, description, targetAudience, tagline }`,
     { slug: id }
   );
   if (!note) return {};
   return {
     title: `${note.title} — 高分筆記`,
-    description: (note.targetAudience ?? note.description)?.slice(0, 100),
+    description: (note.tagline ? `${note.tagline}。` : '') + ((note.targetAudience ?? note.description)?.replace(/[・\n]+/g, ' ').slice(0, 90) ?? ''),
     alternates: { canonical: `https://www.minghuiedu.com/notes/${id}` },
   };
 }
@@ -66,7 +68,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
   const note: SanityNote | null = await sanityClient.fetch(
     `*[_type == "note" && slug.current == $slug][0]{
-      _id, title, slug, cover, subject, level, author, pages,
+      _id, title, slug, cover, subject, tagline, trialKeyword, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
       contents, includes, tags, purchaseUrl, previewImages
     }`,
@@ -134,12 +136,12 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
             <div className="flex gap-6 items-start flex-1 min-w-0">
               {/* Cover thumbnail */}
               <div
-                className="hidden sm:block relative shrink-0 overflow-hidden"
-                style={{ width: '80px', height: '80px', border: '2px solid rgba(232,144,39,0.4)' }}
+                className="relative shrink-0 overflow-hidden w-28 h-28 md:w-56 md:h-56"
+                style={{ border: '2px solid rgba(232,144,39,0.4)' }}
               >
                 {note.cover ? (
                   <Image
-                    src={urlFor(note.cover).width(160).height(160).fit('crop').url()}
+                    src={urlFor(note.cover).width(480).height(480).fit('crop').url()}
                     alt={note.title}
                     fill
                     className="object-cover"
@@ -178,9 +180,12 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 >
                   {note.title}
                 </h1>
+                {note.tagline && (
+                  <p className="text-base mb-2" style={{ color: 'var(--accent-light)' }}>{note.tagline}</p>
+                )}
                 {(note.author || note.pages) && (
                   <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.45)' }}>
-                    {[note.author, note.pages ? `${note.pages} 頁` : null].filter(Boolean).join(' · ')}
+                    {[note.author, note.pages ? `PDF 電子檔 ${note.pages} 頁` : null, '可自行列印'].filter(Boolean).join(' · ')}
                   </p>
                 )}
                 {note.tags && note.tags.length > 0 && (
@@ -216,6 +221,23 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <ShoppingCart aria-hidden="true" size={17} />
                 立即購買
               </a>
+              {note.trialKeyword && (
+                <a
+                  href="https://lin.ee/6uAXvJu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="line_click"
+                  data-cta-location="hero_trial"
+                  data-item-name={note.title}
+                  className="inline-flex flex-col items-start md:items-end text-sm font-semibold"
+                  style={{ color: '#FFFFFF' }}
+                >
+                  <span className="underline underline-offset-4">先免費試讀</span>
+                  <span className="text-xs font-normal mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>
+                    加官方 LINE，輸入「{note.trialKeyword}」
+                  </span>
+                </a>
+              )}
             </div>
           </div>
 
@@ -253,7 +275,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(11,10,63,0.06)' }}>
                         <Users aria-hidden="true" size={18} style={{ color: 'var(--navy)' }} />
                       </div>
-                      <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>誰必須買</h2>
+                      <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>適合誰</h2>
                     </div>
                     <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.targetAudience}</p>
                   </div>
