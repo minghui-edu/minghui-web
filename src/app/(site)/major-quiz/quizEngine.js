@@ -1,5 +1,6 @@
 // 科系羅盤測驗引擎（由 build_site.py 從科系羅盤上線版自動產生，請勿手改）
 // 2026-11-26 在官網直接修改（分享按鈕、喜歡的科目、計分放緩、兩個方向說明、分享碼 v2），請一併改回 build_site.py 的來源
+// 2026-12-02 在官網直接修改（完整報告付費入口：reportURL、完整報告區塊、LINE 卡片），請一併改回 build_site.py 的來源
 /* eslint-disable */
 export function mountQuiz(app){
 const byId=id=>app.querySelector('#'+CSS.escape(id));
@@ -1794,8 +1795,8 @@ function nextSteps(r){
   if(top3.includes("外語學群")||(scores&&scores.英!==null&&scores.英>=STD.英[1]))
     out.push({key:"overseas",eyebrow:"海外名校遊學",title:"親自走進國外大學看看",
       desc:"參訪名校、和當地留學生交流，提早想像在國外讀書的樣子。",btn:"看遊學行程",href:SITE+"/overseas"});
-  out.push({key:"line",eyebrow:"完整報告",title:"推出時第一時間通知你",
-    desc:"加入明慧教育官方 LINE，完整報告上線、營隊開放報名時會通知你，也可以直接留言問升學問題。",btn:"加入官方 LINE",href:LINE_URL,ext:true});
+  out.push({key:"line",eyebrow:"完整報告",title:"把結果展開成你的專屬報告",
+    desc:"18 學群排序、19 面向分布、補哪一科最划算，以及前三學群全部校系的落點。按下按鈕會開啟明慧 LINE，自動帶入你的測驗結果。",btn:"取得完整報告",href:sharedView?LINE_URL:reportURL(),ext:true,cta:"report"});
   return out;
 }
 function nextHTML(r){
@@ -1806,7 +1807,7 @@ function nextHTML(r){
           <p class="next-eyebrow">${x.eyebrow}</p>
           <h3>${x.title}</h3>
           <p class="next-desc">${x.desc}</p>
-          <a class="btn${x.key==="line"?"":" ghost"}" href="${x.href}" data-cta="${x.key}"${x.ext?' target="_blank" rel="noopener noreferrer"':""}>${x.btn}</a>
+          <a class="btn${x.key==="line"?"":" ghost"}" href="${x.href}" data-cta="${x.cta||x.key}"${x.ext?' target="_blank" rel="noopener noreferrer"':""}>${x.btn}</a>
         </article>`).join("")}
       </div>
     </section>`;
@@ -1818,6 +1819,12 @@ function encodeShare(){
   const parts=[SHARE_V,"s"+s0.strong.join("-"),"w"+s0.weak.join("-"),"l"+(s0.like||[]).join("-"),"q"+answers.slice(1).map(x=>x.i+"x"+x.a).join("-")];
   if(follow&&followDone(follow.g)) parts.push("f"+follow.ans.join("-"));
   return parts.join(".");
+}
+/* 完整報告：開啟明慧 LINE 並帶入分享碼（付款與交付在 LINE 由真人處理） */
+const LINE_OA="@minghuiedu";
+function reportURL(){
+  const msg="我想取得科系羅盤完整報告\n分享碼："+encodeShare()+"\n（付款後請再傳模擬考級分與 Email）";
+  return "https://line.me/R/oaMessage/"+encodeURIComponent(LINE_OA)+"/?"+encodeURIComponent(msg);
 }
 function decodeShare(code){
   const p=code.split(".");
@@ -1936,15 +1943,18 @@ function renderResult(){
     ${nextHTML(r)}
 
     <section class="paid${fresh?" reveal":""}" aria-label="完整報告">
-      <h2>完整報告（即將推出）</h2>
+      <h2>完整報告</h2>
+      <p class="muted">依你的作答和模擬考級分產生的專屬 PDF，約 25 頁，有圖表也有可以直接照做的建議。</p>
       <ul>
-        <li>18 個學群完整排序，以及你在 19 個面向上的分布圖</li>
-        <li>前三學群全臺所有校系的落點，以及每一關篩選差幾級分</li>
-        <li>近三年門檻與五標的變化，以及第二階段的準備建議</li>
-        <li>依推薦科系整理的學習歷程與自主學習方向</li>
-        <li>可加購一對一諮詢，由就讀該系的學長姐說明</li>
+        <li>18 個學群完整排序，以及你在 19 個面向上的雷達圖</li>
+        <li>補哪一科最划算：每科多 1、2 級分，會多出幾個可以拚的校系</li>
+        <li>最接近的目標校系：只差一點的校系，以及卡在哪一關</li>
+        <li>前三學群全部校系的落點與篩選門檻</li>
+        <li>每個學群在學什麼、自主學習與學習歷程方向、第二階段常見準備</li>
       </ul>
-      <p class="note">完整報告還在準備中，推出後會在這裡開放。</p>
+      ${sharedView?'<p class="note">這是朋友的結果。想要自己的完整報告，請先做一次測驗。</p>'
+        :`<a class="btn" href="${reportURL()}" target="_blank" rel="noopener noreferrer" data-cta="report">取得完整報告</a>
+      <p class="note">按下後會開啟明慧教育官方 LINE，訊息已帶入你的測驗結果，送出即可。付款與交付方式會在 LINE 說明；有填模擬考級分，報告的落點分析會更完整。</p>`}
     </section>
 
     <details class="algo${fresh?" reveal":""}">
