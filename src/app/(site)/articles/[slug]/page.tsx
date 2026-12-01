@@ -46,6 +46,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   };
 }
 
+/** 表格儲存格是純文字：把其中的 [文字](網址) 與 **粗體** 轉成連結和粗體 */
+function CellText({ text }: { text: string }) {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g).filter(Boolean);
+  return (
+    <>
+      {parts.map((part, i) => {
+        const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+        if (link) {
+          const [, label, href] = link;
+          return href.startsWith('/')
+            ? <Link key={i} href={href}>{label}</Link>
+            : <a key={i} href={href} target="_blank" rel="noopener noreferrer">{label}</a>;
+        }
+        const bold = part.match(/^\*\*([^*]+)\*\*$/);
+        return bold ? <strong key={i}>{bold[1]}</strong> : <span key={i}>{part}</span>;
+      })}
+    </>
+  );
+}
+
 const bodyComponents: PortableTextComponents = {
   types: {
     image: ({ value }) => (
@@ -66,9 +86,9 @@ const bodyComponents: PortableTextComponents = {
       return (
         <div className="article-table">
           <table>
-            {head && <thead><tr>{head.cells?.map((cell, i) => <th key={i} scope="col">{cell}</th>)}</tr></thead>}
+            {head && <thead><tr>{head.cells?.map((cell, i) => <th key={i} scope="col"><CellText text={cell} /></th>)}</tr></thead>}
             <tbody>
-              {rows.map((row, r) => <tr key={r}>{row.cells?.map((cell, i) => <td key={i}>{cell}</td>)}</tr>)}
+              {rows.map((row, r) => <tr key={r}>{row.cells?.map((cell, i) => <td key={i}><CellText text={cell} /></td>)}</tr>)}
             </tbody>
           </table>
         </div>
