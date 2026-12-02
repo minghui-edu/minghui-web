@@ -1,13 +1,13 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
-import { ShieldCheck, Banknote, GraduationCap, ClipboardList, UserCheck, MessageCircle, Handshake } from 'lucide-react';
+import { ShieldCheck, Banknote, GraduationCap, ClipboardList, UserCheck, MessageCircle, Handshake, FileText } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import FaqSection from '@/components/ui/FaqSection';
 import { sanityClient } from '@/lib/sanity/client';
 import TutorGrid from './TutorGrid';
 import RequestBox from './RequestBox';
 import CaseBoard, { type TutorCase } from './CaseBoard';
-import { TEACHER_FORM } from './lineLink';
+import { PARENT_FORM, TEACHER_FORM } from './lineLink';
 
 export const revalidate = 60;
 
@@ -191,6 +191,19 @@ export default async function TutorPage() {
               <MessageCircle aria-hidden="true" size={20} />
               LINE 預約免費媒合諮詢
             </a>
+            <a
+              href={PARENT_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="tutor_request_form_click"
+              data-cta-location="hero"
+              data-item-name="家長需求表"
+              className="inline-flex items-center gap-2 px-8 py-4 font-semibold text-base"
+              style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+            >
+              <FileText aria-hidden="true" size={20} />
+              家長填需求表
+            </a>
             <a href="#tutors" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
               家長：先看精選師資
             </a>
@@ -284,9 +297,9 @@ export default async function TutorPage() {
                   className="p-7 bg-white flex flex-col gap-4"
                   style={{ border: '1px solid var(--border)', borderTop: `3px solid ${tc.color}` }}
                 >
-                  <div className="flex items-center justify-between">
+                  <div className="flex flex-col items-start gap-2">
                     <span
-                      className="text-sm font-display font-bold px-3 py-1"
+                      className="text-sm font-display font-bold px-3 py-1 whitespace-nowrap"
                       style={{ background: tc.bg, color: tc.color, border: `1px solid ${tc.border}` }}
                     >
                       {name}
@@ -393,7 +406,20 @@ export default async function TutorPage() {
 
       {/* 手機版底部固定：家長預約 */}
       <div className="h-16 md:hidden" aria-hidden="true" />
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white" style={{ borderTop: '1px solid var(--border)', boxShadow: '0 -4px 16px rgba(11,10,63,0.08)' }}>
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white flex gap-2" style={{ borderTop: '1px solid var(--border)', boxShadow: '0 -4px 16px rgba(11,10,63,0.08)' }}>
+        <a
+          href={PARENT_FORM}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="tutor_request_form_click"
+          data-cta-location="sticky_bottom"
+          data-item-name="家長需求表"
+          className="flex items-center justify-center gap-2 flex-1 py-3 font-semibold text-sm"
+          style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+        >
+          <FileText aria-hidden="true" size={18} />
+          填需求表
+        </a>
         <a
           href="https://lin.ee/6uAXvJu"
           target="_blank"
@@ -402,11 +428,11 @@ export default async function TutorPage() {
           data-cta-location="sticky_bottom"
           data-item-name="家教媒合諮詢"
           data-item-category="tutor"
-          className="flex items-center justify-center gap-2 w-full py-3 font-semibold text-sm"
+          className="flex items-center justify-center gap-2 flex-1 py-3 font-semibold text-sm"
           style={{ background: '#00B900', color: '#FFFFFF' }}
         >
           <MessageCircle aria-hidden="true" size={18} />
-          LINE 預約免費媒合諮詢
+          LINE 諮詢
         </a>
       </div>
     </div>
