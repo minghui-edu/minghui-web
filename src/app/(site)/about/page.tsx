@@ -86,7 +86,7 @@ const timeline: {
     desc: '教育文章廣獲各大媒體轉發，包含 1111大學網等平台，持續擴大社會影響力。',
   },
   {
-    period: '明慧啟航',
+    period: '明慧教育啟航',
     year: '2025',
     items: [
       '正式成立明慧教育有限公司',
@@ -155,7 +155,13 @@ const organizationSchema = {
   '@type': 'Organization',
   '@id': 'https://www.minghuiedu.com/#organization',
   name: '明慧教育',
-  alternateName: 'MingHui Education',
+  alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
+  sameAs: [
+    'https://www.facebook.com/delc2022',
+    'https://www.instagram.com/delc_2022',
+    'https://www.youtube.com/@gotontu4507',
+    'https://lin.ee/6uAXvJu',
+  ],
   url: 'https://www.minghuiedu.com',
   logo: {
     '@type': 'ImageObject',

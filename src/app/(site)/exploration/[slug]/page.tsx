@@ -252,7 +252,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
                 ← 返回活動列表
               </Link>
             </div>
-            <SectionLabel light>{activity.category ?? '科系探索營隊'}</SectionLabel>
+            <SectionLabel light>明慧教育主辦・{activity.category ?? '科系探索營隊'}</SectionLabel>
             <div className="flex flex-wrap items-center gap-3 mb-4">
               {activity.status && (
                 <span

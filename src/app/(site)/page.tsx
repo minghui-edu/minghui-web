@@ -155,7 +155,7 @@ const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
   name: '明慧教育',
-  alternateName: 'Minghui Education',
+  alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
   url: 'https://www.minghuiedu.com',
   logo: 'https://www.minghuiedu.com/logo.svg',
   description: '明慧教育提供科系探索營隊、海外名校遊學、專業家教媒合、高分筆記與論文顧問服務，幫助學生找到未來的方向。',
@@ -173,6 +173,7 @@ const organizationSchema = {
     'https://www.facebook.com/delc2022',
     'https://www.instagram.com/delc_2022',
     'https://www.youtube.com/@gotontu4507',
+    'https://lin.ee/6uAXvJu',
   ],
   contactPoint: {
     '@type': 'ContactPoint',
@@ -408,7 +409,7 @@ export default async function HomePage() {
               </h2>
             </div>
             <Link href="/about" className="about-link hidden sm:inline-flex items-center gap-1 text-sm font-medium shrink-0">
-              關於明慧 <ChevronRight aria-hidden="true" size={14} />
+              關於明慧教育 <ChevronRight aria-hidden="true" size={14} />
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

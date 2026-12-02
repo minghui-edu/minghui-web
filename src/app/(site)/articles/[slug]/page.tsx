@@ -105,6 +105,28 @@ const bodyComponents: PortableTextComponents = {
   },
 };
 
+const FOUNDER_SAME_AS = ['https://www.youtube.com/@gotontu4507'];
+
+/* 文末「常見問題」：## 常見問題 之後，每個 ### 是問題，到下一個標題前的段落是答案 */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function extractFaq(body: any[]): { q: string; a: string }[] {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const text = (b: any) => (b?.children ?? []).map((c: any) => c?.text ?? '').join('').trim();
+  const out: { q: string; a: string }[] = [];
+  let inFaq = false;
+  let cur: { q: string; a: string[] } | null = null;
+  const flush = () => { if (cur && cur.a.length) out.push({ q: cur.q, a: cur.a.join(' ') }); cur = null; };
+  for (const b of body ?? []) {
+    if (b?._type !== 'block') { continue; }
+    if (b.style === 'h2') { flush(); inFaq = /常見問題/.test(text(b)); continue; }
+    if (!inFaq) continue;
+    if (b.style === 'h3') { flush(); cur = { q: text(b), a: [] }; continue; }
+    if (cur && text(b)) cur.a.push(text(b));
+  }
+  flush();
+  return out;
+}
+
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = await getArticle(slug);
@@ -118,6 +140,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const url = `${BASE_URL}/articles/${slug}`;
   const modified = article.updatedAt ?? article.publishedAt;
   const authorUrl = article.author?.id ? `/tutor/${article.author.id}` : undefined;
+  const faq = extractFaq(article.body);
 
   const schemas = [
     {
@@ -128,7 +151,13 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       image: urlFor(article.cover).width(1200).height(630).fit('crop').url(),
       datePublished: article.publishedAt,
       dateModified: modified,
-      author: { '@type': 'Person', name: article.author?.name, ...(authorUrl && { url: `${BASE_URL}${authorUrl}` }) },
+      author: {
+        '@type': 'Person',
+        name: article.author?.name,
+        ...(article.author?.title && { description: article.author.title }),
+        ...(authorUrl && { url: `${BASE_URL}${authorUrl}` }),
+        ...(article.author?.name === '賴森奎' && { sameAs: FOUNDER_SAME_AS }),
+      },
       publisher: { '@type': 'Organization', name: '明慧教育', url: BASE_URL },
       mainEntityOfPage: url,
     },
@@ -141,6 +170,11 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         { '@type': 'ListItem', position: 3, name: article.title, item: url },
       ],
     },
+    ...(faq.length > 0 ? [{
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    }] : []),
   ];
 
   return (

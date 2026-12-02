@@ -1847,7 +1847,7 @@ function nextSteps(r){
     out.push({key:"overseas",eyebrow:"海外名校遊學",title:"親自走進國外大學看看",
       desc:"參訪名校、和當地留學生交流，提早想像在國外讀書的樣子。",btn:"看遊學行程",href:SITE+"/overseas"});
   out.push({key:"line",eyebrow:"完整報告",title:"把結果展開成你的專屬報告",
-    desc:"18 學群排序、19 面向分布、補哪一科最划算，以及前三學群全部校系的落點。付費報告，原價 399，LINE 好友價 299。加入明慧官方 LINE，傳「科系報告」就能領取。",btn:"加入官方 LINE 領取報告",href:sharedView?LINE_URL:reportURL(),ext:true,cta:"report"});
+    desc:"18 學群排序、19 面向分布、補哪一科最划算，以及前三學群全部校系的落點。付費報告，原價 399，LINE 好友價 299。加入明慧教育官方 LINE，傳「科系報告」就能領取。",btn:"加入官方 LINE 領取報告",href:sharedView?LINE_URL:reportURL(),ext:true,cta:"report"});
   return out;
 }
 function nextHTML(r){
@@ -2010,7 +2010,7 @@ function renderResult(){
         <li>每個學群在學什麼、自主學習與學習歷程方向、第二階段常見準備</li>
       </ul>
       ${sharedView?'<p class="note">這是朋友的結果。想要自己的完整報告，請先做一次測驗。</p>'
-        :`<p><b>完整報告原價 399，LINE 好友首發價 299。</b>按下按鈕加入明慧官方 LINE，傳「科系報告」，再附上各科模擬考級分（沒有就填「無」）和這次的測驗分享連結。有級分，落點和補科分析才算得出來。</p>
+        :`<p><b>完整報告原價 399，LINE 好友首發價 299。</b>按下按鈕加入明慧教育官方 LINE，傳「科系報告」，再附上各科模擬考級分（沒有就填「無」）和這次的測驗分享連結。有級分，落點和補科分析才算得出來。</p>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <a class="btn" href="${reportURL()}" target="_blank" rel="noopener noreferrer" data-cta="report">加入官方 LINE 領取報告</a>
         <button class="btn ghost" type="button" id="reportCopy">複製測驗分享連結</button>

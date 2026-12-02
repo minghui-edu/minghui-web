@@ -52,7 +52,7 @@ export default function Footer() {
             </div>
 
             <p className="text-sm leading-relaxed mb-6 max-w-xs" style={{ color: '#7A8FA8' }}>
-              致力於提供最優質的科系探索、海外名校營隊與專業家教媒合服務，幫助學生找到未來的方向。
+              明慧教育 Minghui Education｜台大校友創立的升學顧問：DELC 科系探索營、海外名校遊學、家教媒合、學霸筆記。
             </p>
 
             <div className="flex gap-3">

@@ -190,7 +190,7 @@ export default async function TutorPage() {
           <div className="text-center mb-14">
             <SectionLabel>平台特色</SectionLabel>
             <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              為什麼選擇明慧家教
+              為什麼選擇明慧教育家教
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
@@ -324,7 +324,7 @@ export default async function TutorPage() {
       <section className="py-12" style={{ background: 'var(--cream)', borderTop: '1px solid var(--border)' }}>
         <div className={`${inner} flex flex-col sm:flex-row items-center justify-between gap-4`}>
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            你是老師、想加入明慧師資群？填寫履歷，我們審核後會與你聯絡。
+            你是老師、想加入明慧教育師資群？填寫履歷，我們審核後會與你聯絡。
           </p>
           <TrackedLink
             href="https://forms.gle/BBoFZZ7gawijSuyj9"

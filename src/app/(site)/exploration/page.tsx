@@ -191,7 +191,7 @@ export default async function ExplorationPage() {
           <FadeIn delay={0.2}><div className="gold-rule w-20 mb-8" aria-hidden="true" /></FadeIn>
           <FadeIn delay={0.25}>
             <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
-              透過科系實作、大學參訪與跨領域挑戰，讓你釐清各科系學習內容，確認自身興趣與未來方向，讓學習歷程有真正說得出口的經驗。
+              明慧教育 DELC 台大科系探索領袖營，透過科系實作、大學參訪與跨領域挑戰，讓你釐清各科系學習內容，確認自身興趣與未來方向，讓學習歷程有真正說得出口的經驗。
             </p>
           </FadeIn>
           {/* Stats strip */}
