@@ -120,10 +120,10 @@ const destinations: Record<Dest, DestData> = {
   },
 
   australia: {
-    trackId: 'australia_2026',
+    trackId: 'australia_2027',
     tagline: '澳洲 · 10 天 9 晚文化參訪',
     title: '澳洲名校文化探索計劃',
-    dates: '2026 / 07 / 20 — 07 / 29',
+    dates: '2027 暑假（預熱中，日期規劃中）',
     duration: '10 天 9 晚',
     price: 150000,
     audience: '國中生 ～ 大學生',

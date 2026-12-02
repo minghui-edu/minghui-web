@@ -83,21 +83,6 @@ const eventSchemas = [
     typicalAgeRange: '15-25',
     url: 'https://www.minghuiedu.com/overseas',
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Event',
-    name: '澳洲名校文化探索計劃',
-    description: '帶領高中、大學生走訪墨爾本大學（QS 19）、新南威爾斯大學（QS 20）、雪梨大學（QS 25），與在校台灣留學生閉門交流。',
-    startDate: '2026-07-20',
-    endDate: '2026-07-29',
-    eventStatus: 'https://schema.org/EventScheduled',
-    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-    location: { '@type': 'Place', name: '雪梨・墨爾本，澳洲', address: { '@type': 'PostalAddress', addressCountry: 'AU' } },
-    organizer: { '@type': 'Organization', name: '明慧教育', url: 'https://www.minghuiedu.com' },
-    offers: { '@type': 'Offer', price: '150000', priceCurrency: 'TWD', availability: 'https://schema.org/InStock', url: 'https://www.minghuiedu.com/overseas' },
-    typicalAgeRange: '13-25',
-    url: 'https://www.minghuiedu.com/overseas',
-  },
 ];
 
 export default async function OverseasPage() {
