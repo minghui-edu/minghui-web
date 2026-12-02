@@ -238,11 +238,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   data-track="note_paper_purchase_click"
                   data-cta-location="hero"
                   data-item-name={note.title}
-                  className="hero-cta-secondary inline-flex flex-col items-start md:items-end px-6 py-3 text-sm font-semibold"
+                  className="hero-cta-secondary inline-flex flex-col items-start md:items-end max-w-[16rem] px-6 py-3 text-sm font-semibold md:text-right"
                 >
                   <span>{paperLabel}</span>
                   {note.paperNote && (
-                    <span className="text-xs font-normal mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{note.paperNote}</span>
+                    <span className="text-xs font-normal mt-1 whitespace-normal" style={{ color: 'rgba(255,255,255,0.6)' }}>{note.paperNote}</span>
                   )}
                 </a>
               )}
