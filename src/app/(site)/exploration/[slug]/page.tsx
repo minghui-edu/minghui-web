@@ -329,7 +329,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
                 )}
                 {activity.maxParticipants != null && (
                   <p className="text-xs mb-5" style={{ color: 'var(--muted)' }}>
-                    名額限制：{activity.maxParticipants} 人（額滿截止）
+                    名額 {activity.maxParticipants} 人{canRegister ? '・熱烈報名中' : ''}
                   </p>
                 )}
                 {canRegister && activity.registrationUrl ? (
