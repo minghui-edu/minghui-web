@@ -1,9 +1,8 @@
 'use client';
 
-import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { Calendar, Users, ChevronRight, Image as ImageIcon, ChevronDown } from 'lucide-react';
+import { Calendar, Users, ChevronRight, Image as ImageIcon } from 'lucide-react';
 import { urlFor } from '@/lib/sanity/image';
 
 export type ActivityStatus = '報名中' | '即將開放' | '已額滿' | '已結束';
@@ -28,7 +27,6 @@ const statusStyle: Record<string, { bg: string; color: string; border: string }>
   '已結束':   { bg: 'rgba(100,100,100,0.08)',    color: '#6B7280',       border: 'rgba(100,100,100,0.2)' },
 };
 
-const INITIAL_COUNT = 6;
 
 /** 從活動日期字串中提取可排序數字（越大越新）。
  *  支援格式：2025/10/12、2025/9/13、2026/2/7～2/8、2025年8月15日 等 */
@@ -164,7 +162,6 @@ function ActivityCard({ act, large = false }: { act: SanityActivity; large?: boo
 }
 
 export function ActivitiesGrid({ activities }: { activities: SanityActivity[] }) {
-  const [expanded, setExpanded] = useState(false);
 
   if (activities.length === 0) {
     return (
@@ -177,8 +174,7 @@ export function ActivitiesGrid({ activities }: { activities: SanityActivity[] })
   const featuredAct = activities.find((a) => a.status === '報名中') ?? activities.find((a) => a.featured);
   const restActs = [...activities.filter((a) => a !== featuredAct)]
     .sort((a, b) => parseDateForSort(b.date) - parseDateForSort(a.date));
-  const visibleRest = expanded ? restActs : restActs.slice(0, INITIAL_COUNT);
-  const hiddenCount = restActs.length - INITIAL_COUNT;
+  const visibleRest = restActs;
 
   return (
     <div className="flex flex-col gap-6">
@@ -192,23 +188,6 @@ export function ActivitiesGrid({ activities }: { activities: SanityActivity[] })
         </div>
       )}
 
-      {!expanded && hiddenCount > 0 && (
-        <div className="flex justify-center pt-2">
-          <button
-            onClick={() => setExpanded(true)}
-            className="inline-flex items-center gap-2 px-6 py-3 text-sm font-semibold transition-colors duration-150 hover:opacity-80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
-            style={{
-              border: '1px solid var(--border)',
-              color: 'var(--navy)',
-              background: 'transparent',
-              touchAction: 'manipulation',
-            }}
-          >
-            查看更多活動（{hiddenCount} 個）
-            <ChevronDown aria-hidden="true" size={15} />
-          </button>
-        </div>
-      )}
     </div>
   );
 }
