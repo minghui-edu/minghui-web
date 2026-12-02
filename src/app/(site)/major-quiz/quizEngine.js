@@ -1,6 +1,7 @@
 // 科系羅盤測驗引擎（由 build_site.py 從科系羅盤上線版自動產生，請勿手改）
 // 2026-11-26 在官網直接修改（分享按鈕、喜歡的科目、計分放緩、兩個方向說明、分享碼 v2），請一併改回 build_site.py 的來源
 // 2026-12-02 在官網直接修改（完整報告付費入口：reportURL、完整報告區塊、LINE 卡片），請一併改回 build_site.py 的來源
+// 2026-12-02 在官網直接修改（結果頁寒假營卡片 WINTER_CAMP、首頁介紹右側 19 面向雷達範例圖 introRadar），請一併改回 build_site.py 的來源
 // 2026-12-02 第二次修改（Timy 要求：寫明價格、按鈕改「加入官方 LINE 領取報告」、傳「科系報告」並附級分與分享連結、加「複製測驗分享連結」按鈕），請一併改回 build_site.py 的來源
 /* eslint-disable */
 export function mountQuiz(app){
@@ -1354,9 +1355,52 @@ const ranked=p=>p.map((v,i)=>({i,v})).sort((a,b)=>b.v-a.v);
 const pct=v=>(v*100).toFixed(v<0.1?1:0)+"%";
 const short=n=>n.replace("學群","");
 
+/* 介紹頁右側：19 面向雷達範例圖（純裝飾，示意結果長相，數值為範例） */
+function introRadar(){
+  const keys=Object.keys(DIMS), n=keys.length, cx=260, cy=250, R=170;
+  const sample={M:.85,R:.12,T:.8,I:1,B:.22,H:.18,E:.25,P:.72,D:.22,L:.42,X:.25,G:.1,A:.5,V:.25,C:1,F:.5,S:.2,N:.42,K:.18};
+  const top=new Set(Object.entries(sample).sort((a,b)=>b[1]-a[1]).slice(0,5).map(e=>e[0]));
+  const ang=i=>-Math.PI/2+2*Math.PI*i/n, pt=(i,r)=>[cx+r*Math.cos(ang(i)),cy+r*Math.sin(ang(i))];
+  const poly=f=>keys.map((k,i)=>pt(i,f(k)).map(v=>v.toFixed(1)).join(",")).join(" ");
+  const rings=[.25,.5,.75,1].map(s=>`<polygon points="${poly(()=>R*s)}" class="rr-ring"/>`).join("");
+  const spokes=keys.map((k,i)=>{const [x,y]=pt(i,R);return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" class="rr-spoke"/>`;}).join("");
+  const shape=poly(k=>R*(.08+.92*sample[k]));
+  const dots=keys.map((k,i)=>{const [x,y]=pt(i,R*(.08+.92*sample[k]));return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${top.has(k)?4:2.5}" class="${top.has(k)?"rr-dot hi":"rr-dot"}"/>`;}).join("");
+  const labels=keys.map((k,i)=>{const [x,y]=pt(i,R+22);const a=Math.cos(ang(i));
+    return `<text x="${x.toFixed(1)}" y="${(y+4).toFixed(1)}" text-anchor="${a>.2?"start":a<-.2?"end":"middle"}" class="${top.has(k)?"rr-lab hi":"rr-lab"}">${DIMS[k]}</text>`;}).join("");
+  return `<div class="hero-radar" aria-hidden="true">
+  <style>
+  .mq .hero-radar{display:none}
+  @media (min-width:1180px){
+    .mq .hero-radar{display:block;position:absolute;top:50%;right:max(32px,calc((100vw - 80rem)/2 + 16px));width:min(460px,31vw);transform:translateY(-50%);pointer-events:none}
+  }
+  .mq .hero-radar svg{width:100%;height:auto;overflow:visible}
+  .mq .rr-ring{fill:none;stroke:rgba(255,255,255,.10);stroke-width:1}
+  .mq .rr-ring:last-of-type{stroke:rgba(255,255,255,.18)}
+  .mq .rr-spoke{stroke:rgba(255,255,255,.08);stroke-width:1}
+  .mq .rr-shape{fill:url(#rrFill);stroke:var(--accent-l);stroke-width:2;stroke-linejoin:round;transform-origin:260px 250px;animation:rrGrow 1.1s cubic-bezier(.2,.8,.2,1) .35s both}
+  .mq .rr-dot{fill:rgba(255,255,255,.55)}
+  .mq .rr-dot.hi{fill:var(--accent-l);stroke:#0b0a3f;stroke-width:1.5}
+  .mq .rr-lab{font-size:12.5px;fill:rgba(255,255,255,.45);font-family:var(--font-body)}
+  .mq .rr-lab.hi{fill:#fff;font-weight:600}
+  .mq .rr-cap{font-size:11px;letter-spacing:.15em;fill:rgba(255,255,255,.4);font-family:var(--font-body)}
+  .mq .rr-dots{animation:mqUp .6s ease-out 1.2s both}
+  @keyframes rrGrow{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.mq .rr-shape,.mq .rr-dots{animation:none}}
+  </style>
+  <svg viewBox="0 0 520 540" role="img">
+    <defs><radialGradient id="rrFill" cx="50%" cy="50%" r="60%"><stop offset="0%" stop-color="#f5b45e" stop-opacity=".55"/><stop offset="100%" stop-color="#e89027" stop-opacity=".18"/></radialGradient></defs>
+    ${rings}${spokes}
+    <polygon points="${shape}" class="rr-shape"/>
+    <g class="rr-dots">${dots}</g>
+    ${labels}
+    <text x="260" y="530" text-anchor="middle" class="rr-cap">結果範例・19 面向興趣雷達</text>
+  </svg></div>`;
+}
+
 function renderIntro(){
   app.innerHTML=`
-  <section class="hero fresh"><div class="inner">
+  <section class="hero fresh">${introRadar()}<div class="inner">
     <p class="eyebrow">科系羅盤 · 免費科系探索測驗</p>
     <h1>12 到 20 題<em>找到適合你的大學科系</em></h1>
     <div class="rule"></div>
