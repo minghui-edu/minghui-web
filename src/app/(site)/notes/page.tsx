@@ -78,6 +78,54 @@ const trustPoints = [
 
 /* ─── Page ──────────────────────────────────── */
 
+/* ─── Hero 右側：攤開的真實內頁（學測生物精華筆記） ── */
+function HeroVisual() {
+  const page = (src: string, side: 'l' | 'r') => (
+    <div
+      className="relative overflow-hidden bg-white"
+      style={{
+        width: 220, height: 311,
+        boxShadow: side === 'l'
+          ? 'inset -14px 0 18px -12px rgba(0,0,0,0.25)'
+          : 'inset 14px 0 18px -12px rgba(0,0,0,0.25)',
+      }}
+    >
+      <Image src={src} alt="" fill className="object-cover object-top" sizes="220px" />
+      <div
+        className="absolute inset-y-0 w-6"
+        style={{
+          [side === 'l' ? 'right' : 'left']: 0,
+          background: side === 'l'
+            ? 'linear-gradient(to left, rgba(0,0,0,0.16), transparent)'
+            : 'linear-gradient(to right, rgba(0,0,0,0.16), transparent)',
+        }}
+      />
+    </div>
+  );
+  return (
+    <div
+      className="hidden xl:flex absolute top-1/2 -translate-y-1/2 pointer-events-none flex-col items-center"
+      style={{ right: 'max(48px, calc((100vw - 80rem) / 2 + 48px))' }}
+      aria-hidden="true"
+    >
+      <div className="absolute -inset-16" style={{ background: 'radial-gradient(ellipse at 50% 50%, rgba(232,144,39,0.14) 0%, transparent 65%)' }} />
+      <div
+        className="relative flex p-2"
+        style={{
+          background: '#f4efe6',
+          transform: 'rotate(-3deg)',
+          boxShadow: '0 30px 60px rgba(0,0,0,0.45), 0 8px 18px rgba(0,0,0,0.25)',
+        }}
+      >
+        {page('/notes-hero/bio-left.jpg', 'l')}
+        {page('/notes-hero/bio-right.jpg', 'r')}
+        <span className="absolute -top-1 right-12 w-3 h-20" style={{ background: 'var(--accent)', clipPath: 'polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)' }} />
+      </div>
+      <p className="relative mt-6 text-xs tracking-[0.15em]" style={{ color: 'rgba(255,255,255,0.45)' }}>實際內頁・學測生物精華筆記</p>
+    </div>
+  );
+}
+
 export default async function NotesPage() {
   const notes: SanityNote[] = await sanityClient.fetch(
     `*[_type == "note" && isAvailable == true] | order(coalesce(sortOrder, 999) asc, _createdAt desc) {
@@ -99,6 +147,7 @@ export default async function NotesPage() {
       {/* ── Hero ──────────────────────────────── */}
       <section className="relative overflow-hidden py-12 md:py-16" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
+        <HeroVisual />
         <div className={`relative ${inner}`}>
           <SectionLabel light>明慧教育｜學測筆記商城</SectionLabel>
           <h1
