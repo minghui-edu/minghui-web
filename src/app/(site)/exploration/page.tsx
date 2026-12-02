@@ -210,6 +210,19 @@ export default async function ExplorationPage() {
         </div>
       </section>
 
+      {/* ── 最新梯次 ───────────────────────────── */}
+      <section className="py-20" style={{ background: 'var(--surface)' }}>
+        <div className={inner}>
+          <div className="text-center mb-14">
+            <SectionLabel>梯次資訊</SectionLabel>
+            <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
+              {activities.some((a) => a.status === '報名中') ? '熱烈報名中' : '最新特色活動'}
+            </h2>
+          </div>
+          <ActivitiesGrid activities={activities} />
+        </div>
+      </section>
+
       {/* ── DELC 品牌特寫 ──────────────────────── */}
       <section className="py-20" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
@@ -314,19 +327,6 @@ export default async function ExplorationPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── 最新梯次 ───────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
-        <div className={inner}>
-          <div className="text-center mb-14">
-            <SectionLabel>梯次資訊</SectionLabel>
-            <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              最新特色活動
-            </h2>
-          </div>
-          <ActivitiesGrid activities={activities} />
         </div>
       </section>
 

@@ -174,8 +174,8 @@ export function ActivitiesGrid({ activities }: { activities: SanityActivity[] })
     );
   }
 
-  const featuredAct = activities.find((a) => a.featured);
-  const restActs = [...activities.filter((a) => !a.featured)]
+  const featuredAct = activities.find((a) => a.status === '報名中') ?? activities.find((a) => a.featured);
+  const restActs = [...activities.filter((a) => a !== featuredAct)]
     .sort((a, b) => parseDateForSort(b.date) - parseDateForSort(a.date));
   const visibleRest = expanded ? restActs : restActs.slice(0, INITIAL_COUNT);
   const hiddenCount = restActs.length - INITIAL_COUNT;
