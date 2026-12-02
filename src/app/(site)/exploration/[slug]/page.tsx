@@ -30,6 +30,9 @@ const ACTIVITY_QUERY = `*[_type == "activity" && slug.current == $slug][0]{
   location,
   price,
   maxParticipants,
+  registrationDeadline,
+  seatsLeft,
+  groupOffer,
   tags,
   description,
   schedule,
@@ -43,7 +46,7 @@ const ACTIVITY_QUERY = `*[_type == "activity" && slug.current == $slug][0]{
 
 /** 目前報名中的營隊，給已結束的活動頁導流用 */
 const OPEN_ACTIVITY_QUERY = `*[_type == "activity" && status == "報名中" && defined(slug.current) && slug.current != $slug] | order(featured desc, _createdAt desc)[0]{
-  title, date, "slug": slug.current
+  title, date, duration, price, groupOffer, registrationDeadline, registrationUrl, image, "slug": slug.current
 }`;
 
 const ALL_SLUGS_QUERY = `*[_type == "activity" && defined(slug.current)]{ "slug": slug.current }`;
@@ -58,6 +61,9 @@ type Activity = {
   location?: string;
   price?: number;
   maxParticipants?: number;
+  registrationDeadline?: string;
+  seatsLeft?: number;
+  groupOffer?: string;
   tags?: string[];
   description?: string;
   schedule?: string[];
@@ -106,7 +112,13 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
 
   const s = activity.status ? (statusStyle[activity.status] ?? statusStyle['即將開放']) : statusStyle['即將開放'];
   const canRegister = activity.status === '報名中';
-  const openActivity: { title: string; date?: string; slug: string } | null = activity.status === '已結束'
+  type OpenActivity = {
+    title: string; date?: string; duration?: string; price?: number; groupOffer?: string;
+    registrationDeadline?: string; registrationUrl?: string; slug: string;
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    image?: any;
+  };
+  const openActivity: OpenActivity | null = activity.status === '已結束'
     ? await sanityClient.fetch(OPEN_ACTIVITY_QUERY, { slug }, { next: { revalidate: 60 } }).catch(() => null)
     : null;
 
@@ -160,27 +172,55 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
         dangerouslySetInnerHTML={{ __html: JSON.stringify([eventSchema, breadcrumbSchema]) }}
       />
 
-      {/* ── 已結束的活動：連到目前報名中的營隊 ──────────────────── */}
+      {/* ── 已結束的活動：整版推目前報名中的營隊（頁面保留，不轉址） ── */}
       {openActivity && (
-        <Link
-          href={`/exploration/${openActivity.slug}`}
-          data-track="next_camp_click"
-          data-cta-location="banner"
-          data-item-name={openActivity.slug}
-          className="group block focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-inset focus-visible:ring-white"
-          style={{ background: 'var(--accent)', color: 'var(--navy)' }}
-        >
-          <div className={`${inner} py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2`}>
-            <p className="text-sm leading-relaxed">
-              這個活動已結束。<span className="font-bold">{openActivity.title}</span> 報名中
-              {openActivity.date && <span className="whitespace-nowrap">（{openActivity.date}）</span>}
-            </p>
-            <span className="inline-flex items-center gap-1 text-sm font-bold shrink-0 group-hover:underline">
-              了解更多
-              <ChevronRight aria-hidden="true" size={16} />
-            </span>
+        <section style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
+          <div className={`${inner} py-8 grid grid-cols-1 md:grid-cols-[200px_1fr] gap-6 items-center`}>
+            {openActivity.image && (
+              <Link href={`/exploration/${openActivity.slug}`} data-track="next_camp_click" data-cta-location="banner" data-item-name={openActivity.slug} className="hidden md:block relative overflow-hidden" style={{ aspectRatio: '3/4' }}>
+                <Image src={urlFor(openActivity.image).width(400).height(533).fit('crop').url()} alt={openActivity.title} fill className="object-cover object-top" sizes="200px" />
+              </Link>
+            )}
+            <div>
+              <p className="text-sm font-semibold mb-2">這個活動已結束，下一梯熱烈報名中</p>
+              <h2 className="font-display font-bold text-2xl md:text-3xl leading-tight mb-3">{openActivity.title}</h2>
+              <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm mb-5">
+                {openActivity.date && <span>日期：{openActivity.date}{openActivity.duration ? `（${openActivity.duration}）` : ''}</span>}
+                {openActivity.price != null && <span>費用：NT$&nbsp;{new Intl.NumberFormat('zh-TW').format(openActivity.price)}</span>}
+                {openActivity.groupOffer && <span>{openActivity.groupOffer}</span>}
+                {openActivity.registrationDeadline && <span>報名截止：{openActivity.registrationDeadline}</span>}
+              </div>
+              <div className="flex flex-wrap gap-3">
+                {openActivity.registrationUrl && (
+                  <a
+                    href={openActivity.registrationUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-track="camp_signup_click"
+                    data-cta-location="banner"
+                    data-item-name={openActivity.slug}
+                    className="inline-flex items-center gap-2 px-6 py-3 font-semibold text-sm"
+                    style={{ background: 'var(--navy)', color: '#FFFFFF' }}
+                  >
+                    立即報名
+                    <ChevronRight aria-hidden="true" size={16} />
+                  </a>
+                )}
+                <Link
+                  href={`/exploration/${openActivity.slug}`}
+                  data-track="next_camp_click"
+                  data-cta-location="banner"
+                  data-item-name={openActivity.slug}
+                  className="inline-flex items-center gap-2 px-6 py-3 font-semibold text-sm"
+                  style={{ border: '1px solid var(--navy)' }}
+                >
+                  看完整介紹
+                  <ChevronRight aria-hidden="true" size={16} />
+                </Link>
+              </div>
+            </div>
           </div>
-        </Link>
+        </section>
       )}
 
       {/* ── Hero ──────────────────────────────────────────────── */}
@@ -220,6 +260,14 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
                   style={{ background: s.bg, color: s.color, border: `1px solid ${s.border}` }}
                 >
                   {activity.status}
+                </span>
+              )}
+              {canRegister && (activity.registrationDeadline || activity.seatsLeft != null) && (
+                <span className="text-sm font-bold px-3 py-1" style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
+                  {[
+                    activity.registrationDeadline && `報名截止 ${activity.registrationDeadline}`,
+                    activity.seatsLeft != null && `剩 ${activity.seatsLeft} 名`,
+                  ].filter(Boolean).join('｜')}
                 </span>
               )}
             </div>
@@ -325,11 +373,14 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
                     <div className="font-display font-bold text-3xl mt-1" style={{ color: 'var(--navy)' }}>
                       NT$&nbsp;{new Intl.NumberFormat('zh-TW').format(activity.price)}
                     </div>
+                    {activity.groupOffer && (
+                      <p className="text-sm font-semibold mt-2" style={{ color: 'var(--accent)' }}>{activity.groupOffer}</p>
+                    )}
                   </div>
                 )}
                 {activity.maxParticipants != null && (
                   <p className="text-xs mb-5" style={{ color: 'var(--muted)' }}>
-                    名額 {activity.maxParticipants} 人{canRegister ? '・熱烈報名中' : ''}
+                    名額 {activity.maxParticipants} 人{canRegister && activity.seatsLeft != null ? `・剩 ${activity.seatsLeft} 名` : ''}{canRegister ? '・熱烈報名中' : ''}{canRegister && activity.registrationDeadline ? `・${activity.registrationDeadline} 截止` : ''}
                   </p>
                 )}
                 {canRegister && activity.registrationUrl ? (

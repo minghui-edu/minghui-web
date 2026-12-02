@@ -111,6 +111,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   const related = await getRelatedArticles(article.category, slug);
+  const campOpen = (await sanityClient
+    .fetch<{ status?: string } | null>(`*[_type == "activity" && slug.current == "delc_2027_W"][0]{ status }`)
+    .catch(() => null))?.status === '報名中';
   const category = categories[article.category];
   const url = `${BASE_URL}/articles/${slug}`;
   const modified = article.updatedAt ?? article.publishedAt;
@@ -192,6 +195,32 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </Link>
           </div>
         )}
+
+        {/* 文章底部推薦卡片：讀完給下一步 */}
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {[
+            ...(campOpen
+              ? [{ href: '/exploration/delc_2027_W', item: 'delc_2027_W', eyebrow: '寒假營隊・報名中', title: '2027 寒假台大科系探索營', desc: '1/30～31 兩天一夜，真人圖書館聽學長姐講科系。' }]
+              : [{ href: '/exploration', item: '科系營隊', eyebrow: '科系營隊', title: '到台大實際體驗科系', desc: '真人圖書館、模擬面試、專題實作。' }]),
+            { href: '/major-quiz', item: '科系測驗', eyebrow: '免費測驗', title: '3 分鐘科系測驗', desc: '看看 18 個學群裡，你最適合哪幾個。' },
+            { href: '/notes', item: '高分筆記', eyebrow: '學霸筆記', title: '學測高分筆記', desc: '依歷屆考題整理重點，先看目錄和試讀。' },
+          ].map((c) => (
+            <Link
+              key={c.href}
+              href={c.href}
+              data-track="article_cta_click"
+              data-cta-location="article_card"
+              data-item-name={c.item}
+              data-content-id={slug}
+              className="group block p-5 bg-white card-lift"
+              style={{ border: '1px solid var(--border)', borderTop: '3px solid var(--accent)' }}
+            >
+              <p className="text-xs font-semibold mb-2" style={{ color: 'var(--accent)' }}>{c.eyebrow}</p>
+              <p className="font-bold mb-1 group-hover:underline" style={{ color: 'var(--navy)' }}>{c.title}</p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{c.desc}</p>
+            </Link>
+          ))}
+        </div>
 
         {article.author && (
           <div className="mt-10 pt-8 flex items-center gap-4" style={{ borderTop: '1px solid var(--border-light)' }}>

@@ -14,6 +14,9 @@ export const activitySchema = defineType({
     defineField({ name: 'location', title: '地點', type: 'string' }),
     defineField({ name: 'price', title: '費用（NT$）', type: 'number' }),
     defineField({ name: 'maxParticipants', title: '名額', type: 'number' }),
+    defineField({ name: 'registrationDeadline', title: '報名截止日（例：1/15）', type: 'string', description: '有填才會顯示在頁面上方' }),
+    defineField({ name: 'seatsLeft', title: '剩餘名額', type: 'number', description: '有填才會顯示；請隨報名人數更新' }),
+    defineField({ name: 'groupOffer', title: '團報優惠（顯示在價格旁）', type: 'string', description: '例：三人團報每人 NT$4,600' }),
     defineField({ name: 'tags', title: '標籤', type: 'array', of: [{ type: 'string' }] }),
     defineField({ name: 'description', title: '活動簡介', type: 'text' }),
     defineField({

@@ -192,6 +192,13 @@ const websiteSchema = {
 export const revalidate = 60;
 
 export default async function HomePage() {
+  // 第一屏主推：寒假營報名中就推營隊，後台改成其他狀態會自動回到品牌版
+  const HERO_CAMP_SLUG = 'delc_2027_W';
+  const heroCamp = await sanityClient
+    .fetch<{ status?: string } | null>(`*[_type == "activity" && slug.current == $slug][0]{ status }`, { slug: HERO_CAMP_SLUG })
+    .catch(() => null);
+  const pushCamp = heroCamp?.status === '報名中';
+
   const [sanityTestimonials, featuredTutors] = await Promise.all([
     sanityClient
       .fetch<{ quote: string; name: string; context?: string; year?: string; screenshot?: { asset: { _ref: string } } }[]>(
@@ -250,7 +257,7 @@ export default async function HomePage() {
                 <div className="flex items-center gap-3 mb-8">
                   <span className="w-8 h-px" style={{ background: 'var(--accent)' }} aria-hidden="true" />
                   <span className="text-xs font-semibold tracking-[0.2em] uppercase" style={{ color: 'var(--accent)' }}>
-                    台灣頂尖教育顧問平台
+                    {pushCamp ? '2027 寒假營隊・熱烈報名中' : '台灣頂尖教育顧問平台'}
                   </span>
                 </div>
               </FadeIn>
@@ -259,26 +266,52 @@ export default async function HomePage() {
                   className="font-display font-bold leading-[1.1] mb-6"
                   style={{ color: '#FFFFFF', fontSize: 'clamp(2rem, 6vw, 4.5rem)' }}
                 >
-                  啟發潛能
-                  <br />
-                  <em style={{ color: 'var(--accent-light)', fontStyle: 'italic' }}>探索無限未來</em>
+                  {pushCamp ? (
+                    <>
+                      2027 寒假
+                      <br />
+                      <em style={{ color: 'var(--accent-light)', fontStyle: 'italic' }}>台大科系探索營</em>
+                    </>
+                  ) : (
+                    <>
+                      啟發潛能
+                      <br />
+                      <em style={{ color: 'var(--accent-light)', fontStyle: 'italic' }}>探索無限未來</em>
+                    </>
+                  )}
                 </h1>
               </FadeIn>
               <FadeIn delay={0.2}><div className="gold-rule w-20 mb-8" aria-hidden="true" /></FadeIn>
               <FadeIn delay={0.25}>
                 <p className="text-lg leading-relaxed mb-10" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                  我們提供最專業的科系探索營隊、海外名校參訪、頂尖家教媒合與學霸筆記，為您的升學之路保駕護航。
+                  {pushCamp
+                    ? '1/30～31 在台大兩天一夜。真人圖書館、模擬面試、專題黑客松，填志願前先弄清楚自己想讀什麼。'
+                    : '我們提供最專業的科系探索營隊、海外名校參訪、頂尖家教媒合與學霸筆記，為您的升學之路保駕護航。'}
                 </p>
               </FadeIn>
               <FadeIn delay={0.35}>
                 <div className="flex flex-wrap gap-4">
-                  <TrackedInternalLink href="/exploration" ga={{ event: 'cta_click', location: 'hero', name: '探索主打營隊' }} className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
-                    探索主打營隊
-                    <ChevronRight aria-hidden="true" size={16} />
-                  </TrackedInternalLink>
-                  <TrackedInternalLink href="/tutor" ga={{ event: 'cta_click', location: 'hero', name: '尋找專業家教' }} className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
-                    尋找專業家教
-                  </TrackedInternalLink>
+                  {pushCamp ? (
+                    <>
+                      <TrackedInternalLink href={`/exploration/${HERO_CAMP_SLUG}`} ga={{ event: 'cta_click', location: 'hero', name: HERO_CAMP_SLUG }} className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+                        看寒假營隊與報名
+                        <ChevronRight aria-hidden="true" size={16} />
+                      </TrackedInternalLink>
+                      <TrackedInternalLink href="/major-quiz" ga={{ event: 'cta_click', location: 'hero', name: '科系測驗' }} className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+                        3 分鐘科系測驗
+                      </TrackedInternalLink>
+                    </>
+                  ) : (
+                    <>
+                      <TrackedInternalLink href="/exploration" ga={{ event: 'cta_click', location: 'hero', name: '探索主打營隊' }} className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+                        探索主打營隊
+                        <ChevronRight aria-hidden="true" size={16} />
+                      </TrackedInternalLink>
+                      <TrackedInternalLink href="/major-quiz" ga={{ event: 'cta_click', location: 'hero', name: '科系測驗' }} className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+                        3 分鐘科系測驗
+                      </TrackedInternalLink>
+                    </>
+                  )}
                 </div>
               </FadeIn>
             </div>

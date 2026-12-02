@@ -221,6 +221,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <ShoppingCart aria-hidden="true" size={17} />
                 立即購買
               </a>
+              <p className="text-xs leading-relaxed md:text-right" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                PDF 電子檔，付款後由官方 LINE 寄送檔案
+                <br />
+                數位商品寄出後無法退款，建議先看目錄與試讀
+              </p>
               {note.trialKeyword && (
                 <a
                   href="https://lin.ee/6uAXvJu"
@@ -407,6 +412,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
               返回商城
             </Link>
           </div>
+          <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.55)' }}>
+            PDF 電子檔，付款後由官方 LINE 寄送檔案。數位商品寄出後無法退款，建議先看目錄與試讀。
+          </p>
         </div>
       </section>
 

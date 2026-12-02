@@ -3,7 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronRight, MapPin } from 'lucide-react';
+import { ChevronRight, MapPin, MessageCircle } from 'lucide-react';
 import { urlFor } from '@/lib/sanity/image';
 
 type TutorTier = 'A' | 'S' | 'SS';
@@ -72,11 +72,10 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                 ? urlFor(tutor.photo).width(112).height(112).fit('crop').url()
                 : null;
               return (
+                <div key={tutor.slug} className="bg-white flex flex-col card-lift relative" style={{ border: '1px solid var(--border)' }}>
                 <Link
-                  key={tutor.slug}
                   href={`/tutor/${tutor.slug}`}
-                  className="group bg-white p-6 flex flex-col card-lift relative"
-                  style={{ border: '1px solid var(--border)' }}
+                  className="group p-6 pb-4 flex flex-col flex-grow"
                 >
                   {tutor.tier && tierConfig[tutor.tier] && (
                     <span
@@ -160,6 +159,22 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                     />
                   </span>
                 </Link>
+                <a
+                  href="https://lin.ee/6uAXvJu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="tutor_contact_click"
+                  data-cta-location="card"
+                  data-item-name={tutor.slug}
+                  data-item-category="tutor"
+                  data-content-id={tutor.slug}
+                  className="mx-6 mb-6 inline-flex items-center justify-center gap-2 py-2.5 text-sm font-semibold"
+                  style={{ border: '1px solid #00B900', color: '#00863A' }}
+                >
+                  <MessageCircle aria-hidden="true" size={15} />
+                  詢問這位老師
+                </a>
+                </div>
               );
             })}
           </div>

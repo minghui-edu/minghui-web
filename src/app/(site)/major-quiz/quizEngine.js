@@ -1773,14 +1773,20 @@ function followRows(){
 /* ---------- 下一步：事件記錄、服務推薦、分享 ---------- */
 const SITE="", LINE_URL="https://lin.ee/6uAXvJu";
 /* 只記錄匿名的動作與推薦學群，不送出作答內容與成績 */
-function track(action,label){
-  try{ if(typeof window.gtag==="function") window.gtag("event",action,{category:"quiz",label:String(label||"")}); }catch(e){}
+function track(action,label,item){
+  try{ if(typeof window.gtag==="function") window.gtag("event",action,Object.assign({category:"quiz",label:String(label||"")},item?{item_name:item,item_category:"camp"}:{})); }catch(e){}
 }
+/* 寒假營開營前，營隊卡直連報名頁；過了開營日自動回到一般版 */
+const WINTER_CAMP={slug:"delc_2027_W",until:new Date("2027-01-30T00:00:00+08:00").getTime()};
 /* 依結果挑下一步，順序：營隊、補強科目（筆記、家教）、遊學、LINE */
 function nextSteps(r){
   const top=GROUPS[r[0].i].n, top3=r.slice(0,3).map(x=>GROUPS[x.i].n), out=[];
-  out.push({key:"camp",eyebrow:"科系探索營隊",title:`實際體驗${short(top)}相關科系`,
-    desc:"到大學校園上課、做實作，比看介紹更能確定是不是你想讀的。",btn:"查看營隊梯次",href:SITE+"/exploration"});
+  if(Date.now()<WINTER_CAMP.until)
+    out.push({key:"camp",eyebrow:"2027 寒假營・報名中",title:`想聽${short(top)}學長姐分享？寒假營有真人圖書館`,
+      desc:"1/30～31 在台大兩天一夜。各科系學長姐當面講課程內容和出路，還有模擬面試和專題實作。",btn:"看寒假營與報名",href:SITE+"/exploration/"+WINTER_CAMP.slug,item:WINTER_CAMP.slug});
+  else
+    out.push({key:"camp",eyebrow:"科系探索營隊",title:`實際體驗${short(top)}相關科系`,
+      desc:"到大學校園上課、做實作，比看介紹更能確定是不是你想讀的。",btn:"查看營隊梯次",href:SITE+"/exploration"});
   if(scores){
     const weak=SUBJ_KEYS.filter(k=>scores[k]!==null&&scores[k]<STD[k][2])
       .sort((a,b)=>(scores[a]-STD[a][2])-(scores[b]-STD[b][2]))[0];
@@ -1807,7 +1813,7 @@ function nextHTML(r){
           <p class="next-eyebrow">${x.eyebrow}</p>
           <h3>${x.title}</h3>
           <p class="next-desc">${x.desc}</p>
-          <a class="btn${x.key==="line"?"":" ghost"}" href="${x.href}" data-cta="${x.cta||x.key}"${x.ext?' target="_blank" rel="noopener noreferrer"':""}>${x.btn}</a>
+          <a class="btn${x.key==="line"||x.item?"":" ghost"}" href="${x.href}" data-cta="${x.cta||x.key}"${x.item?` data-item="${x.item}"`:""}${x.ext?' target="_blank" rel="noopener noreferrer"':""}>${x.btn}</a>
         </article>`).join("")}
       </div>
     </section>`;
@@ -1984,7 +1990,7 @@ function renderResult(){
     const c=byId("cards"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"});
   };
   byId("again").onclick=()=>{clearShare();follow=null;answers=[];scores=null;renderIntro();toTop();};
-  app.querySelectorAll("[data-cta]").forEach(a=>a.addEventListener("click",()=>track("quiz_cta",a.dataset.cta)));
+  app.querySelectorAll("[data-cta]").forEach(a=>a.addEventListener("click",()=>track("quiz_cta",a.dataset.cta,a.dataset.item)));
   const sh=byId("share"); if(sh) sh.onclick=()=>shareResult(sh);
   const sc2=byId("shareCopy"); if(sc2) sc2.onclick=copyShare;
   const fs=byId("followStart"); if(fs) fs.onclick=()=>startFollow(GROUPS[r[0].i].n);

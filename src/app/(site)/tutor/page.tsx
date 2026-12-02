@@ -161,6 +161,26 @@ export default async function TutorPage() {
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
             提供海內外升學輔導、各科補強與考試準備等專業家教，嚴選頂尖師資，以嚴謹、精緻的媒合流程，享受真正優質的教學服務。
           </p>
+          <div className="flex flex-wrap items-center gap-4 mt-10">
+            <a
+              href="https://lin.ee/6uAXvJu"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="tutor_contact_click"
+              data-cta-location="hero"
+              data-item-name="家教媒合諮詢"
+              data-item-category="tutor"
+              className="inline-flex items-center gap-2 px-8 py-4 font-semibold text-base"
+              style={{ background: '#00B900', color: '#FFFFFF' }}
+            >
+              <MessageCircle aria-hidden="true" size={20} />
+              LINE 預約免費媒合諮詢
+            </a>
+            <a href="#tutors" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+              先看精選師資
+            </a>
+          </div>
+          <p className="text-sm mt-4" style={{ color: 'rgba(255,255,255,0.5)' }}>家長諮詢與媒合不收費，3 個工作天內回覆。</p>
         </div>
       </section>
 
@@ -200,7 +220,7 @@ export default async function TutorPage() {
               專業嚴謹的媒合流程
             </h2>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {steps.map(({ num, icon: Icon, title, desc }) => (
               <div
                 key={num}
@@ -221,18 +241,6 @@ export default async function TutorPage() {
                 <p className="text-xs leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
               </div>
             ))}
-          </div>
-          <div className="flex justify-center">
-            <TrackedLink
-              href="https://forms.gle/BBoFZZ7gawijSuyj9"
-              ga={{ event: 'tutor_apply_click', location: 'page_bottom', name: '老師填寫履歷表單' }}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
-            >
-              <GraduationCap aria-hidden="true" size={18} />
-              老師填寫履歷表單
-            </TrackedLink>
           </div>
         </div>
       </section>
@@ -280,7 +288,7 @@ export default async function TutorPage() {
       </section>
 
       {/* ── 師資列表 ───────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
+      <section id="tutors" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="flex items-end justify-between mb-12 gap-4">
             <div>
@@ -312,6 +320,44 @@ export default async function TutorPage() {
         { q: '如果試教後不滿意，可以更換老師嗎？', a: '可以。我們重視師生適配度，如果試教後雙方不合適，可以提出重新配對，確保你找到真正合適的師資。' },
       ]} />
 
+      {/* ── 老師招募（給老師） ─────────────────── */}
+      <section className="py-12" style={{ background: 'var(--cream)', borderTop: '1px solid var(--border)' }}>
+        <div className={`${inner} flex flex-col sm:flex-row items-center justify-between gap-4`}>
+          <p className="text-sm" style={{ color: 'var(--muted)' }}>
+            你是老師、想加入明慧師資群？填寫履歷，我們審核後會與你聯絡。
+          </p>
+          <TrackedLink
+            href="https://forms.gle/BBoFZZ7gawijSuyj9"
+            ga={{ event: 'tutor_apply_click', location: 'page_bottom', name: '老師填寫履歷表單' }}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-6 py-3 font-semibold text-sm shrink-0"
+            style={{ border: '1px solid var(--navy)', color: 'var(--navy)' }}
+          >
+            <GraduationCap aria-hidden="true" size={16} />
+            老師填寫履歷表單
+          </TrackedLink>
+        </div>
+      </section>
+
+      {/* 手機版底部固定：家長預約 */}
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 p-3 bg-white" style={{ borderTop: '1px solid var(--border)', boxShadow: '0 -4px 16px rgba(11,10,63,0.08)' }}>
+        <a
+          href="https://lin.ee/6uAXvJu"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="tutor_contact_click"
+          data-cta-location="sticky_bottom"
+          data-item-name="家教媒合諮詢"
+          data-item-category="tutor"
+          className="flex items-center justify-center gap-2 w-full py-3 font-semibold text-sm"
+          style={{ background: '#00B900', color: '#FFFFFF' }}
+        >
+          <MessageCircle aria-hidden="true" size={18} />
+          LINE 預約免費媒合諮詢
+        </a>
+      </div>
     </div>
   );
 }
