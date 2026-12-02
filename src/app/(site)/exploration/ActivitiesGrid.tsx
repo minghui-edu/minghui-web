@@ -41,7 +41,7 @@ function ActivityCard({ act, large = false }: { act: SanityActivity; large?: boo
   const s = statusStyle[act.status ?? '即將開放'] ?? statusStyle['即將開放'];
   const closed = act.status === '已額滿' || act.status === '已結束';
   const imageUrl = act.image
-    ? urlFor(act.image).width(large ? 800 : 480).height(large ? 480 : 320).fit('crop').url()
+    ? urlFor(act.image).width(large ? 900 : 600).url()
     : null;
 
   return (
@@ -56,15 +56,15 @@ function ActivityCard({ act, large = false }: { act: SanityActivity; large?: boo
     >
       {/* Photo */}
       <div
-        className={`${large ? 'md:w-2/5' : 'sm:w-2/5'} shrink-0 relative flex items-center justify-center`}
+        className={`${large ? 'md:w-1/3' : 'sm:w-2/5'} shrink-0 relative flex items-center justify-center`}
         style={{
-          minHeight: large ? '260px' : '160px',
+          aspectRatio: '3 / 4',
           background: 'rgba(11,10,63,0.05)',
           borderRight: '1px solid var(--border-light)',
         }}
       >
         {imageUrl ? (
-          <Image src={imageUrl} alt={act.title} fill className="object-cover" sizes={large ? '40vw' : '20vw'} />
+          <Image src={imageUrl} alt={act.title} fill className="object-contain" sizes={large ? '34vw' : '20vw'} />
         ) : (
           <ImageIcon aria-hidden="true" size={large ? 36 : 28} style={{ color: 'rgba(11,10,63,0.18)' }} />
         )}
