@@ -47,6 +47,9 @@ export const noteSchema = defineType({
       of: [{ type: 'string' }],
     }),
     defineField({ name: 'purchaseUrl',  title: '購買連結（綠界等）', type: 'url' }),
+    defineField({ name: 'paperUrl',     title: '紙本版購買連結（賣貨便等，選填）', type: 'url', description: '填了才會在商品頁顯示「購買紙本版」按鈕' }),
+    defineField({ name: 'paperPrice',   title: '紙本版售價（NT$）', type: 'number' }),
+    defineField({ name: 'paperNote',    title: '紙本版說明（一句話）', type: 'string', description: '例如：7-11 取貨付款，運費 38 元由買家付' }),
     defineField({
       name: 'previewImages',
       title: '筆記預覽圖片（最多 10 張）',

@@ -34,6 +34,9 @@ type SanityNote = {
   includes?: string[];
   tags?: string[];
   purchaseUrl?: string;
+  paperUrl?: string;
+  paperPrice?: number;
+  paperNote?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   previewImages?: any[];
 };
@@ -70,7 +73,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     `*[_type == "note" && slug.current == $slug][0]{
       _id, title, slug, cover, subject, tagline, trialKeyword, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
-      contents, includes, tags, purchaseUrl, previewImages
+      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, previewImages
     }`,
     { slug: id }
   );
@@ -79,6 +82,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
   const priceLabel = note.price != null ? `NT$ ${note.price.toLocaleString()}` : '洽詢價格';
   const buyHref = note.purchaseUrl ?? '#';
+  const paperLabel = note.paperPrice != null ? `購買紙本版 NT$ ${note.paperPrice.toLocaleString()}` : '購買紙本版';
 
   /* Preview images → carousel-ready array */
   const carouselImages = (note.previewImages ?? []).map((img, i) => ({
@@ -226,6 +230,22 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <br />
                 數位商品寄出後無法退款，建議先看目錄與試讀
               </p>
+              {note.paperUrl && (
+                <a
+                  href={note.paperUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="note_paper_purchase_click"
+                  data-cta-location="hero"
+                  data-item-name={note.title}
+                  className="hero-cta-secondary inline-flex flex-col items-start md:items-end px-6 py-3 text-sm font-semibold"
+                >
+                  <span>{paperLabel}</span>
+                  {note.paperNote && (
+                    <span className="text-xs font-normal mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>{note.paperNote}</span>
+                  )}
+                </a>
+              )}
               {note.trialKeyword && (
                 <a
                   href="https://lin.ee/6uAXvJu"
@@ -405,6 +425,19 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
               <ShoppingCart aria-hidden="true" size={17} />
               立即購買
             </a>
+            {note.paperUrl && (
+              <a
+                href={note.paperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="note_paper_purchase_click"
+                data-cta-location="page_bottom"
+                data-item-name={note.title}
+                className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
+              >
+                {paperLabel}
+              </a>
+            )}
             <Link
               href="/notes"
               className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
