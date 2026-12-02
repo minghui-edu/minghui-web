@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, MessageCircle, BookOpen, Trophy, Lightbulb } from 'lucide-react';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
+import { lineMsg } from '../lineLink';
 
 export const revalidate = 60;
 
@@ -12,6 +13,7 @@ const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
 
 const TUTOR_QUERY = `*[_type == "tutor" && slug.current == $id][0]{
   name,
+  code,
   "slug": slug.current,
   title,
   photo,
@@ -24,10 +26,11 @@ const TUTOR_QUERY = `*[_type == "tutor" && slug.current == $id][0]{
 
 const ALL_SLUGS_QUERY = `*[_type == "tutor" && defined(slug.current)]{ "id": slug.current }`;
 
-type TutorTier = 'A' | 'S' | 'SS';
+type TutorTier = 'JR' | 'A' | 'S' | 'SS';
 
 type Tutor = {
   name: string;
+  code?: string;
   slug: string;
   title?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -43,6 +46,7 @@ const tierConfig: Record<TutorTier, { label: string; bg: string; color: string; 
   SS: { label: 'SS 級', bg: 'rgba(232,144,39,0.15)', color: 'var(--accent-light)', border: 'rgba(232,144,39,0.45)' },
   S:  { label: 'S 級',  bg: 'rgba(255,255,255,0.1)',  color: 'rgba(255,255,255,0.75)', border: 'rgba(255,255,255,0.25)' },
   A:  { label: 'A 級',  bg: 'rgba(30,86,160,0.2)',    color: '#93B4D8',               border: 'rgba(30,86,160,0.4)' },
+  JR: { label: '學長姐級', bg: 'rgba(99,153,34,0.2)',  color: '#B5D98A',               border: 'rgba(99,153,34,0.45)' },
 };
 
 const sections = [
@@ -177,7 +181,7 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
             </div>
 
             <a
-              href="https://lin.ee/6uAXvJu"
+              href={lineMsg(`找老師 ${tutor.code ?? tutor.name}`)}
               target="_blank"
               rel="noopener noreferrer"
               data-track="tutor_contact_click"
@@ -229,7 +233,7 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
             對這位老師有興趣？透過 LINE 官方帳號與我們聯繫
           </p>
           <a
-            href="https://lin.ee/6uAXvJu"
+            href={lineMsg(`找老師 ${tutor.code ?? tutor.name}`)}
             target="_blank"
             rel="noopener noreferrer"
             data-track="tutor_contact_click"

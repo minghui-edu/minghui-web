@@ -5,11 +5,13 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, MapPin, MessageCircle } from 'lucide-react';
 import { urlFor } from '@/lib/sanity/image';
+import { lineMsg } from './lineLink';
 
-type TutorTier = 'A' | 'S' | 'SS';
+type TutorTier = 'JR' | 'A' | 'S' | 'SS';
 
 type SanityTutor = {
   name: string;
+  code?: string;
   slug: string;
   title?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -24,9 +26,18 @@ const tierConfig: Record<TutorTier, { label: string; bg: string; color: string; 
   SS: { label: 'SS 級', bg: 'rgba(232,144,39,0.12)', color: 'var(--accent)',  border: 'rgba(232,144,39,0.4)' },
   S:  { label: 'S 級',  bg: 'rgba(148,163,184,0.12)', color: '#94A3B8',       border: 'rgba(148,163,184,0.4)' },
   A:  { label: 'A 級',  bg: 'rgba(30,86,160,0.1)',    color: '#1E56A0',        border: 'rgba(30,86,160,0.3)' },
+  JR: { label: '學長姐級', bg: 'rgba(99,153,34,0.12)', color: '#3B6D11',        border: 'rgba(99,153,34,0.35)' },
 };
 
 /** 依老師的專長標籤分類；一位老師可以同時出現在多個分類 */
+const TIER_FILTERS: { key: string; label: string }[] = [
+  { key: 'all', label: '全部等級' },
+  { key: 'JR', label: '學長姐級' },
+  { key: 'A', label: 'A 級' },
+  { key: 'S', label: 'S 級' },
+  { key: 'SS', label: 'SS 級' },
+];
+
 const FILTERS: { key: string; label: string; match: (tag: string) => boolean }[] = [
   { key: 'senior', label: '高中學測', match: (t) => t.startsWith('高中') },
   { key: 'junior', label: '國中會考', match: (t) => t.startsWith('國中') },
@@ -36,8 +47,10 @@ const FILTERS: { key: string; label: string; match: (tag: string) => boolean }[]
 
 export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
   const [filter, setFilter] = useState('senior');
+  const [tier, setTier] = useState('all');
   const rule = FILTERS.find((f) => f.key === filter);
-  const shown = rule ? tutors.filter((t) => (t.tags ?? []).some(rule.match)) : tutors;
+  const byTag = rule ? tutors.filter((t) => (t.tags ?? []).some(rule.match)) : tutors;
+  const shown = tier === 'all' ? byTag : byTag.filter((t) => t.tier === tier);
   const options = [...FILTERS.map(({ key, label }) => ({ key, label })), { key: 'all', label: '全部' }];
 
   return (
@@ -55,6 +68,27 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                 background: active ? 'var(--accent)' : 'transparent',
                 color: active ? 'var(--navy)' : 'var(--muted)',
                 border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`,
+                borderRadius: '9999px',
+              }}
+            >
+              {label}
+            </button>
+          );
+        })}
+      </div>
+      <div className="flex flex-wrap gap-2 mb-8 -mt-4" role="group" aria-label="依師資等級篩選老師">
+        {TIER_FILTERS.map(({ key, label }) => {
+          const active = tier === key;
+          return (
+            <button
+              key={key}
+              onClick={() => setTier(key)}
+              aria-pressed={active}
+              className="px-3 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+              style={{
+                background: active ? 'var(--navy)' : 'transparent',
+                color: active ? '#FFFFFF' : 'var(--muted)',
+                border: `1px solid ${active ? 'var(--navy)' : 'var(--border)'}`,
                 borderRadius: '9999px',
               }}
             >
@@ -112,6 +146,7 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                         className="font-bold text-base leading-tight mb-1 transition-colors duration-150 text-[var(--navy)] group-hover:text-[var(--accent)]"
                       >
                         {tutor.name}
+                        {tutor.code && <span className="ml-2 text-[11px] font-normal" style={{ color: 'var(--muted)' }}>{tutor.code}</span>}
                       </h3>
                       {tutor.title && (
                         <p className="text-xs leading-snug" style={{ color: 'var(--muted)' }}>{tutor.title}</p>
@@ -160,7 +195,7 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                   </span>
                 </Link>
                 <a
-                  href="https://lin.ee/6uAXvJu"
+                  href={lineMsg(`找老師 ${tutor.code ?? tutor.name}`)}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-track="tutor_contact_click"
@@ -172,7 +207,7 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                   style={{ border: '1px solid #00B900', color: '#00863A' }}
                 >
                   <MessageCircle aria-hidden="true" size={15} />
-                  詢問這位老師
+                  想找這位老師
                 </a>
                 </div>
               );

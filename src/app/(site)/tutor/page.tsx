@@ -6,6 +6,8 @@ import FaqSection from '@/components/ui/FaqSection';
 import { sanityClient } from '@/lib/sanity/client';
 import TutorGrid from './TutorGrid';
 import RequestBox from './RequestBox';
+import CaseBoard, { type TutorCase } from './CaseBoard';
+import { TEACHER_FORM } from './lineLink';
 
 export const revalidate = 60;
 
@@ -45,21 +47,22 @@ const features = [
   {
     icon: Banknote,
     title: '共創雙贏的收費機制',
-    desc: '學生免費媒合高品質老師，而平台在日後的家教費上絕不抽成，僅在媒合成功時向老師收取媒合費。讓老師獲得完整報酬，學生享受優質的教學服務。',
+    desc: '家長免費媒合，學費直接付給老師，平台不抽成。媒合成功後只向老師收一次媒合費，金額是一堂課的費用（2 小時時薪）；試教沒成交不收任何費用。',
     color: '#0F5132',
     bg: 'rgba(15,81,50,0.06)',
   },
 ];
 
 const steps = [
-  { num: '01', icon: ClipboardList, title: '老師填表申請', desc: '老師線上填寫表單並上傳學歷、教學履歷、自編教材或上課筆記，由我們把關師資品質。' },
-  { num: '02', icon: UserCheck,    title: '人工審核曝光', desc: '審核通過後，將由官方上架教學經驗、學生成果、教學特色至網站，供學生及家長瀏覽。' },
-  { num: '03', icon: MessageCircle, title: 'LINE 官方預約', desc: '學生及家長透過明慧教育官方 LINE 提出需求，將由官方協助聯繫與確認媒合意願。' },
-  { num: '04', icon: Handshake,    title: '媒合成功收費', desc: '當雙方媒合成功，將提供雙方聯絡方式，開始試教，並向老師收取媒合費。' },
+  { num: '01', icon: ClipboardList, title: '填表', desc: '家長填需求表，老師填報名表並上傳學歷、履歷與教材。兩邊都由我們人工審核。' },
+  { num: '02', icon: UserCheck,    title: '審核後刊登', desc: '老師依等級刊登為師資卡片；家長需求去掉姓名、學校與聯絡方式後，以案件編號刊登，每週更新。' },
+  { num: '03', icon: MessageCircle, title: 'LINE 聯繫試教', desc: '按老師卡片或案件上的按鈕，會開啟官方 LINE 並帶入編號。我們確認需求，推薦 2～3 位老師並安排試教。' },
+  { num: '04', icon: Handshake,    title: '成交開始上課', desc: '試教滿意才成交。老師付一次媒合費（一堂課費用）後交換聯絡方式，之後學費直接付給老師。' },
 ];
 
 const TUTORS_QUERY = `*[_type == "tutor" && isActive == true] | order(tier desc, _createdAt asc) {
   name,
+  code,
   "slug": slug.current,
   title,
   photo,
@@ -69,10 +72,15 @@ const TUTORS_QUERY = `*[_type == "tutor" && isActive == true] | order(tier desc,
   tier
 }`;
 
-type TutorTier = 'A' | 'S' | 'SS';
+const CASES_QUERY = `*[_type == "tutorCase" && isActive == true && dateTime(publishedAt) > dateTime(now()) - 60*60*24*14] | order(publishedAt desc) {
+  code, title, goal, mode, area, schedule, need, budget, minTier, status
+}`;
+
+type TutorTier = 'JR' | 'A' | 'S' | 'SS';
 
 type SanityTutor = {
   name: string;
+  code?: string;
   slug: string;
   title?: string;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -87,9 +95,17 @@ const tierConfig: Record<TutorTier, { label: string; bg: string; color: string; 
   SS: { label: 'SS 級', bg: 'rgba(232,144,39,0.12)', color: 'var(--accent)',  border: 'rgba(232,144,39,0.4)' },
   S:  { label: 'S 級',  bg: 'rgba(148,163,184,0.12)', color: '#94A3B8',       border: 'rgba(148,163,184,0.4)' },
   A:  { label: 'A 級',  bg: 'rgba(30,86,160,0.1)',    color: '#1E56A0',        border: 'rgba(30,86,160,0.3)' },
+  JR: { label: '學長姐級', bg: 'rgba(99,153,34,0.12)', color: '#3B6D11',        border: 'rgba(99,153,34,0.35)' },
 };
 
 const tiers: { key: TutorTier; name: string; exp: string; rate: string; desc: string }[] = [
+  {
+    key: 'JR',
+    name: '學長姐級',
+    exp: '頂大在學或剛畢業',
+    rate: 'NT$600 – 900 / 時',
+    desc: '台大等頂大學長姐，學歷與學測成績已查核。適合段考複習、基礎補強與陪讀。',
+  },
   {
     key: 'A',
     name: 'A 級',
@@ -114,11 +130,10 @@ const tiers: { key: TutorTier; name: string; exp: string; rate: string; desc: st
 ];
 
 export default async function TutorPage() {
-  const tutors: SanityTutor[] = await sanityClient.fetch(
-    TUTORS_QUERY,
-    {},
-    { next: { revalidate: 60 } },
-  );
+  const [tutors, cases]: [SanityTutor[], TutorCase[]] = await Promise.all([
+    sanityClient.fetch(TUTORS_QUERY, {}, { next: { revalidate: 60 } }),
+    sanityClient.fetch(CASES_QUERY, {}, { next: { revalidate: 60 } }),
+  ]);
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -177,7 +192,10 @@ export default async function TutorPage() {
               LINE 預約免費媒合諮詢
             </a>
             <a href="#tutors" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
-              先看精選師資
+              家長：先看精選師資
+            </a>
+            <a href="#cases" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
+              老師：看家教案件
             </a>
           </div>
           <p className="text-sm mt-4" style={{ color: 'rgba(255,255,255,0.5)' }}>家長諮詢與媒合不收費，3 個工作天內回覆。</p>
@@ -254,10 +272,10 @@ export default async function TutorPage() {
               師資分級制度
             </h2>
             <p className="text-sm" style={{ color: 'var(--muted)' }}>
-              所有老師依教學經歷與教學能力分為三個等級，時薪範圍公開透明，讓你在媒合前就能掌握預算。
+              所有老師依學歷、教學經歷與教學能力分為四個等級，時薪範圍公開透明，讓你在媒合前就能掌握預算。
             </p>
           </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {tiers.map(({ key, name, exp, rate, desc }) => {
               const tc = tierConfig[key];
               return (
@@ -308,15 +326,48 @@ export default async function TutorPage() {
 
       <RequestBox />
 
+      {/* ── 家教案件（給老師） ─────────────────── */}
+      <section id="cases" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
+        <div className={inner}>
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+            <div>
+              <SectionLabel>家教案件</SectionLabel>
+              <h2 className="font-display font-bold text-3xl md:text-4xl mb-3" style={{ color: 'var(--navy)' }}>
+                老師找學生
+              </h2>
+              <p className="text-sm" style={{ color: 'var(--muted)' }}>
+                家長需求經審核、去掉個資後刊登，每週更新，刊登 14 天自動下架。按「我要應徵」會開啟官方 LINE 並帶入案件編號。
+              </p>
+            </div>
+            <a
+              href={TEACHER_FORM}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="tutor_apply_click"
+              data-cta-location="cases"
+              data-item-name="老師報名表"
+              className="inline-flex items-center gap-2 px-6 py-3 font-semibold text-sm shrink-0"
+              style={{ border: '1px solid var(--navy)', color: 'var(--navy)' }}
+            >
+              <GraduationCap aria-hidden="true" size={16} />
+              還沒報名？填老師報名表
+            </a>
+          </div>
+          <CaseBoard cases={cases} />
+        </div>
+      </section>
+
       {/* ── FAQ ───────────────────────────────── */}
       <FaqSection items={[
         { q: '專業家教適合哪些學生？', a: '專業家教適合需要補強特定科目、建立讀書方法、準備考試，或希望提升整體學習效率的學生。無論是國內升學、海外申請，還是單純想提升學科能力，都能透過家教媒合找到合適的老師。' },
         { q: '明慧教育的家教和一般家教有什麼不同？', a: '每位老師上課前會先看學生程度，再一起調整讀書習慣、排長期進度。除了課業，也和學生建立亦師亦友的關係。' },
         { q: '什麼是好的家教老師？SS級的標準？', a: '一個頂尖的老師除了大量教學經驗的累積，也對於課程內容能形成一套自己的見解，並有能力親自編撰教材。SS 級老師都有自己的一套講義。' },
         { q: '專業家教只適合準備考試的學生嗎？', a: '不一定。除了考試準備之外，專業家教也適合想建立讀書習慣、改善學習效率，或希望提前打好基礎的學生，不限科目與學習階段。' },
-        { q: '什麼是「零抽成」家教媒合？', a: '媒合成功後，我們只向老師收一次性媒合費，後續老師收到的所有家教費用我們完全不抽成。這讓老師可以專注在教學品質，學生也能和老師建立長期穩定的師生關係。' },
+        { q: '什麼是「零抽成」家教媒合？', a: '媒合成功後，我們只向老師收一次媒合費，後續學費由家長直接付給老師，我們完全不抽成。這讓老師可以專注在教學品質，學生也能和老師建立長期穩定的師生關係。' },
+        { q: '媒合費是多少？誰付？', a: '家長完全免費。老師在媒合成功後付一次媒合費，金額是一堂課的費用（2 小時時薪），例如時薪 1,000 元的老師付 2,000 元。試教沒成交不收任何費用。' },
+        { q: '學長姐級和 A、S、SS 級有什麼不同？', a: '學長姐級是台大等頂大的在學學長姐，學歷與學測成績都查核過，時薪較親民，適合段考複習、基礎補強與陪讀。A、S、SS 級是有多年教學經驗的老師，適合升學衝刺與長期規劃。學長姐級老師教滿一年、家長評價好，可以升為 A 級。' },
         { q: '家教老師的資格如何審核？', a: '每位老師都需提交學歷證明（海內外頂尖名校優先），並通過我們的背景審查與教學能力評估，確保師資品質。我們不開放自由刊登，每位老師都經過篩選。' },
-        { q: '如何開始申請家教媒合？', a: '加入我們的 LINE 官方帳號，說明你的需求（心儀的老師、科目、目標、時間、地點），我們會在 3 個工作天內為你確認雙方意願，並安排試教。' },
+        { q: '如何開始申請家教媒合？', a: '在師資卡片按「想找這位老師」，或填寫家長需求表（約 3 分鐘），我們會用 LINE 聯絡你，在 3 個工作天內確認雙方意願並安排試教。' },
         { q: '如果試教後不滿意，可以更換老師嗎？', a: '可以。我們重視師生適配度，如果試教後雙方不合適，可以提出重新配對，確保你找到真正合適的師資。' },
       ]} />
 
@@ -324,10 +375,10 @@ export default async function TutorPage() {
       <section className="py-12" style={{ background: 'var(--cream)', borderTop: '1px solid var(--border)' }}>
         <div className={`${inner} flex flex-col sm:flex-row items-center justify-between gap-4`}>
           <p className="text-sm" style={{ color: 'var(--muted)' }}>
-            你是老師、想加入明慧教育師資群？填寫履歷，我們審核後會與你聯絡。
+            你是老師、想加入明慧教育師資群？填寫報名表，我們審核、定級後刊登，有適合的案件會優先通知你。
           </p>
           <TrackedLink
-            href="https://forms.gle/BBoFZZ7gawijSuyj9"
+            href={TEACHER_FORM}
             ga={{ event: 'tutor_apply_click', location: 'page_bottom', name: '老師填寫履歷表單' }}
             target="_blank"
             rel="noopener noreferrer"
@@ -335,7 +386,7 @@ export default async function TutorPage() {
             style={{ border: '1px solid var(--navy)', color: 'var(--navy)' }}
           >
             <GraduationCap aria-hidden="true" size={16} />
-            老師填寫履歷表單
+            填老師報名表
           </TrackedLink>
         </div>
       </section>

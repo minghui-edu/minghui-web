@@ -6,6 +6,7 @@ export const tutorSchema = defineType({
   type: 'document',
   fields: [
     defineField({ name: 'name', title: '姓名', type: 'string', validation: (Rule) => Rule.required() }),
+    defineField({ name: 'code', title: '老師編號（例：T023）', type: 'string', description: '家長按「想找這位老師」時會帶入 LINE' }),
     defineField({ name: 'slug', title: '網址識別碼', type: 'slug', options: { source: 'name' } }),
     defineField({ name: 'title', title: '學歷/頭銜', type: 'string' }),
     defineField({ name: 'photo', title: '大頭照', type: 'image', options: { hotspot: true } }),
@@ -40,6 +41,7 @@ export const tutorSchema = defineType({
       type: 'string',
       options: {
         list: [
+          { title: '學長姐級 — 頂大在學生或剛畢業，時薪 600–900', value: 'JR' },
           { title: 'A 級 — 至少 1 年教學經驗，時薪 900–1200', value: 'A' },
           { title: 'S 級 — 至少 5 年教學經驗，時薪 1200–1500', value: 'S' },
           { title: 'SS 級 — 自建教材 + 5000 小時以上，時薪 1500 起', value: 'SS' },
@@ -59,7 +61,7 @@ export const tutorSchema = defineType({
   preview: {
     select: { title: 'name', subtitle: 'tier', media: 'photo' },
     prepare({ title, subtitle }) {
-      return { title, subtitle: subtitle ? `${subtitle} 級` : '未設定等級' };
+      return { title, subtitle: subtitle === 'JR' ? '學長姐級' : subtitle ? `${subtitle} 級` : '未設定等級' };
     },
   },
 });

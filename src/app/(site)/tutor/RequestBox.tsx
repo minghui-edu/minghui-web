@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { MessageCircle, Copy } from 'lucide-react';
+import { MessageCircle, Copy, FileText } from 'lucide-react';
+import { PARENT_FORM } from './lineLink';
 
 const TEMPLATE = `年級／科目：
 目標（段考、學測、分科、其他）：
@@ -30,10 +31,10 @@ export default function RequestBox() {
           家長預約
         </p>
         <h2 className="font-display font-bold text-3xl md:text-4xl mb-4" style={{ color: 'var(--navy)' }}>
-          把需求貼到 LINE，我們幫你找老師
+          告訴我們需求，我們幫你找老師
         </h2>
         <p className="text-sm leading-relaxed mb-6" style={{ color: 'var(--muted)' }}>
-          複製下面的格式，填好後傳到明慧教育官方 LINE。姓名、學校和住址先不用填，等雙方確認意願後再聯絡。
+          填家長需求表最完整（約 3 分鐘），我們會依孩子的程度、目標和時間推薦 2～3 位老師。也可以複製下面的格式，直接傳到明慧教育官方 LINE。
         </p>
         <pre
           className="p-5 mb-5 text-sm leading-loose whitespace-pre-wrap bg-white"
@@ -42,6 +43,19 @@ export default function RequestBox() {
           {TEMPLATE}
         </pre>
         <div className="flex flex-wrap items-center gap-3">
+          <a
+            href={PARENT_FORM}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="tutor_request_form_click"
+            data-cta-location="request_box"
+            data-item-name="家長需求表"
+            className="inline-flex items-center gap-2 px-6 py-3 font-semibold text-sm"
+            style={{ background: 'var(--navy)', color: '#FFFFFF' }}
+          >
+            <FileText aria-hidden="true" size={16} />
+            填家長需求表
+          </a>
           <button
             type="button"
             onClick={copy}
