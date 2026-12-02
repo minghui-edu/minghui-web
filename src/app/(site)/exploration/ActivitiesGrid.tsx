@@ -163,18 +163,24 @@ function ActivityCard({ act, large = false }: { act: SanityActivity; large?: boo
   );
 }
 
-export function ActivitiesGrid({ activities }: { activities: SanityActivity[] }) {
+const isPast = (a: SanityActivity) => a.status === '已結束' || a.status === '已額滿';
+
+/** mode="open"：上方只放報名中／即將開放；mode="past"：頁面下方的歷屆活動回顧 */
+export function ActivitiesGrid({ activities: all, mode = 'open' }: { activities: SanityActivity[]; mode?: 'open' | 'past' }) {
   const [expanded, setExpanded] = useState(false);
+  const activities = mode === 'past' ? all.filter(isPast) : all.filter((a) => !isPast(a));
 
   if (activities.length === 0) {
     return (
       <p className="text-center py-12" style={{ color: 'var(--muted)' }}>
-        目前尚無公開活動，請稍後再查看。
+        {mode === 'past' ? '活動回顧整理中。' : '下一梯次即將公布，歡迎加入官方 LINE 搶先收到通知。'}
       </p>
     );
   }
 
-  const featuredAct = activities.find((a) => a.status === '報名中') ?? activities.find((a) => a.featured);
+  const featuredAct = mode === 'past'
+    ? undefined
+    : activities.find((a) => a.status === '報名中') ?? activities.find((a) => a.featured) ?? activities[0];
   const restActs = [...activities.filter((a) => a !== featuredAct)]
     .sort((a, b) => parseDateForSort(b.date) - parseDateForSort(a.date));
   const visibleRest = expanded ? restActs : restActs.slice(0, INITIAL_COUNT);
