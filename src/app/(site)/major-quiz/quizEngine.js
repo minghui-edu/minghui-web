@@ -1,6 +1,7 @@
 // 科系羅盤測驗引擎（由 build_site.py 從科系羅盤上線版自動產生，請勿手改）
 // 2026-11-26 在官網直接修改（分享按鈕、喜歡的科目、計分放緩、兩個方向說明、分享碼 v2），請一併改回 build_site.py 的來源
 // 2026-12-02 在官網直接修改（完整報告付費入口：reportURL、完整報告區塊、LINE 卡片），請一併改回 build_site.py 的來源
+// 2026-12-02 第二次修改（Timy 要求：寫明價格、按鈕改「加入官方 LINE 領取報告」、傳「科系報告」並附級分與分享連結、加「複製測驗分享連結」按鈕），請一併改回 build_site.py 的來源
 /* eslint-disable */
 export function mountQuiz(app){
 const byId=id=>app.querySelector('#'+CSS.escape(id));
@@ -1802,7 +1803,7 @@ function nextSteps(r){
     out.push({key:"overseas",eyebrow:"海外名校遊學",title:"親自走進國外大學看看",
       desc:"參訪名校、和當地留學生交流，提早想像在國外讀書的樣子。",btn:"看遊學行程",href:SITE+"/overseas"});
   out.push({key:"line",eyebrow:"完整報告",title:"把結果展開成你的專屬報告",
-    desc:"18 學群排序、19 面向分布、補哪一科最划算，以及前三學群全部校系的落點。按下按鈕會開啟明慧 LINE，自動帶入你的測驗結果。",btn:"取得完整報告",href:sharedView?LINE_URL:reportURL(),ext:true,cta:"report"});
+    desc:"18 學群排序、19 面向分布、補哪一科最划算，以及前三學群全部校系的落點。付費報告，原價 399，LINE 好友價 299。加入明慧官方 LINE，傳「科系報告」就能領取。",btn:"加入官方 LINE 領取報告",href:sharedView?LINE_URL:reportURL(),ext:true,cta:"report"});
   return out;
 }
 function nextHTML(r){
@@ -1826,11 +1827,17 @@ function encodeShare(){
   if(follow&&followDone(follow.g)) parts.push("f"+follow.ans.join("-"));
   return parts.join(".");
 }
-/* 完整報告：開啟明慧 LINE 並帶入分享碼（付款與交付在 LINE 由真人處理） */
-const LINE_OA="@minghuiedu";
+/* 完整報告：開啟明慧 LINE 並帶入關鍵字「科系報告」（觸發自動回覆），分享連結由學生另外貼上 */
+const LINE_OA="@minghuiedu", REPORT_KW="科系報告";
 function reportURL(){
-  const msg="我想取得科系羅盤完整報告\n分享碼："+encodeShare()+"\n（付款後請再傳模擬考級分與 Email）";
-  return "https://line.me/R/oaMessage/"+encodeURIComponent(LINE_OA)+"/?"+encodeURIComponent(msg);
+  return "https://line.me/R/oaMessage/"+encodeURIComponent(LINE_OA)+"/?"+encodeURIComponent(REPORT_KW);
+}
+function myShareURL(){ return location.origin+location.pathname+"#r="+encodeShare(); }
+async function copyMyShare(){
+  const st=byId("reportCopyStatus"), url=myShareURL(); let ok=false;
+  try{ await navigator.clipboard.writeText(url); ok=true; }catch(e){}
+  if(st) st.textContent=ok?"已複製，到 LINE 貼上即可":"請手動複製："+url;
+  track("quiz_cta",ok?"report_copy":"report_copy_failed");
 }
 function decodeShare(code){
   const p=code.split(".");
@@ -1959,8 +1966,12 @@ function renderResult(){
         <li>每個學群在學什麼、自主學習與學習歷程方向、第二階段常見準備</li>
       </ul>
       ${sharedView?'<p class="note">這是朋友的結果。想要自己的完整報告，請先做一次測驗。</p>'
-        :`<a class="btn" href="${reportURL()}" target="_blank" rel="noopener noreferrer" data-cta="report">取得完整報告</a>
-      <p class="note">按下後會開啟明慧教育官方 LINE，訊息已帶入你的測驗結果，送出即可。付款與交付方式會在 LINE 說明；有填模擬考級分，報告的落點分析會更完整。</p>`}
+        :`<p><b>完整報告原價 399，LINE 好友首發價 299。</b>按下按鈕加入明慧官方 LINE，傳「科系報告」，再附上各科模擬考級分（沒有就填「無」）和這次的測驗分享連結。有級分，落點和補科分析才算得出來。</p>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn" href="${reportURL()}" target="_blank" rel="noopener noreferrer" data-cta="report">加入官方 LINE 領取報告</a>
+        <button class="btn ghost" type="button" id="reportCopy">複製測驗分享連結</button>
+        <span class="share-status" id="reportCopyStatus" role="status" aria-live="polite"></span>
+      </div>`}
     </section>
 
     <details class="algo${fresh?" reveal":""}">
@@ -1990,6 +2001,7 @@ function renderResult(){
     const c=byId("cards"); if(c) c.scrollIntoView({behavior:"smooth",block:"start"});
   };
   byId("again").onclick=()=>{clearShare();follow=null;answers=[];scores=null;renderIntro();toTop();};
+  const rc=byId("reportCopy"); if(rc) rc.onclick=copyMyShare;
   app.querySelectorAll("[data-cta]").forEach(a=>a.addEventListener("click",()=>track("quiz_cta",a.dataset.cta,a.dataset.item)));
   const sh=byId("share"); if(sh) sh.onclick=()=>shareResult(sh);
   const sc2=byId("shareCopy"); if(sc2) sc2.onclick=copyShare;
