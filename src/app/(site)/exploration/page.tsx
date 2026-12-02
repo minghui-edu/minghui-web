@@ -443,19 +443,6 @@ export default async function ExplorationPage() {
         </div>
       </section>
 
-      {/* ── 歷屆活動回顧（已結束的營隊與講座） ──────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
-        <div className={inner}>
-          <div className="text-center mb-14">
-            <SectionLabel>活動回顧</SectionLabel>
-            <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              歷屆營隊與講座
-            </h2>
-          </div>
-          <ActivitiesGrid activities={activities} mode="past" />
-        </div>
-      </section>
-
       {/* ── FAQ ───────────────────────────────── */}
       <FaqSection items={[
         { q: '科系探索營隊是什麼？', a: '科系探索營隊是透過課程體驗、主題活動、案例討論與互動任務，幫助學生了解不同科系的內容與未來方向。不是一般的體驗活動，而是有系統地引導學生認識科系學習內容、能力需求與職涯出路。' },
