@@ -37,6 +37,9 @@ type SanityNote = {
   paperUrl?: string;
   paperPrice?: number;
   paperNote?: string;
+  shopeeUrl?: string;
+  shopeeSold?: string;
+  shopeeRating?: number;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   previewImages?: any[];
 };
@@ -73,7 +76,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     `*[_type == "note" && slug.current == $slug][0]{
       _id, title, slug, cover, subject, tagline, trialKeyword, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
-      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, previewImages
+      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, previewImages
     }`,
     { slug: id }
   );
@@ -215,6 +218,25 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
               <div className="font-display font-bold" style={{ color: 'var(--accent-light)', fontSize: '2rem' }}>
                 {priceLabel}
               </div>
+              {note.shopeeUrl && (note.shopeeSold || note.shopeeRating != null) && (
+                <a
+                  href={note.shopeeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="note_shopee_proof_click"
+                  data-item-name={note.title}
+                  className="inline-flex items-center gap-1.5 text-sm hover:underline"
+                  style={{ color: 'rgba(255,255,255,0.8)' }}
+                >
+                  {note.shopeeSold && <span>蝦皮已售出 {note.shopeeSold} 本</span>}
+                  {note.shopeeSold && note.shopeeRating != null && <span aria-hidden="true">・</span>}
+                  {note.shopeeRating != null && (
+                    <span>
+                      <span aria-hidden="true" style={{ color: 'var(--accent-light)' }}>★</span> {note.shopeeRating} 星
+                    </span>
+                  )}
+                </a>
+              )}
               <a
                 href={buyHref}
                 target={note.purchaseUrl ? '_blank' : undefined}

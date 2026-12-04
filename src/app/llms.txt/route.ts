@@ -24,7 +24,7 @@ const FEATURED_ARTICLES = [
 ];
 
 type Activity = { title: string; slug: string; date?: string; duration?: string; location?: string; audience?: string; price?: number; groupOffer?: string };
-type Note = { title: string; slug: string; price?: number; pages?: number };
+type Note = { title: string; slug: string; price?: number; pages?: number; shopeeSold?: string; shopeeRating?: number };
 type Article = { title: string; slug: string; summary?: string };
 
 const money = (n?: number) => (n != null ? `NT$${n.toLocaleString('en-US')}` : '');
@@ -38,7 +38,7 @@ export async function GET() {
       .catch(() => [] as Activity[]),
     sanityClient
       .fetch<Note[]>(
-        `*[_type == "note" && isAvailable == true] | order(coalesce(sortOrder, 999) asc){ title, "slug": slug.current, price, pages }`
+        `*[_type == "note" && isAvailable == true] | order(coalesce(sortOrder, 999) asc){ title, "slug": slug.current, price, pages, shopeeSold, shopeeRating }`
       )
       .catch(() => [] as Note[]),
     sanityClient
@@ -86,7 +86,7 @@ export async function GET() {
       `- [學測高分筆記](${BASE}/notes)：依歷屆學測試卷整理的 PDF 電子檔筆記，共 ${notes.length} 本，官網售價 ${money(Math.min(...prices))}～${money(Math.max(...prices))}。多本可先在官方 LINE 免費試讀。`
     );
     for (const n of notes) {
-      L.push(`  - [${n.title}](${BASE}/notes/${n.slug})${n.price != null ? `：${money(n.price)}` : ''}${n.pages ? `，${n.pages} 頁` : ''}`);
+      L.push(`  - [${n.title}](${BASE}/notes/${n.slug})${n.price != null ? `：${money(n.price)}` : ''}${n.pages ? `，${n.pages} 頁` : ''}${n.shopeeSold ? `，蝦皮已售出 ${n.shopeeSold} 本` : ''}${n.shopeeRating != null ? `，蝦皮評分 ${n.shopeeRating} 星` : ''}`);
     }
   }
   L.push(`- [論文與研究顧問](${BASE}/thesis)：期刊選擇策略、審稿流程、重修再投稿與文獻整理。`);

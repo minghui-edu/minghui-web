@@ -50,6 +50,9 @@ export const noteSchema = defineType({
     defineField({ name: 'paperUrl',     title: '紙本版購買連結（賣貨便等，選填）', type: 'url', description: '填了才會在商品頁顯示「購買紙本版」按鈕' }),
     defineField({ name: 'paperPrice',   title: '紙本版售價（NT$）', type: 'number' }),
     defineField({ name: 'paperNote',    title: '紙本版說明（一句話）', type: 'string', description: '例如：7-11 取貨付款，運費 38 元由買家付' }),
+    defineField({ name: 'shopeeUrl',    title: '蝦皮商品頁連結（選填）', type: 'url', description: '填了才會在商品頁顯示蝦皮銷量與評分' }),
+    defineField({ name: 'shopeeSold',   title: '蝦皮已售出（顯示用文字）', type: 'string', description: '寫整數級距，例如 800+，不用常更新' }),
+    defineField({ name: 'shopeeRating', title: '蝦皮評分', type: 'number', description: '例如 4.9' }),
     defineField({
       name: 'previewImages',
       title: '筆記預覽圖片（最多 10 張）',
