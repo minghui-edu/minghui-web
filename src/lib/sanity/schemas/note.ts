@@ -14,7 +14,7 @@ export const noteSchema = defineType({
       name: 'category',
       title: '商城分類',
       type: 'string',
-      options: { list: ['作文', '英文詞彙', '國文', '數學', '自然', '國中會考'] },
+      options: { list: ['作文', '英文詞彙', '國文', '數學', '自然', '社會', '國中會考'] },
     }),
     defineField({ name: 'sortOrder',   title: '排序（數字小的排前面）', type: 'number' }),
     defineField({ name: 'trialKeyword', title: '免費試讀的 LINE 關鍵字', type: 'string', description: '只能填 LINE 關鍵字總表上已存在的詞，例如 英作、國寫、單字' }),

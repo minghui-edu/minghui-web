@@ -67,8 +67,9 @@ const CATEGORIES = [
   { key: '英文詞彙', label: '英文詞彙', desc: '高頻單字、替換詞，寫作和閱讀都用得到' },
   { key: '國文', label: '國文', desc: '國學常識與文學史，6 部 46 單元' },
   { key: '數學', label: '數學', desc: '微積分、考場作答策略' },
-  { key: '自然', label: '自然', desc: '物理、地科、生物，117 學測版' },
-  { key: '國中會考', label: '國中會考', desc: '會考國文作文' },
+  { key: '自然', label: '自然', desc: '物理、化學、生物、地科，五年學測考點' },
+  { key: '社會', label: '社會', desc: '公民與社會，五年學測考點' },
+  { key: '國中會考', label: '國中會考', desc: '會考國文作文、理化、生物' },
 ];
 
 const trustPoints = [
