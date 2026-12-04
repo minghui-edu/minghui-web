@@ -54,6 +54,20 @@ export const noteSchema = defineType({
     defineField({ name: 'shopeeSold',   title: '蝦皮已售出（顯示用文字）', type: 'string', description: '寫整數級距，例如 800+，不用常更新' }),
     defineField({ name: 'shopeeRating', title: '蝦皮評分', type: 'number', description: '例如 4.9' }),
     defineField({
+      name: 'excerpt',
+      title: '試閱內容摘錄（文字，給讀者與 AI 看）',
+      type: 'array',
+      description: '每段一個標題＋內文。內文每行一句，「・」開頭會變成條列',
+      of: [{
+        type: 'object',
+        name: 'excerptSection',
+        fields: [
+          { name: 'title', title: '標題', type: 'string' },
+          { name: 'body', title: '內文', type: 'text', rows: 8 },
+        ],
+      }],
+    }),
+    defineField({
       name: 'previewImages',
       title: '筆記預覽圖片（最多 10 張）',
       type: 'array',

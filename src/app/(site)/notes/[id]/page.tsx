@@ -40,6 +40,7 @@ type SanityNote = {
   shopeeUrl?: string;
   shopeeSold?: string;
   shopeeRating?: number;
+  excerpt?: { _key: string; title?: string; body?: string }[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   previewImages?: any[];
 };
@@ -76,7 +77,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     `*[_type == "note" && slug.current == $slug][0]{
       _id, title, slug, cover, subject, tagline, trialKeyword, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
-      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, previewImages
+      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, excerpt, previewImages
     }`,
     { slug: id }
   );
@@ -374,6 +375,46 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.description}</p>
               </div>
             ) : null}
+
+            {/* ②-b 試閱內容摘錄（文字版，AI 讀得到） */}
+            {note.excerpt && note.excerpt.length > 0 && (
+              <div
+                className="p-8"
+                style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
+              >
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(201,162,39,0.08)' }}>
+                    <BookOpen aria-hidden="true" size={18} style={{ color: 'var(--accent)' }} />
+                  </div>
+                  <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>免費試閱：書中內容摘錄</h2>
+                </div>
+                <p className="text-xs mb-6" style={{ color: 'var(--muted)' }}>以下節錄自完整版筆記，完整內容請見上方目錄。</p>
+                <div className="space-y-7">
+                  {note.excerpt.map((sec) => {
+                    const lines = (sec.body ?? '').split('\n').map((l) => l.trim()).filter(Boolean);
+                    return (
+                      <div key={sec._key}>
+                        {sec.title && (
+                          <h3 className="font-bold text-base mb-3" style={{ color: 'var(--navy)' }}>{sec.title}</h3>
+                        )}
+                        <div className="space-y-2">
+                          {lines.map((line, i) =>
+                            line.startsWith('・') ? (
+                              <p key={i} className="flex items-start gap-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                                <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} aria-hidden="true" />
+                                <span>{line.slice(1)}</span>
+                              </p>
+                            ) : (
+                              <p key={i} className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{line}</p>
+                            )
+                          )}
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
 
             {/* ③ 內容目錄 */}
             {note.contents && note.contents.length > 0 && (
