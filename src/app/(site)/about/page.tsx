@@ -123,6 +123,12 @@ const coreValues = [
 
 const mediaItems = [
   {
+    outlet: '工商時報',
+    title: '人機協作新時代 財經新聞更接地氣：明慧教育創辦人賴森奎受訪（2026/12/2）',
+    href: 'https://www.ctee.com.tw/news/20261202700123-439901',
+    image: '/media/ctee-2026-12-02-laisenkui.jpg',
+  },
+  {
     outlet: '壹電視 NEXT TV',
     title: '台大碩士生「黃金家教」年收破百萬，家教行程滿檔，學生凌晨2點也要上課！',
     href: 'https://youtu.be/5OYc3CdTUEQ?si=kp3iLx6QLt60Hm0W',
