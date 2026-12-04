@@ -175,44 +175,70 @@ export default async function TutorPage() {
           </h1>
           <div className="gold-rule w-20 mb-8" aria-hidden="true" />
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
-            提供海內外升學輔導、各科補強與考試準備等專業家教，嚴選頂尖師資，以嚴謹、精緻的媒合流程，享受真正優質的教學服務。
+            升學輔導、各科補強、考試準備。家長刊登需求，老師看案件應徵，師資都經學歷與教學審核。
           </p>
-          <div className="flex flex-wrap items-center gap-4 mt-10">
-            <a
-              href="https://lin.ee/6uAXvJu"
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="tutor_contact_click"
-              data-cta-location="hero"
-              data-item-name="家教媒合諮詢"
-              data-item-category="tutor"
-              className="inline-flex items-center gap-2 px-8 py-4 font-semibold text-base"
-              style={{ background: '#00B900', color: '#FFFFFF' }}
-            >
-              <MessageCircle aria-hidden="true" size={20} />
-              LINE 預約免費媒合諮詢
-            </a>
-            <a
-              href={PARENT_FORM}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-track="tutor_request_form_click"
-              data-cta-location="hero"
-              data-item-name="家長需求表"
-              className="inline-flex items-center gap-2 px-8 py-4 font-semibold text-base"
-              style={{ background: 'var(--accent)', color: 'var(--navy)' }}
-            >
-              <FileText aria-hidden="true" size={20} />
-              家長填需求表
-            </a>
-            <a href="#tutors" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
-              家長：先看精選師資
-            </a>
-            <a href="#cases" className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide">
-              老師：看家教案件
-            </a>
+          <div className="grid sm:grid-cols-2 gap-4 mt-10 max-w-3xl">
+            {/* 家長 */}
+            <div className="p-6" style={{ background: 'rgba(12,16,72,0.88)', border: '1px solid rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)' }}>
+              <p className="text-xs font-bold tracking-[0.2em] mb-4" style={{ color: 'var(--accent-light)' }}>我是家長</p>
+              <a
+                href={PARENT_FORM}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="tutor_request_form_click"
+                data-cta-location="hero"
+                data-item-name="家長需求表"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 font-semibold text-base"
+                style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+              >
+                <FileText aria-hidden="true" size={19} />
+                刊登家教需求
+              </a>
+              <div className="flex justify-between gap-3 mt-4 text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                <a href="#tutors" className="underline underline-offset-4 hover:text-white">看精選師資</a>
+                <a
+                  href="https://lin.ee/6uAXvJu"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="tutor_contact_click"
+                  data-cta-location="hero"
+                  data-item-name="家教媒合諮詢"
+                  data-item-category="tutor"
+                  className="inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-white"
+                >
+                  <MessageCircle aria-hidden="true" size={15} />
+                  LINE 免費諮詢
+                </a>
+              </div>
+            </div>
+            {/* 老師 */}
+            <div className="p-6" style={{ background: 'rgba(12,16,72,0.88)', border: '1px solid rgba(255,255,255,0.18)', backdropFilter: 'blur(4px)' }}>
+              <p className="text-xs font-bold tracking-[0.2em] mb-4" style={{ color: 'var(--accent-light)' }}>我是老師</p>
+              <a
+                href="#cases"
+                data-track="tutor_cases_view_click"
+                data-cta-location="hero"
+                className="flex items-center justify-center gap-2 px-6 py-3.5 font-semibold text-base"
+                style={{ background: '#FFFFFF', color: 'var(--navy)' }}
+              >
+                <ClipboardList aria-hidden="true" size={19} />
+                看家教案件
+              </a>
+              <div className="flex justify-between gap-3 mt-4 text-sm" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                <a
+                  href={TEACHER_FORM}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="tutor_teacher_form_click"
+                  data-cta-location="hero"
+                  className="underline underline-offset-4 hover:text-white"
+                >
+                  刊登老師履歷
+                </a>
+              </div>
+            </div>
           </div>
-          <p className="text-sm mt-4" style={{ color: 'rgba(255,255,255,0.5)' }}>家長諮詢與媒合不收費，3 個工作天內回覆。</p>
+          <p className="text-sm mt-4" style={{ color: 'rgba(255,255,255,0.5)' }}>家長刊登與媒合不收費，3 個工作天內回覆。</p>
         </div>
       </section>
 
