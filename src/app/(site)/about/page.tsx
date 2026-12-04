@@ -5,10 +5,10 @@ import { TrackedLink } from '@/components/ui/TrackedLink';
 
 export const metadata: Metadata = {
   title: '關於明慧教育',
-  description: '明慧教育創立於2025年，在此之前團隊已累積了12年的補教教育經驗，並曾舉辦超過 20 梯次營隊，協助 10,000+ 學生找到未來方向， 120+ 錄取世界前100名校。',
+  description: '明慧教育 2025 年成立。創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。曾舉辦超過 20 梯次營隊，協助 10,000+ 學生找到未來方向。',
   openGraph: {
     title: '關於明慧教育',
-    description: '12年補教教育經驗，舉辦超過 20 梯次營隊，協助 10,000+ 學生找到未來方向。',
+    description: '明慧教育 2025 年成立，創辦人賴森奎累積 12 年家教與教學經驗，舉辦超過 20 梯次營隊。',
     url: 'https://www.minghuiedu.com/about',
     images: [{ url: '/og/about.jpg', width: 1200, height: 630 }],
   },
@@ -38,7 +38,7 @@ const achievements = [
     items: [
       { label: '萬名見證', desc: '服務超過 10,000 名學員，足跡遍及台灣、上海、深圳、北京、東莞、英國、越南、關島、奧勒岡、紐約、墨爾本。' },
       { label: '專業巡迴', desc: '受邀至台北、北京、重慶、長沙、廣東等地舉辦筆記教學講座，聽眾累計 6,000 人。' },
-      { label: '百大推手', desc: '120+ 位學子錄取世界前 100 名校，教學成果斐然。' },
+      { label: '百大推手', desc: '創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。' },
     ],
   },
   {
@@ -158,17 +158,24 @@ const organizationSchema = {
   name: '明慧教育',
   alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
   sameAs: [
-    'https://www.facebook.com/delc2022',
-    'https://www.instagram.com/delc_2022',
+    'https://www.instagram.com/minghuiedu',
+    'https://www.threads.com/@minghuiedu',
     'https://www.youtube.com/@gotontu4507',
     'https://lin.ee/6uAXvJu',
+    'https://shopee.tw/b03502107',
   ],
+  brand: {
+    '@type': 'Brand',
+    name: 'DELC 台大科系探索營',
+    url: 'https://www.minghuiedu.com/exploration',
+    sameAs: ['https://www.facebook.com/delc2022', 'https://www.instagram.com/delc_2022'],
+  },
   url: 'https://www.minghuiedu.com',
   logo: {
     '@type': 'ImageObject',
     url: 'https://www.minghuiedu.com/logo.png',
   },
-  description: '明慧教育由台大校友創立，深耕補教教育超過12年，協助10,000+學生找到未來方向，120+學生錄取世界前100名校。',
+  description: '明慧教育 2025 年由台大校友賴森奎創立。創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。',
   foundingDate: '2025',
   founders: [
     {
@@ -191,7 +198,7 @@ const webPageSchema = {
   '@id': 'https://www.minghuiedu.com/about#webpage',
   url: 'https://www.minghuiedu.com/about',
   name: '關於明慧教育',
-  description: '明慧教育創立於2012年，12年補教教育經驗，協助10,000+學生找到未來方向。',
+  description: '明慧教育 2025 年成立，創辦人賴森奎累積 12 年家教與教學經驗，協助 10,000+ 學生找到未來方向。',
   isPartOf: { '@id': 'https://www.minghuiedu.com/#website' },
   speakable: {
     '@type': 'SpeakableSpecification',
@@ -263,7 +270,7 @@ export default function AboutPage() {
                 明慧教育：創辦宗旨與卓越實績
               </h2>
               <p className="text-base leading-relaxed mb-8" style={{ color: 'var(--muted)' }}>
-                由台大校友團隊創立，深耕補教逾 12 年。致力以「沉浸式實作與啟發」教學，打破資訊落差，
+                明慧教育 2025 年由台大校友賴森奎創立。創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。致力以「沉浸式實作與啟發」教學，打破資訊落差，
                 透過資源共享與專業引導，助學子在迷惘中勇敢逐夢。
               </p>
               <div className="space-y-8">
