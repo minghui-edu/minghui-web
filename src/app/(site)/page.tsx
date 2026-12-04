@@ -151,36 +151,60 @@ function ServiceCard({ num, title, desc, cta, href, accentVar, accentBg, accentB
 
 /* ─── Page ──────────────────────────────────── */
 
+const SHOPEE_SHOP_URL = 'https://shopee.tw/b03502107';
+
 const organizationSchema = {
   '@context': 'https://schema.org',
   '@type': 'EducationalOrganization',
+  '@id': 'https://www.minghuiedu.com/#organization',
   name: '明慧教育',
   alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
   url: 'https://www.minghuiedu.com',
   logo: 'https://www.minghuiedu.com/logo.svg',
-  description: '明慧教育提供科系探索營隊、海外名校遊學、專業家教媒合、高分筆記與論文顧問服務，幫助學生找到未來的方向。',
+  description: '明慧教育提供科系探索營隊、海外名校遊學、專業家教媒合、高分筆記與論文顧問服務，幫助學生找到未來的方向。旗下品牌 DELC 台大科系探索營由明慧教育主辦。',
   foundingDate: '2025',
   areaServed: 'TW',
+  founder: { '@type': 'Person', name: '賴森奎', url: 'https://www.minghuiedu.com/about', sameAs: ['https://www.instagram.com/timy0514'] },
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',
     bestRating: '5',
     worstRating: '1',
     ratingCount: '500',
-    description: '97% 學員滿意度，基於 500 位學員回饋',
+    description: '蝦皮賣場 500 則買家評價，平均 4.9 星',
   },
   sameAs: [
-    'https://www.facebook.com/delc2022',
-    'https://www.instagram.com/delc_2022',
+    'https://www.instagram.com/minghuiedu',
+    'https://www.threads.com/@minghuiedu',
     'https://www.youtube.com/@gotontu4507',
     'https://lin.ee/6uAXvJu',
+    SHOPEE_SHOP_URL,
   ],
-  contactPoint: {
-    '@type': 'ContactPoint',
-    email: 'timy@minghuiedu.com',
-    contactType: 'customer service',
-    availableLanguage: 'Chinese',
+  brand: {
+    '@type': 'Brand',
+    name: 'DELC 台大科系探索營',
+    alternateName: ['DELC', 'DELC 科系探索營', 'Discover, Explore, Learn, Create'],
+    url: 'https://www.minghuiedu.com/exploration',
+    sameAs: [
+      'https://www.facebook.com/delc2022',
+      'https://www.instagram.com/delc_2022',
+    ],
   },
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      email: 'timy@minghuiedu.com',
+      contactType: 'customer service',
+      availableLanguage: 'Chinese',
+    },
+    {
+      '@type': 'ContactPoint',
+      url: 'https://lin.ee/6uAXvJu',
+      contactType: 'customer service',
+      contactOption: 'LINE 官方帳號',
+      availableLanguage: 'Chinese',
+    },
+  ],
 };
 
 const websiteSchema = {
@@ -281,6 +305,11 @@ export default async function HomePage() {
                     </>
                   )}
                 </h1>
+                {pushCamp && (
+                  <p className="text-sm font-semibold tracking-wide mb-6" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                    DELC 台大科系探索營・由明慧教育主辦
+                  </p>
+                )}
               </FadeIn>
               <FadeIn delay={0.2}><div className="gold-rule w-20 mb-8" aria-hidden="true" /></FadeIn>
               <FadeIn delay={0.25}>
@@ -314,6 +343,19 @@ export default async function HomePage() {
                     </>
                   )}
                 </div>
+              </FadeIn>
+              <FadeIn delay={0.4}>
+                <a
+                  href={SHOPEE_SHOP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="hero_shopee_rating_click"
+                  className="inline-flex items-center gap-2 mt-8 text-sm hover:underline"
+                  style={{ color: 'rgba(255,255,255,0.7)' }}
+                >
+                  <span aria-hidden="true" style={{ color: 'var(--accent-light)' }}>★</span>
+                  蝦皮賣場 4.9 星・500 則買家評價
+                </a>
               </FadeIn>
             </div>
 

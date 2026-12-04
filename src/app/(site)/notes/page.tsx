@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     title: '學測筆記商城 | 明慧教育',
     description: '用歷屆學測試卷整理的重點筆記，PDF 電子檔，多本可先免費試讀。',
     url: 'https://www.minghuiedu.com/notes',
+    images: [{ url: '/og/notes.jpg', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/notes' },
 };

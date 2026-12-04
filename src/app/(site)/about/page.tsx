@@ -10,6 +10,7 @@ export const metadata: Metadata = {
     title: '關於明慧教育',
     description: '12年補教教育經驗，舉辦超過 20 梯次營隊，協助 10,000+ 學生找到未來方向。',
     url: 'https://www.minghuiedu.com/about',
+    images: [{ url: '/og/about.jpg', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/about' },
 };

@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: '升學文章 | 明慧教育',
     description: '給高中生與家長的升學資訊，由明慧教育團隊整理第一手經驗。',
     url: 'https://www.minghuiedu.com/articles',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/articles' },
 };

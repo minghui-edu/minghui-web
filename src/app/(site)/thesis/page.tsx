@@ -14,6 +14,7 @@ export const metadata: Metadata = {
     title: '論文與研究顧問 | 明慧教育',
     description: '知名期刊編輯坐鎮指導，提供期刊選擇、審稿加速、重修再投稿服務，全面提升學術發表成功率。',
     url: 'https://www.minghuiedu.com/thesis',
+    images: [{ url: '/og/thesis.jpg', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/thesis' },
 };

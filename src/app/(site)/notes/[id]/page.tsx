@@ -100,6 +100,8 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     description: note.targetAudience ?? note.features ?? note.description,
     ...(note.cover && { image: urlFor(note.cover).width(800).height(800).fit('crop').url() }),
     brand: { '@type': 'Brand', name: '明慧教育' },
+    url: `https://www.minghuiedu.com/notes/${id}`,
+    ...(note.pages && { additionalProperty: { '@type': 'PropertyValue', name: '頁數', value: note.pages } }),
     ...(note.author && { author: { '@type': 'Person', name: note.author } }),
     ...(note.price != null && {
       offers: {
@@ -107,8 +109,8 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
         price: note.price,
         priceCurrency: 'TWD',
         availability: 'https://schema.org/InStock',
-        seller: { '@type': 'Organization', name: '明慧教育' },
-        ...(note.purchaseUrl && { url: note.purchaseUrl }),
+        seller: { '@type': 'Organization', '@id': 'https://www.minghuiedu.com/#organization', name: '明慧教育' },
+        url: `https://www.minghuiedu.com/notes/${id}`,
       },
     }),
     ...(note.subject && { category: note.subject }),

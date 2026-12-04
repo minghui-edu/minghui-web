@@ -9,6 +9,7 @@ export const metadata: Metadata = {
     title: '學測落點快查｜填級分看大學個人申請落點',
     description: '填入學測或模擬考級分，查看 40 所大學校系的個人申請落點。',
     url: 'https://www.minghuiedu.com/gsat-check',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/gsat-check' },
 };

@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     title: '科系探索營隊 | 明慧教育',
     description: '帶領高中生深入了解大學熱門科系，釐清興趣志向，豐富備審學習歷程。',
     url: 'https://www.minghuiedu.com/exploration',
+    images: [{ url: '/og/exploration.jpg', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/exploration' },
 };

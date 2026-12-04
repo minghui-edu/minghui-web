@@ -40,6 +40,7 @@ export const metadata: Metadata = {
     title: '海外名校遊學參訪 | 明慧教育',
     description: '東京 × 澳洲兩大遊學行程，走訪 QS 頂尖名校，提前掌握留學關鍵資訊。',
     url: 'https://www.minghuiedu.com/overseas',
+    images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/overseas' },
 };
@@ -78,7 +79,7 @@ const eventSchemas = [
     eventStatus: 'https://schema.org/EventScheduled',
     eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
     location: { '@type': 'Place', name: '東京，日本', address: { '@type': 'PostalAddress', addressCountry: 'JP', addressLocality: '東京' } },
-    organizer: { '@type': 'Organization', name: '明慧教育', url: 'https://www.minghuiedu.com' },
+    organizer: { '@type': 'Organization', '@id': 'https://www.minghuiedu.com/#organization', name: '明慧教育', url: 'https://www.minghuiedu.com' },
     offers: { '@type': 'Offer', price: '38000', priceCurrency: 'TWD', availability: 'https://schema.org/InStock', url: 'https://www.minghuiedu.com/overseas' },
     typicalAgeRange: '15-25',
     url: 'https://www.minghuiedu.com/overseas',

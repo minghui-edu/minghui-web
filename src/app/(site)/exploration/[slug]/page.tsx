@@ -161,7 +161,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
         ...(activity.registrationUrl && { url: activity.registrationUrl }),
       },
     }),
-    organizer: { '@type': 'Organization', name: '明慧教育', url: 'https://www.minghuiedu.com' },
+    organizer: { '@type': 'Organization', '@id': 'https://www.minghuiedu.com/#organization', name: '明慧教育', url: 'https://www.minghuiedu.com' },
     ...(heroImageUrl && { image: heroImageUrl }),
   };
 

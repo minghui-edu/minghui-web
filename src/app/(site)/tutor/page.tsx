@@ -18,6 +18,7 @@ export const metadata: Metadata = {
     title: '專業家教媒合平台 | 明慧教育',
     description: '零抽成透明化，嚴格篩選專業師資，提供海內外升學輔導與各科專業家教服務。',
     url: 'https://www.minghuiedu.com/tutor',
+    images: [{ url: '/og/tutor.jpg', width: 1200, height: 630 }],
   },
   alternates: { canonical: 'https://www.minghuiedu.com/tutor' },
 };
