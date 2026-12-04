@@ -10,11 +10,14 @@ import { categories, formatDate } from '@/lib/articleMeta';
 import { getArticle, getRelatedArticles } from '@/lib/articles';
 import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
+import { ArticleStickyCta } from './ArticleStickyCta';
 
 export const revalidate = 60;
 
 const BASE_URL = 'https://www.minghuiedu.com';
 const inner = 'max-w-3xl mx-auto px-4 sm:px-6 lg:px-8';
+/** 2027 寒假營開營時間（台北 1/30 00:00），之後底部按鈕自動改回營隊總覽 */
+const CAMP_START = Date.parse('2027-01-30T00:00:00+08:00');
 
 export async function generateStaticParams() {
   const slugs: { slug: string }[] = await sanityClient
@@ -95,15 +98,22 @@ const bodyComponents: PortableTextComponents = {
       );
     },
   },
-  marks: {
-    link: ({ value, children }) => {
-      const href: string = value?.href ?? '#';
-      return href.startsWith('/')
-        ? <Link href={href}>{children}</Link>
-        : <a href={href} target="_blank" rel="noopener noreferrer">{children}</a>;
-    },
-  },
 };
+
+/** 內文連結：站內連結送 article_cta_click（cta_location=article_inline），content_id 帶文章 slug */
+function bodyComponentsFor(slug: string): PortableTextComponents {
+  return {
+    ...bodyComponents,
+    marks: {
+      link: ({ value, children }) => {
+        const href: string = value?.href ?? '#';
+        return href.startsWith('/')
+          ? <Link href={href} data-track="article_cta_click" data-cta-location="article_inline" data-item-name={href.split('/').filter(Boolean).pop() ?? href} data-content-id={slug}>{children}</Link>
+          : <a href={href} target="_blank" rel="noopener noreferrer" data-cta-location="article_inline" data-content-id={slug}>{children}</a>;
+      },
+    },
+  };
+}
 
 const FOUNDER_SAME_AS = ['https://www.youtube.com/@gotontu4507'];
 
@@ -136,6 +146,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const campOpen = (await sanityClient
     .fetch<{ status?: string } | null>(`*[_type == "activity" && slug.current == "delc_2027_W"][0]{ status }`)
     .catch(() => null))?.status === '報名中';
+  // eslint-disable-next-line react-hooks/purity -- ISR 每 60 秒重算，開營後自動切換
+  const campStarted = Date.now() >= CAMP_START;
   const category = categories[article.category];
   const url = `${BASE_URL}/articles/${slug}`;
   const modified = article.updatedAt ?? article.publishedAt;
@@ -217,7 +229,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <ArticleReadTracker slug={slug} title={article.title} />
         <div className="article-body">
-          <PortableText value={article.body} components={bodyComponents} />
+          <PortableText value={article.body} components={bodyComponentsFor(slug)} />
         </div>
 
         {category && (
@@ -278,6 +290,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           </div>
         )}
       </article>
+
+      <ArticleStickyCta
+        slug={slug}
+        {...(article.category === 'exploration'
+          ? campOpen && !campStarted
+            ? { href: '/exploration/delc_2027_W', item: 'delc_2027_W', label: '2027 寒假營報名中', sub: '1/30～31 台大科系探索營' }
+            : { href: '/exploration', item: 'exploration', label: '看科系營隊', sub: '到台大實際體驗科系' }
+          : article.category === 'study'
+            ? { href: '/notes', item: 'notes', label: '看學霸筆記', sub: '依歷屆考題整理，先看試讀' }
+            : article.category === 'tutor'
+              ? { href: 'https://lin.ee/6uAXvJu', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「家教」', lineKeyword: '家教' }
+              : { href: 'https://lin.ee/6uAXvJu', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「海外遊學」', lineKeyword: '海外遊學' })}
+      />
 
       {related.length > 0 && (
         <section style={{ background: 'var(--cream)' }}>
