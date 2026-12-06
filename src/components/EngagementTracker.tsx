@@ -113,7 +113,7 @@ export function EngagementTracker() {
       }
     };
     const inTool = (t: EventTarget | null): t is Element =>
-      t instanceof Element && !!t.closest('main') && !t.closest('a, header, footer, [data-section="faq"]');
+      t instanceof Element && !!t.closest('main') && !t.closest('a, header, footer, [data-section="faq"], [data-tool-toolbar], [role="dialog"]');
     const onInput = (e: Event) => {
       if (!inTool(e.target)) return;
       const input = e.target as HTMLInputElement;

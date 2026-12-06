@@ -267,7 +267,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
             {def.title}
           </p>
         )}
-        <div className={`flex flex-wrap gap-2 ${present || embed ? '' : 'ml-auto'}`}>
+        <div data-tool-toolbar className={`flex flex-wrap gap-2 ${present || embed ? '' : 'ml-auto'}`}>
           <button type="button" className={btn} style={{ borderColor: 'var(--border)', color: 'var(--navy)' }} onClick={() => setPresent((p) => !p)}>
             {present ? <Minimize2 size={16} aria-hidden="true" /> : <Maximize2 size={16} aria-hidden="true" />}
             {present ? '結束投影' : '投影模式'}
