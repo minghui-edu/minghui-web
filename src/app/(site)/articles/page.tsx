@@ -7,11 +7,11 @@ export const revalidate = 60;
 
 const inner = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
-const OFFICIAL_LINKS = [
+const OFFICIAL_LINKS: { tag: string; name: string; desc: string; url: string; internal?: boolean }[] = [
   { tag: '學測・分科・英聽', name: '大學入學考試中心', desc: '考試日期、簡章、歷屆試題與參考答案', url: 'https://www.ceec.edu.tw/' },
   { tag: '繁星・個人申請', name: '大學甄選入學委員會', desc: '甄選簡章、校系分則與重要日程', url: 'https://www.cac.edu.tw/' },
   { tag: '分科測驗登記分發', name: '大學分發入學委員會', desc: '分發簡章、採計科目與歷年錄取分數', url: 'https://www.uac.edu.tw/' },
-  { tag: '科系探索', name: 'ColleGo! 大學選才與高中育才', desc: '18 學群與各校系介紹，比對自己的興趣', url: 'https://collego.edu.tw/' },
+  { tag: '科系探索', name: '明慧 3 分鐘科系測驗', desc: '找出適合的學群，再來台大科系探索營實際體驗', url: '/major-quiz', internal: true },
   { tag: '國中會考', name: '國中教育會考', desc: '會考日程、試務公告與歷屆試題', url: 'https://cap.rcpet.edu.tw/' },
 ];
 
@@ -52,7 +52,7 @@ export default async function ArticlesPage() {
         <div className={`${inner} pt-12`}>
           <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
             <h2 id="official-links-heading" className="font-display font-bold text-xl" style={{ color: 'var(--navy)' }}>
-              官方資訊入口
+              升學資訊入口
             </h2>
             <p className="text-xs" style={{ color: 'var(--muted)' }}>
               日期、簡章與規定以各單位最新公告為準・整理日期 2026/12/06
@@ -63,8 +63,7 @@ export default async function ArticlesPage() {
               <li key={l.url}>
                 <a
                   href={l.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  {...(l.internal ? {} : { target: '_blank', rel: 'noopener noreferrer' })}
                   className="group flex h-full flex-col rounded-xl border bg-white p-4 transition-shadow hover:shadow-md"
                   style={{ borderColor: 'var(--border)' }}
                 >
@@ -73,8 +72,8 @@ export default async function ArticlesPage() {
                   </span>
                   <span className="font-bold leading-snug mb-1" style={{ color: 'var(--navy)' }}>
                     {l.name}
-                    <span className="ml-1 text-sm opacity-60 group-hover:opacity-100" aria-hidden="true">↗</span>
-                    <span className="sr-only">（另開分頁）</span>
+                    <span className="ml-1 text-sm opacity-60 group-hover:opacity-100" aria-hidden="true">{l.internal ? '→' : '↗'}</span>
+                    {!l.internal && <span className="sr-only">（另開分頁）</span>}
                   </span>
                   <span className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
                     {l.desc}
