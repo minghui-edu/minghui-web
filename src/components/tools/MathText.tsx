@@ -90,10 +90,12 @@ function render(nodes: Node[], key = ''): ReactNode[] {
     }
     if (n.k === 'sqrt') {
       return (
-        // 橫線要貼著根號裡的字，不能浮在行高的最上緣
-        <span key={k} className="inline-flex items-end whitespace-nowrap" style={{ lineHeight: 1, verticalAlign: '-0.12em' }}>
-          <span style={{ fontSize: '1.12em', lineHeight: 1 }}>√</span>
-          <span className="border-current" style={{ borderTopWidth: '0.075em', borderTopStyle: 'solid', paddingTop: '0.06em', paddingLeft: '0.06em', paddingRight: '0.04em', lineHeight: 1.05 }}>
+        // 根號用畫的：勾的高度跟著內容伸縮，最上端和橫線接在一起，粗細和文字一致
+        <span key={k} className="inline-flex items-stretch whitespace-nowrap" style={{ verticalAlign: '-0.2em', lineHeight: 1.15 }}>
+          <svg viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true" style={{ width: '0.62em', flexShrink: 0, overflow: 'visible' }}>
+            <path d="M0.5 13.5 L2.8 12 L5.6 23.2 L9.6 0.6 L10 0.6" fill="none" stroke="currentColor" strokeWidth="0.09em" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          </svg>
+          <span style={{ borderTop: '0.09em solid currentColor', paddingTop: '0.12em', paddingLeft: '0.08em', paddingRight: '0.06em', marginTop: '-0.01em' }}>
             {render(n.body, `${k}s`)}
           </span>
         </span>
