@@ -8,6 +8,7 @@ import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { categories, formatDate } from '@/lib/articleMeta';
 import { getArticle, getRelatedArticles } from '@/lib/articles';
+import { notesForArticle } from '@/lib/subjectNotes';
 import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
@@ -144,6 +145,19 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   if (!article) notFound();
 
   const related = await getRelatedArticles(article.category, slug);
+  const noteSlugs = article.category === 'study' ? notesForArticle(article.subject, slug) : [];
+  const subjectNotes = noteSlugs.length
+    ? (
+        await sanityClient
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          .fetch<{ title: string; slug: string; price?: number; cover?: any }[]>(
+            `*[_type == "note" && isActive != false && slug.current in $slugs]{ title, "slug": slug.current, price, cover }`,
+            { slugs: noteSlugs },
+            { next: { revalidate: 60 } }
+          )
+          .catch(() => [])
+      ).sort((a, b) => noteSlugs.indexOf(a.slug) - noteSlugs.indexOf(b.slug))
+    : [];
   const campOpen = (await sanityClient
     .fetch<{ status?: string } | null>(`*[_type == "activity" && slug.current == "delc_2027_W"][0]{ status }`)
     .catch(() => null))?.status === '報名中';
@@ -232,6 +246,40 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="article-body">
           <PortableText value={article.body} components={bodyComponentsFor(slug)} />
         </div>
+
+        {subjectNotes.length > 0 && (
+          <section className="mt-12" aria-labelledby="subject-notes-heading">
+            <h2 id="subject-notes-heading" className="font-display font-bold text-xl mb-1" style={{ color: 'var(--navy)' }}>
+              這一科的重點筆記
+            </h2>
+            <p className="text-sm mb-5" style={{ color: 'var(--muted)' }}>依近五年學測考題整理，PDF 電子檔，可先看試讀再決定。</p>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              {subjectNotes.map((n) => (
+                <Link
+                  key={n.slug}
+                  href={`/notes/${n.slug}`}
+                  data-track="article_cta_click"
+                  data-cta-location="article_subject_notes"
+                  data-item-name={n.slug}
+                  data-content-id={slug}
+                  className="group bg-white flex sm:flex-col gap-3 p-3 card-lift"
+                  style={{ border: '1px solid var(--border)' }}
+                >
+                  <div className="relative shrink-0 w-24 sm:w-full overflow-hidden" style={{ aspectRatio: '1 / 1', background: 'rgba(11,10,63,0.05)' }}>
+                    {n.cover && (
+                      <Image src={urlFor(n.cover).width(400).height(400).fit('crop').url()} alt={n.title} fill className="object-cover" sizes="(max-width: 640px) 96px, 220px" />
+                    )}
+                  </div>
+                  <div className="flex flex-col">
+                    <p className="text-sm font-bold leading-snug mb-2" style={{ color: 'var(--navy)' }}>{n.title}</p>
+                    {n.price != null && <p className="text-sm font-semibold" style={{ color: 'var(--accent)' }}>官網價 NT${n.price}</p>}
+                    <p className="text-xs mt-1 underline underline-offset-4" style={{ color: 'var(--navy)' }}>看內容與試讀</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
 
         {category && (
           <div className="mt-12 p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4" style={{ background: 'var(--navy)' }}>

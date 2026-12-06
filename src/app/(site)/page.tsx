@@ -4,6 +4,7 @@ import { ChevronRight, ShieldCheck, Banknote, Award } from 'lucide-react';
 import { TrackedInternalLink } from '@/components/ui/TrackedLink';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import FloatingTestimonials from '@/components/home/FloatingTestimonials';
+import ExamCountdown from '@/components/home/ExamCountdown';
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
@@ -402,6 +403,9 @@ export default async function HomePage() {
           </FadeIn>
         </div>
       </section>
+
+      {/* ── 學測倒數與本週重點 ── */}
+      <ExamCountdown />
 
       {/* ── B: 為什麼選我們 ────────────────────── */}
       <section className="py-20" style={{ background: 'var(--surface)' }}>
