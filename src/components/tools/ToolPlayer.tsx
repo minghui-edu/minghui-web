@@ -407,7 +407,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
           </dl>
 
           <div className="flex flex-col gap-3">
-            {def.params.map((p) => {
+            {def.params.filter((p) => !p.hidden).map((p) => {
               const hi = p.maxFn ? p.maxFn(v) : p.max;
               const id = `${def.slug}-${p.key}`;
               if (p.kind === 'toggle') {

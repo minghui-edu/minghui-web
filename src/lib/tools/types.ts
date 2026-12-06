@@ -25,6 +25,8 @@ export type Param = {
   tickLabel?: (n: number) => string;
   /** 有給就在拉桿旁加播放鍵：從目前位置一路走到最右邊要幾秒 */
   play?: number;
+  /** 不顯示拉桿，只能在圖上拖（例如 3D 視角、向量端點） */
+  hidden?: boolean;
 };
 
 export type Step = { title: string; text: string; values: Values };

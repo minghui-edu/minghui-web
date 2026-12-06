@@ -711,3 +711,6 @@ const compoundE: ToolDef = {
 };
 
 export const MATH_CHAPTER_TOOLS: ToolDef[] = [absIneq, expLog, circleLine, geoSeries, sineWave, compoundE];
+
+export type { Frame };
+export { minus, fx, sci, clamp, X, Y, invX, invY, Plane, Handle, nearest, polyline };
