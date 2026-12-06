@@ -106,39 +106,39 @@ export default function ExamCountdown() {
 
   return (
     <div
-      className="mb-8 md:mb-10 grid gap-3 p-4 md:p-5 md:grid-cols-[auto_1fr] md:items-center md:gap-8 md:px-8"
+      className="mb-8 md:mb-10 grid gap-3 p-4 md:p-6 lg:px-10 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] md:items-center md:gap-x-10"
       style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)' }}
     >
       <div className="flex items-baseline gap-2">
         {days > 0 ? (
           <>
-            <span className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>距離 116 學測</span>
-            <span className="font-display font-bold leading-none" style={{ color: 'var(--accent)', fontSize: '2.75rem' }}>{days}</span>
-            <span className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>天</span>
+            <span className="text-sm md:text-base font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>距離 116 學測</span>
+            <span className="font-display font-bold leading-none text-[2.75rem] md:text-[3.75rem]" style={{ color: 'var(--accent)' }}>{days}</span>
+            <span className="text-sm md:text-base font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>天</span>
           </>
         ) : (
-          <span className="font-display font-bold text-2xl" style={{ color: '#fff' }}>
+          <span className="font-display font-bold text-2xl md:text-3xl" style={{ color: '#fff' }}>
             {days >= -2 ? '116 學測進行中' : '116 學測已結束'}
           </span>
         )}
       </div>
-      <div className="md:pl-8 md:border-l" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
-        <div className="text-xs tracking-wide mb-1" style={{ color: 'var(--accent-light)' }}>這週該做什麼</div>
-        <div className="font-display font-bold text-lg mb-2 md:mb-1" style={{ color: '#fff' }}>{phase.title}</div>
-        <p className="hidden md:block text-sm leading-relaxed mb-3" style={{ color: 'rgba(255,255,255,0.6)' }}>{phase.tip}</p>
-        <div className="flex flex-wrap gap-2">
-          {phase.links.map((l, i) => (
-            <TrackedInternalLink
-              key={l.href + l.label}
-              href={l.href}
-              ga={{ event: 'home_cta_click', location: 'home_exam_countdown', name: l.label }}
-              className={`text-sm font-semibold px-3 py-1.5 ${i > 0 ? 'hidden md:inline-block' : ''}`}
-              style={{ color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}
-            >
-              {l.label} →
-            </TrackedInternalLink>
-          ))}
-        </div>
+      <div className="md:pl-10 md:border-l" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
+        <div className="text-xs md:text-sm tracking-wide mb-1" style={{ color: 'var(--accent-light)' }}>這週該做什麼</div>
+        <div className="font-display font-bold text-lg md:text-2xl mb-2 md:mb-1" style={{ color: '#fff' }}>{phase.title}</div>
+        <p className="hidden md:block text-base leading-relaxed" style={{ color: 'rgba(255,255,255,0.6)' }}>{phase.tip}</p>
+      </div>
+      <div className="flex flex-wrap gap-2 md:col-start-2 lg:col-start-auto md:pl-10 lg:pl-0 lg:flex-col lg:items-stretch">
+        {phase.links.map((l, i) => (
+          <TrackedInternalLink
+            key={l.href + l.label}
+            href={l.href}
+            ga={{ event: 'home_cta_click', location: 'home_exam_countdown', name: l.label }}
+            className={`text-sm md:text-base font-semibold px-4 py-2 ${i > 0 ? 'hidden md:inline-block' : ''}`}
+            style={{ color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}
+          >
+            {l.label} →
+          </TrackedInternalLink>
+        ))}
       </div>
     </div>
   );
