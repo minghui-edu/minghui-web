@@ -90,9 +90,12 @@ function render(nodes: Node[], key = ''): ReactNode[] {
     }
     if (n.k === 'sqrt') {
       return (
-        <span key={k} className="inline-flex items-stretch whitespace-nowrap">
-          <span>√</span>
-          <span className="border-t border-current pl-[0.1em]">{render(n.body, `${k}s`)}</span>
+        // 橫線要貼著根號裡的字，不能浮在行高的最上緣
+        <span key={k} className="inline-flex items-end whitespace-nowrap" style={{ lineHeight: 1, verticalAlign: '-0.12em' }}>
+          <span style={{ fontSize: '1.12em', lineHeight: 1 }}>√</span>
+          <span className="border-current" style={{ borderTopWidth: '0.075em', borderTopStyle: 'solid', paddingTop: '0.06em', paddingLeft: '0.06em', paddingRight: '0.04em', lineHeight: 1.05 }}>
+            {render(n.body, `${k}s`)}
+          </span>
         </span>
       );
     }
