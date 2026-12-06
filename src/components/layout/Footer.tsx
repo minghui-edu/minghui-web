@@ -132,7 +132,10 @@ export default function Footer() {
           className="mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
           style={{ borderTop: '1px solid rgba(255,255,255,0.06)', color: '#4A5A6A' }}
         >
-          <span>© {new Date().getFullYear()} 明慧教育. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} 明慧教育. All rights reserved.
+            <Link href="/privacy" className="ml-3 underline hover:text-white transition-colors duration-150">隱私權說明</Link>
+          </span>
           <div className="flex items-center gap-2">
             <span className="w-4 h-px" style={{ background: 'var(--accent)', opacity: 0.4 }} aria-hidden="true" />
             <span style={{ color: 'rgba(232,144,39,0.5)' }}>啟發潛能，探索無限未來</span>

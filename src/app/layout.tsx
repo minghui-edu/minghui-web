@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Libre_Baskerville, Outfit } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import Clarity from '@/components/Clarity';
 import './globals.css';
 
 const baskerville = Libre_Baskerville({
@@ -70,6 +71,7 @@ export default function RootLayout({
         <Analytics />
         {/* 本機開發不送資料，避免混進正式數據 */}
         {process.env.NODE_ENV === 'production' && <GoogleAnalytics gaId="G-SYZYRBCX45" />}
+        <Clarity />
       </body>
     </html>
   );

@@ -76,7 +76,7 @@ export function NewsletterSignup({ source, variant = 'card' }: Props) {
   }
 
   return (
-    <form onSubmit={onSubmit} className={box} style={boxStyle} noValidate>
+    <form data-clarity-mask="true" onSubmit={onSubmit} className={box} style={boxStyle} noValidate>
       <div className="flex items-center gap-2 mb-2">
         <Mail aria-hidden="true" size={18} style={{ color: 'var(--accent)' }} />
         <p className="text-xs font-semibold" style={{ color: 'var(--accent)' }}>明慧學習電子報・免費</p>

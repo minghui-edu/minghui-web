@@ -82,7 +82,7 @@ export default function GsatAnswersPage() {
         <div className={`${inner} py-12`}>
           <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>原始分數換級分</h2>
           <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>選科目、輸入原始分數，馬上看到估算級分。</p>
-          <LevelCalculator />
+          <div data-clarity-mask="true"><LevelCalculator /></div>
         </div>
       </section>
 

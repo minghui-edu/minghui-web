@@ -20,7 +20,7 @@ export default function GsatCheck() {
   }, []);
 
   return (
-    <div className="mq">
+    <div className="mq" data-clarity-mask="true">
       <div className="wrap">
         <section ref={ref} aria-live="polite">
           <p className="note" style={{ padding: '48px 16px', textAlign: 'center' }}>落點快查載入中⋯</p>
