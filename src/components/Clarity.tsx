@@ -6,7 +6,7 @@ import Script from 'next/script';
  * 只在 Vercel 正式站載入，本機與預覽部署不載入。
  * 輸入框由 Clarity 預設遮蔽；含成績或 Email 的區塊另加 data-clarity-mask="true"。
  */
-export const CLARITY_ID = '';
+export const CLARITY_ID = 'zoybgi2mvk';
 
 export default function Clarity() {
   if (!CLARITY_ID || process.env.VERCEL_ENV !== 'production') return null;
