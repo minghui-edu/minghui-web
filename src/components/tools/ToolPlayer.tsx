@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { getTool } from '@/lib/tools/defs';
 import MathText from './MathText';
 import type { Param, Values } from '@/lib/tools/types';
-import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check } from 'lucide-react';
+import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check, Play, Pause } from 'lucide-react';
 
 const SITE = 'https://www.minghuiedu.com';
 
@@ -82,6 +82,43 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   const svgRef = useRef<SVGSVGElement>(null);
   const anim = useRef<number | null>(null);
   const dragging = useRef(false);
+  const [playing, setPlaying] = useState<string | null>(null);
+  const playRef = useRef<number | null>(null);
+  const stopPlay = () => {
+    if (playRef.current) cancelAnimationFrame(playRef.current);
+    playRef.current = null;
+    setPlaying(null);
+  };
+  useEffect(() => () => {
+    if (playRef.current) cancelAnimationFrame(playRef.current);
+  }, []);
+  const startPlay = (p: Param) => {
+    if (anim.current) cancelAnimationFrame(anim.current);
+    if (playRef.current) cancelAnimationFrame(playRef.current);
+    setActive(null);
+    setPlaying(p.key);
+    const hi0 = p.maxFn ? p.maxFn(v) : p.max;
+    // 已經在最右邊就從頭播
+    let cur = v[p.key] >= hi0 - 1e-9 ? p.min : v[p.key];
+    const speed = (hi0 - p.min) / (p.play ?? 4);
+    let last = performance.now();
+    const tick = (t: number) => {
+      cur = Math.min(hi0, cur + ((t - last) / 1000) * speed);
+      last = t;
+      const val = cur;
+      setV((old) => {
+        const next = { ...old, [p.key]: p.smooth === false ? snap(val, p, old) : val };
+        return next;
+      });
+      if (cur < hi0) playRef.current = requestAnimationFrame(tick);
+      else {
+        playRef.current = null;
+        setPlaying(null);
+        setV((old) => ({ ...old, [p.key]: snap(hi0, p, old) }));
+      }
+    };
+    playRef.current = requestAnimationFrame(tick);
+  };
 
   // 網址帶參數時，打開就是那個畫面
   useEffect(() => {
@@ -116,6 +153,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
 
   const setParam = (key: string, n: number) => {
     if (anim.current) cancelAnimationFrame(anim.current);
+    stopPlay();
     setActive(null);
     setV((old) => {
       const next = { ...old, [key]: n };
@@ -128,6 +166,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   const goStep = (i: number) => {
     const target = def.steps[i].values;
     setActive(i);
+    stopPlay();
     if (anim.current) cancelAnimationFrame(anim.current);
     const from = { ...v };
     const t0 = performance.now();
@@ -229,6 +268,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   const onPointer = (e: React.PointerEvent<SVGSVGElement>, kind: 'down' | 'move' | 'up') => {
     if (!def.onDrag) return;
     if (kind === 'down') {
+      stopPlay();
       dragging.current = true;
       (e.target as Element).setPointerCapture?.(e.pointerId);
     }
@@ -238,7 +278,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
     }
     if (!dragging.current) return;
     const [x, y] = toSvg(e);
-    const next = def.onDrag(x, y, v);
+    const next = def.onDrag(x, y, v, kind === 'down');
     if (!next) return;
     if (anim.current) cancelAnimationFrame(anim.current);
     setActive(null);
@@ -344,7 +384,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
           </svg>
           {def.onDrag && (
             <p className="mt-1 text-xs text-center" style={{ color: 'var(--muted)' }}>
-              可以直接在圖上拖曳橘色的點
+              {def.dragHint ?? '可以直接在圖上拖曳橘色的點'}
             </p>
           )}
         </div>
@@ -381,7 +421,25 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
               return (
                 <div key={p.key}>
                   <label htmlFor={id} className="flex justify-between text-sm font-medium mb-1" style={{ color: 'var(--navy)' }}>
-                    <span>{p.label}</span>
+                    <span className="inline-flex items-center gap-2">
+                      {p.label}
+                      {p.play && (
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.preventDefault();
+                            if (playing === p.key) stopPlay();
+                            else startPlay(p);
+                          }}
+                          className="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-bold text-white"
+                          style={{ background: 'var(--accent)' }}
+                          aria-label={playing === p.key ? `暫停${p.label}` : `播放${p.label}`}
+                        >
+                          {playing === p.key ? <Pause size={12} aria-hidden="true" /> : <Play size={12} aria-hidden="true" />}
+                          {playing === p.key ? '暫停' : '播放'}
+                        </button>
+                      )}
+                    </span>
                     <span className="tabular-nums" style={{ color: 'var(--accent)' }}>{fmtParam(p, v[p.key])}</span>
                   </label>
                   <input

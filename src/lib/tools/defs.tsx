@@ -2,6 +2,7 @@ import type { ToolDef, Values } from './types';
 import { C } from './types';
 import { SCIENCE_TOOLS } from './defs-science';
 import { BIO_EARTH_TOOLS } from './defs-bio-earth';
+import { MATH_CHAPTER_TOOLS } from './defs-math-chapters';
 
 /* ───────── 共用小工具 ───────── */
 
@@ -616,7 +617,14 @@ const screening: ToolDef = {
 
 /* ───────── 目錄 ───────── */
 
-export const TOOLS: ToolDef[] = [unitCircle, scatter, lattice, matrix, screening, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS];
+const BOOK_ORDER = ['第一冊', '第二冊', '第三冊', '第四冊'];
+// 數學照冊別排（目錄頁分組照出現順序），同一冊裡先放先做好的
+const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_TOOLS]
+  .map((t, i) => ({ t, i }))
+  .sort((a, b) => BOOK_ORDER.indexOf(a.t.book) - BOOK_ORDER.indexOf(b.t.book) || a.i - b.i)
+  .map((x) => x.t);
+
+export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS];
 
 export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
 /** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */

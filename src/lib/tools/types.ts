@@ -23,6 +23,8 @@ export type Param = {
   ticks?: number[];
   /** 刻度上要顯示的字（例如 AA、Aa、aa）；有給就不特別標 0 */
   tickLabel?: (n: number) => string;
+  /** 有給就在拉桿旁加播放鍵：從目前位置一路走到最右邊要幾秒 */
+  play?: number;
 };
 
 export type Step = { title: string; text: string; values: Values };
@@ -51,8 +53,13 @@ export type ToolDef = {
   viewBox: [number, number];
   render: (v: Values) => ReactNode;
   readout: (v: Values) => Readout[];
-  /** 在圖上拖曳時，把 SVG 座標換成參數值 */
-  onDrag?: (x: number, y: number, v: Values) => Values | null;
+  /**
+   * 在圖上拖曳時，把 SVG 座標換成參數值。
+   * start 為 true 是剛按下：圖上有好幾個點時，可以回傳 { _g: 編號 } 記住抓的是哪一個，之後移動時從 v._g 讀。
+   */
+  onDrag?: (x: number, y: number, v: Values, start: boolean) => Values | null;
+  /** 圖下方的拖曳提示；沒給就是「可以直接在圖上拖曳橘色的點」 */
+  dragHint?: string;
   mistakes: string[];
   faq: { q: string; a: string }[];
 };
