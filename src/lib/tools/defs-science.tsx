@@ -22,9 +22,20 @@ function niceStep(range: number, maxTicks = 8) {
 
 /* ═════════ 物理：等加速度運動與 v-t 圖（基礎物理 物體的運動） ═════════ */
 
-const VT = { l: 52, r: 430, t: 128, b: 372, tMax: 10, vMin: -60, vMax: 60 };
+const VT = { l: 52, r: 430, t: 128, b: 372, tMax: 10 };
 const vtX = (t: number) => VT.l + (t / VT.tMax) * (VT.r - VT.l);
-const vtY = (v: number) => VT.b - ((v - VT.vMin) / (VT.vMax - VT.vMin)) * (VT.b - VT.t);
+/** 縱軸範圍只看初速和加速度，拉時間時不會跳 */
+function vScale(v0: number, a: number) {
+  const ends = [0, v0, v0 + a * VT.tMax];
+  let lo = Math.min(...ends);
+  let hi = Math.max(...ends);
+  if (hi - lo < 10) hi = lo + 10;
+  const step = niceStep(hi - lo, 6);
+  lo = Math.floor(lo / step) * step;
+  hi = Math.ceil(hi / step) * step;
+  const y = (q: number) => VT.b - ((q - lo) / (hi - lo)) * (VT.b - VT.t);
+  return { lo, hi, step, y };
+}
 const TR = { l: 40, r: 420, y: 62 };
 
 function motion(v: Values) {
@@ -83,6 +94,8 @@ const kinematics: ToolDef = {
     const ticks: number[] = [];
     for (let p = lo; p <= hi + 1e-9; p += step) ticks.push(p);
 
+    const vs = vScale(v0, a);
+    const vtY = vs.y;
     // v-t 圖的面積：在速度變號處切開
     const cut = m.turn !== null ? [0, m.turn, t] : [0, t];
     const areas = cut.slice(0, -1).map((s0, i) => {
@@ -98,7 +111,7 @@ const kinematics: ToolDef = {
     });
 
     const vTicks: number[] = [];
-    for (let q = VT.vMin; q <= VT.vMax; q += 10) vTicks.push(q);
+    for (let q = vs.lo; q <= vs.hi + 1e-9; q += vs.step) vTicks.push(q);
     const strobe: number[] = [];
     for (let s = 0; s <= t + 1e-9; s += 1) strobe.push(s);
     const carX = tx(m.x);
@@ -122,7 +135,7 @@ const kinematics: ToolDef = {
           </g>
         ))}
         {strobe.map((s) => (
-          <circle key={s} cx={tx(m.xAt(s))} cy={TR.y - 6} r={3} fill={C.accent} opacity={0.35} />
+          <circle key={s} cx={tx(m.xAt(s))} cy={TR.y} r={3.5} fill={C.accent} opacity={0.35} />
         ))}
         <g transform={`translate(${carX}, ${TR.y - 6})`}>
           <rect x={-16} y={-14} width={32} height={14} rx={4} fill={C.navy} />
@@ -139,13 +152,13 @@ const kinematics: ToolDef = {
         {vTicks.map((q) => (
           <g key={q}>
             <line x1={VT.l} y1={vtY(q)} x2={VT.r} y2={vtY(q)} stroke={C.grid} />
-            {q % 20 === 0 && <text x={VT.l - 6} y={vtY(q) + 4} fontSize={11} fill={q === 0 ? C.navy : C.muted} fontWeight={q === 0 ? 700 : 400} textAnchor="end">{f1(q)}</text>}
+            {<text x={VT.l - 6} y={vtY(q) + 4} fontSize={11} fill={q === 0 ? C.navy : C.muted} fontWeight={q === 0 ? 700 : 400} textAnchor="end">{f1(q)}</text>}
           </g>
         ))}
         {Array.from({ length: VT.tMax + 1 }, (_, s) => (
           <g key={s}>
             <line x1={vtX(s)} y1={VT.t} x2={vtX(s)} y2={VT.b} stroke={C.grid} />
-            {s % 2 === 0 && <text x={vtX(s)} y={vtY(0) + 15} fontSize={11} fill={C.muted} textAnchor="middle">{s}</text>}
+            {s % 2 === 0 && s > 0 && <text x={vtX(s)} y={vtY(0) + 15} fontSize={11} fill={C.muted} textAnchor="middle">{s}</text>}
           </g>
         ))}
         <line x1={VT.l} y1={VT.t} x2={VT.l} y2={VT.b} stroke={C.axis} strokeWidth={1.5} />
@@ -158,9 +171,9 @@ const kinematics: ToolDef = {
           <line x1={vtX(0)} y1={vtY(v0)} x2={vtX(t)} y2={vtY(m.vel)} stroke={C.navy} strokeWidth={3} />
         </g>
         <line x1={vtX(t)} y1={VT.t} x2={vtX(t)} y2={VT.b} stroke={C.accent} strokeWidth={1.2} strokeDasharray="3 3" />
-        {m.vel >= VT.vMin && m.vel <= VT.vMax && <circle cx={vtX(t)} cy={vtY(m.vel)} r={7} fill={C.accent} stroke="#fff" strokeWidth={2} />}
-        <text x={VT.r - 4} y={VT.t + 16} fontSize={12} fill={C.accent} textAnchor="end" fontWeight={700}>橘色面積：往右的位移</text>
-        <text x={VT.r - 4} y={VT.b - 8} fontSize={12} fill={C.blue} textAnchor="end" fontWeight={700}>藍色面積：往左的位移</text>
+        {m.vel >= vs.lo && m.vel <= vs.hi && <circle cx={vtX(t)} cy={vtY(m.vel)} r={7} fill={C.accent} stroke="#fff" strokeWidth={2} />}
+        {vs.hi > 0 && <text x={VT.r - 4} y={VT.t + 16} fontSize={12} fill={C.accent} textAnchor="end" fontWeight={700}>橘色面積：往右的位移</text>}
+        {vs.lo < 0 && <text x={VT.r - 4} y={VT.b - 8} fontSize={12} fill={C.blue} textAnchor="end" fontWeight={700}>藍色面積：往左的位移</text>}
       </g>
     );
   },
