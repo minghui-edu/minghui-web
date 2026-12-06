@@ -36,6 +36,10 @@ function autoStep(range: number) {
 
 function ticksFor(p: Param, hi: number) {
   const lo = p.min;
+  const plain = !!(p.ticks || p.tickLabel);
+  if (p.ticks) {
+    return p.ticks.map((x) => ({ x, pct: hi === lo ? 0 : ((x - lo) / (hi - lo)) * 100, zero: false, label: true, text: p.tickLabel ? p.tickLabel(x) : tickText(x) }));
+  }
   const step = p.tickStep ?? autoStep(hi - lo);
   const vals: number[] = [];
   for (let x = Math.ceil(lo / step - 1e-9) * step; x <= hi + 1e-9; x += step) vals.push(Number(x.toFixed(6)));
@@ -44,8 +48,9 @@ function ticksFor(p: Param, hi: number) {
   return vals.map((x) => ({
     x,
     pct: hi === lo ? 0 : ((x - lo) / (hi - lo)) * 100,
-    zero: Math.abs(x) < 1e-9,
-    label: Math.abs(x / lab - Math.round(x / lab)) < 1e-6 || Math.abs(x) < 1e-9,
+    zero: !plain && Math.abs(x) < 1e-9,
+    label: Math.abs(x / lab - Math.round(x / lab)) < 1e-6 || (!plain && Math.abs(x) < 1e-9),
+    text: p.tickLabel ? p.tickLabel(x) : tickText(x),
   }));
 }
 
@@ -396,7 +401,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
                         <span style={{ width: t.zero ? 2 : 1, height: t.zero ? 9 : t.label ? 6 : 4, background: t.zero ? 'var(--navy)' : '#a7a4b8' }} />
                         {t.label && (
                           <span className="tabular-nums leading-none mt-0.5" style={{ fontSize: present ? 13 : 11, color: t.zero ? 'var(--navy)' : 'var(--muted)', fontWeight: t.zero ? 700 : 400 }}>
-                            {tickText(t.x)}
+                            {t.text}
                           </span>
                         )}
                       </span>

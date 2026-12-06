@@ -19,6 +19,10 @@ export type Param = {
   tickStep?: number;
   /** 每隔多少標一次數字；沒給就自動 */
   labelStep?: number;
+  /** 指定刻度位置（例如節氣），全部都標字 */
+  ticks?: number[];
+  /** 刻度上要顯示的字（例如 AA、Aa、aa）；有給就不特別標 0 */
+  tickLabel?: (n: number) => string;
 };
 
 export type Step = { title: string; text: string; values: Values };
@@ -31,7 +35,7 @@ export type Readout = {
 
 export type ToolDef = {
   /** 沒給就是數學 */
-  subject?: '數學' | '物理' | '化學';
+  subject?: '數學' | '物理' | '化學' | '生物' | '地科';
   slug: string;
   title: string;
   /** 目錄卡上的一句話 */
