@@ -12,7 +12,7 @@ const navItems = [
   { href: '/notes', label: '高分筆記' },
   { href: '/exploration', label: '科系營隊' },
   { href: '/major-quiz', label: '科系測驗' },
-  { href: '/tools', label: '數學圖解' },
+  { href: '/tools', label: '互動圖解' },
   { href: '/overseas', label: '海外遊學' },
   { href: '/thesis', label: '論文顧問' },
 ];

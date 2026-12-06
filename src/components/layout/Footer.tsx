@@ -10,7 +10,7 @@ const quickLinks = [
   { href: '/tutor', label: '家教媒合平台' },
   { href: '/thesis', label: '論文與研究顧問' },
   { href: '/notes', label: '高分筆記商城' },
-  { href: '/tools', label: '數學互動圖解' },
+  { href: '/tools', label: '互動圖解' },
 ];
 
 const socialLinks = [
