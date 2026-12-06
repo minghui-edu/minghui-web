@@ -80,7 +80,7 @@ const unitCircle: ToolDef = {
   seoDescription:
     '拉動角度或直接拖曳單位圓上的點，看廣義角的終邊轉到哪個象限，sin θ、cos θ、tan θ 的正負號與參考角同步顯示。附同界角、負角與常見錯誤，老師可投影或嵌入上課使用。',
   question: '求 sin150°、cos210°、tan210°、sin390° 與 sin(−30°) 的值。',
-  params: [{ key: 't', label: '角度 θ', min: -360, max: 720, step: 1, fmt: (n) => `${minus(String(Math.round(n)))}°` }],
+  params: [{ key: 't', label: '角度 θ', min: -360, max: 720, step: 1, tickStep: 90, labelStep: 180, fmt: (n) => `${minus(String(Math.round(n)))}°` }],
   steps: [
     { title: '先看第一象限的 30°', text: '單位圓上，點 P 的坐標就是 (cos θ, sin θ)。30° 時 P = (√3/2, 1/2)，所以 cos30° = √3/2、sin30° = 1/2。', values: { t: 30 } },
     { title: '轉到第二象限的 150°', text: '150° 的參考角是 180° − 150° = 30°。P 在 y 軸左邊，cos150° = −√3/2；在 x 軸上方，sin150° = 1/2。', values: { t: 150 } },
@@ -486,7 +486,12 @@ const matrix: ToolDef = {
     const det = v.a * v.d - v.b * v.c;
     const dr = Math.round(det * 100) / 100;
     return [
-      { label: '矩陣', value: `[ ${half(v.a)}  ${half(v.b)} ; ${half(v.c)}  ${half(v.d)} ]`, strong: true },
+      {
+        label: '矩陣',
+        value: `[ ${half(v.a)}  ${half(v.b)} ; ${half(v.c)}  ${half(v.d)} ]`,
+        matrix: [[half(v.a), half(v.b)], [half(v.c), half(v.d)]],
+        strong: true,
+      },
       { label: '行列式 ad − bc', value: half(dr), strong: true },
       { label: '面積倍數', value: `${half(Math.abs(dr))} 倍` },
       { label: '方向', value: Math.abs(dr) < 1e-9 ? '壓成線或點' : dr > 0 ? '沒有翻面' : '翻面（像照鏡子）' },

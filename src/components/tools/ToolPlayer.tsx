@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getTool } from '@/lib/tools/defs';
 import type { Param, Values } from '@/lib/tools/types';
 import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check } from 'lucide-react';
@@ -22,6 +22,43 @@ function defaults(params: Param[]): Values {
   for (const p of params) v[p.key] = p.min;
   return v;
 }
+
+
+const NICE = [1, 2, 5];
+/** 自動刻度：挑 1、2、5 乘 10 的次方，讓整條最多約 10 格 */
+function autoStep(range: number) {
+  const raw = range / 10;
+  const mag = 10 ** Math.floor(Math.log10(raw));
+  for (const n of NICE) if (n * mag >= raw - 1e-9) return n * mag;
+  return 10 * mag;
+}
+
+function ticksFor(p: Param, hi: number) {
+  const lo = p.min;
+  const step = p.tickStep ?? autoStep(hi - lo);
+  const vals: number[] = [];
+  for (let x = Math.ceil(lo / step - 1e-9) * step; x <= hi + 1e-9; x += step) vals.push(Number(x.toFixed(6)));
+  let lab = p.labelStep ?? step;
+  if (!p.labelStep && vals.length > 7) lab = step * 2;
+  return vals.map((x) => ({
+    x,
+    pct: hi === lo ? 0 : ((x - lo) / (hi - lo)) * 100,
+    zero: Math.abs(x) < 1e-9,
+    label: Math.abs(x / lab - Math.round(x / lab)) < 1e-6 || Math.abs(x) < 1e-9,
+  }));
+}
+
+/** 拉桿已填色的範圍：0 在範圍內就從 0 填到目前值，否則從最左邊填 */
+function trackFill(p: Param, hi: number, val: number) {
+  const span = hi - p.min || 1;
+  const at = (x: number) => ((x - p.min) / span) * 100;
+  const base = p.min <= 0 && hi >= 0 ? at(0) : 0;
+  const a = Math.min(base, at(val));
+  const b = Math.max(base, at(val));
+  return `linear-gradient(to right, #ddd9d0 ${a}%, #e89027 ${a}%, #e89027 ${b}%, #ddd9d0 ${b}%)`;
+}
+
+const tickText = (x: number) => String(Number(x.toFixed(3))).replace('-', '−');
 
 function fmtParam(p: Param, n: number) {
   if (p.fmt) return p.fmt(n);
@@ -207,6 +244,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   };
 
   const readouts = def.readout(v);
+  const thumb = present ? 28 : 20;
   const btn =
     'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--accent-dim)]';
 
@@ -316,7 +354,17 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
               >
                 <dt className="text-xs" style={{ color: 'var(--muted)' }}>{r.label}</dt>
                 <dd className="font-semibold tabular-nums" style={{ color: 'var(--navy)', fontSize: present ? '1.35rem' : r.strong ? '1.15rem' : '1rem' }}>
-                  {r.value}
+                  {r.matrix ? (
+                    <span className="relative inline-block my-1 px-3 py-0.5" aria-label={r.value}>
+                      <span className="absolute left-0 top-0 bottom-0 w-1.5 border-l-2 border-t-2 border-b-2" style={{ borderColor: 'var(--navy)' }} aria-hidden="true" />
+                      <span className="absolute right-0 top-0 bottom-0 w-1.5 border-r-2 border-t-2 border-b-2" style={{ borderColor: 'var(--navy)' }} aria-hidden="true" />
+                      <span className="grid gap-x-5 gap-y-0.5 text-right" style={{ gridTemplateColumns: `repeat(${r.matrix[0].length}, minmax(1.6em, auto))` }} aria-hidden="true">
+                        {r.matrix.flatMap((row, i) => row.map((cell, j) => <span key={`${i}-${j}`}>{cell}</span>))}
+                      </span>
+                    </span>
+                  ) : (
+                    r.value
+                  )}
                 </dd>
               </div>
             ))}
@@ -348,9 +396,21 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
                     step={p.step}
                     value={v[p.key]}
                     onChange={(e) => setParam(p.key, Number(e.target.value))}
-                    className="w-full accent-[#e89027]"
-                    style={{ height: present ? 28 : 20 }}
+                    className="tool-range"
+                    style={{ '--thumb': `${thumb}px`, '--track': trackFill(p, hi, v[p.key]) } as CSSProperties}
                   />
+                  <div className="relative h-6" style={{ marginInline: thumb / 2 }} aria-hidden="true">
+                    {ticksFor(p, hi).map((t) => (
+                      <span key={t.x} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${t.pct}%` }}>
+                        <span style={{ width: t.zero ? 2 : 1, height: t.zero ? 9 : t.label ? 6 : 4, background: t.zero ? 'var(--navy)' : '#a7a4b8' }} />
+                        {t.label && (
+                          <span className="tabular-nums leading-none mt-0.5" style={{ fontSize: present ? 13 : 11, color: t.zero ? 'var(--navy)' : 'var(--muted)', fontWeight: t.zero ? 700 : 400 }}>
+                            {tickText(t.x)}
+                          </span>
+                        )}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               );
             })}

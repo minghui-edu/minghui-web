@@ -14,11 +14,21 @@ export type Param = {
   /** false：步驟切換時直接跳，不做中間值（只能是整數的參數） */
   smooth?: boolean;
   fmt?: (n: number) => string;
+  /** 刻度間距；沒給就自動挑整數級距 */
+  tickStep?: number;
+  /** 每隔多少標一次數字；沒給就自動 */
+  labelStep?: number;
 };
 
 export type Step = { title: string; text: string; values: Values };
 
-export type Readout = { label: string; value: string; strong?: boolean };
+export type Readout = {
+  label: string;
+  value: string;
+  strong?: boolean;
+  /** 有給就畫成真正的矩陣（每列一個陣列） */
+  matrix?: string[][];
+};
 
 export type ToolDef = {
   slug: string;

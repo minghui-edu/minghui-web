@@ -275,3 +275,49 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .page-enter { animation: none; }
 }
+
+/* 數學互動圖解的拉桿：拇指大小固定，刻度才對得準 */
+.tool-range {
+  -webkit-appearance: none;
+  appearance: none;
+  display: block;
+  width: 100%;
+  height: var(--thumb);
+  background: transparent;
+  cursor: pointer;
+}
+.tool-range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+}
+.tool-range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--track);
+}
+.tool-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  box-sizing: border-box;
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((6px - var(--thumb)) / 2);
+  border-radius: 50%;
+  background: #e89027;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(11, 10, 63, 0.25), 0 1px 3px rgba(11, 10, 63, 0.3);
+}
+.tool-range::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #e89027;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 1px rgba(11, 10, 63, 0.25), 0 1px 3px rgba(11, 10, 63, 0.3);
+}
+.tool-range:focus-visible {
+  outline: 2px solid #e89027;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
