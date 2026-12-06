@@ -275,6 +275,8 @@ export default async function HomePage() {
         </ParallaxBg>
 
         <div className={`relative ${inner} py-24 w-full`}>
+          {/* 學測倒數與本週重點（放在首屏上方空白處） */}
+          <ExamCountdown />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
 
             {/* Left: text */}
@@ -403,9 +405,6 @@ export default async function HomePage() {
           </FadeIn>
         </div>
       </section>
-
-      {/* ── 學測倒數與本週重點 ── */}
-      <ExamCountdown />
 
       {/* ── B: 為什麼選我們 ────────────────────── */}
       <section className="py-20" style={{ background: 'var(--surface)' }}>

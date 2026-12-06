@@ -105,40 +105,41 @@ export default function ExamCountdown() {
   const days = daysBetween(today, EXAM_DAY);
 
   return (
-    <section style={{ background: 'var(--cream)', borderBottom: '1px solid var(--border)' }}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-6 md:grid-cols-[auto_1fr] md:items-center">
-        <div className="flex items-baseline gap-2">
-          {days > 0 ? (
-            <>
-              <span className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>距離 116 學測</span>
-              <span className="font-display font-bold leading-none" style={{ color: 'var(--accent)', fontSize: '3rem' }}>{days}</span>
-              <span className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>天</span>
-            </>
-          ) : (
-            <span className="font-display font-bold text-2xl" style={{ color: 'var(--navy)' }}>
-              {days >= -2 ? '116 學測進行中' : '116 學測已結束'}
-            </span>
-          )}
-        </div>
-        <div className="md:pl-8 md:border-l" style={{ borderColor: 'var(--border)' }}>
-          <div className="text-xs tracking-wide mb-1" style={{ color: 'var(--muted)' }}>這週該做什麼</div>
-          <div className="font-display font-bold text-lg mb-1" style={{ color: 'var(--navy)' }}>{phase.title}</div>
-          <p className="text-sm leading-relaxed mb-3" style={{ color: 'var(--muted)' }}>{phase.tip}</p>
-          <div className="flex flex-wrap gap-2">
-            {phase.links.map((l) => (
-              <TrackedInternalLink
-                key={l.href + l.label}
-                href={l.href}
-                ga={{ event: 'home_cta_click', location: 'home_exam_countdown', name: l.label }}
-                className="text-sm font-semibold px-3 py-1.5 bg-white"
-                style={{ color: 'var(--navy)', border: '1px solid var(--border)' }}
-              >
-                {l.label} →
-              </TrackedInternalLink>
-            ))}
-          </div>
+    <div
+      className="mb-8 md:mb-10 grid gap-3 p-4 md:p-5 md:grid-cols-[auto_1fr] md:items-center md:gap-8 md:px-8"
+      style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.12)' }}
+    >
+      <div className="flex items-baseline gap-2">
+        {days > 0 ? (
+          <>
+            <span className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>距離 116 學測</span>
+            <span className="font-display font-bold leading-none" style={{ color: 'var(--accent)', fontSize: '2.75rem' }}>{days}</span>
+            <span className="text-sm font-semibold" style={{ color: 'rgba(255,255,255,0.75)' }}>天</span>
+          </>
+        ) : (
+          <span className="font-display font-bold text-2xl" style={{ color: '#fff' }}>
+            {days >= -2 ? '116 學測進行中' : '116 學測已結束'}
+          </span>
+        )}
+      </div>
+      <div className="md:pl-8 md:border-l" style={{ borderColor: 'rgba(255,255,255,0.12)' }}>
+        <div className="text-xs tracking-wide mb-1" style={{ color: 'var(--accent-light)' }}>這週該做什麼</div>
+        <div className="font-display font-bold text-lg mb-2 md:mb-1" style={{ color: '#fff' }}>{phase.title}</div>
+        <p className="hidden md:block text-sm leading-relaxed mb-3" style={{ color: 'rgba(255,255,255,0.6)' }}>{phase.tip}</p>
+        <div className="flex flex-wrap gap-2">
+          {phase.links.map((l, i) => (
+            <TrackedInternalLink
+              key={l.href + l.label}
+              href={l.href}
+              ga={{ event: 'home_cta_click', location: 'home_exam_countdown', name: l.label }}
+              className={`text-sm font-semibold px-3 py-1.5 ${i > 0 ? 'hidden md:inline-block' : ''}`}
+              style={{ color: '#fff', border: '1px solid rgba(255,255,255,0.3)' }}
+            >
+              {l.label} →
+            </TrackedInternalLink>
+          ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
