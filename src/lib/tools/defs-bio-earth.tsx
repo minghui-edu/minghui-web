@@ -232,14 +232,12 @@ function dayInfo(lat: number, dec: number) {
   return { H0, hours, noon };
 }
 
-const SKY = { cx: 230, cy: 262, R: 188, el: 26 * RAD, az: 0 };
-/** 從東南方高處往北看：南在前、東在左 */
+const SKY = { cx: 230, cy: 272, R: 185, el: 16 * RAD, az: 20 * RAD };
+/** 從東邊稍高處往西看：南在左、北在右、東在前。正午太陽所在的南北面幾乎正對螢幕，仰角看起來就是真的角度 */
 function proj(E: number, N: number, U: number) {
-  const x1 = -E;
-  const y1 = -N;
-  const x2 = x1 * Math.cos(SKY.az) - y1 * Math.sin(SKY.az);
-  const y2 = x1 * Math.sin(SKY.az) + y1 * Math.cos(SKY.az);
-  return [SKY.cx + SKY.R * x2, SKY.cy - SKY.R * (U * Math.cos(SKY.el) + y2 * Math.sin(SKY.el))] as const;
+  const hx = N * Math.cos(SKY.az) + E * Math.sin(SKY.az);
+  const dp = -E * Math.cos(SKY.az) + N * Math.sin(SKY.az);
+  return [SKY.cx + SKY.R * hx, SKY.cy - SKY.R * (U * Math.cos(SKY.el) + dp * Math.sin(SKY.el))] as const;
 }
 
 const hm = (h: number) => {
@@ -341,7 +339,7 @@ const sunPath: ToolDef = {
           return (
             <g key={r.name}>
               <polyline points={pts(ps)} fill="none" stroke="#9aa6bf" strokeWidth={1.3} strokeDasharray="5 4" />
-              {top.alt > 0 && <text x={tp[0] + 34} y={tp[1] + 4} fontSize={11} fill="#7d89a3">{r.name}</text>}
+              {top.alt > 0 && <text x={tp[0] + (top.N < 0 ? -10 : 10)} y={tp[1] - 6} fontSize={11} fill="#7d89a3" textAnchor={top.N < 0 ? 'end' : 'start'}>{r.name}</text>}
             </g>
           );
         })}
@@ -369,14 +367,31 @@ const sunPath: ToolDef = {
         })()}
 
         {/* 觀察者與正午太陽 */}
-        {noon.alt >= 0 && <line x1={o[0]} y1={o[1]} x2={np[0]} y2={np[1]} stroke={C.accent} strokeWidth={1.5} strokeDasharray="4 3" />}
+        {noon.alt >= 0 && (() => {
+          // 仰角弧：在南北面上，從地平線量到正午太陽
+          const side = noon.N >= 0 ? 1 : -1;
+          const r = 0.24;
+          const arcPts = Array.from({ length: 25 }, (_, i) => {
+            const t = ((i / 24) * noon.alt) * RAD;
+            return proj(0, side * r * Math.cos(t), r * Math.sin(t));
+          });
+          const mid = proj(0, side * (r + 0.1) * Math.cos((noon.alt / 2) * RAD), (r + 0.1) * Math.sin((noon.alt / 2) * RAD));
+          const hz = proj(0, side * 1, 0);
+          return (
+            <g>
+              <line x1={o[0]} y1={o[1]} x2={hz[0]} y2={hz[1]} stroke={C.navy} strokeWidth={1.5} />
+              <line x1={o[0]} y1={o[1]} x2={np[0]} y2={np[1]} stroke={C.accent} strokeWidth={2} />
+              <polyline points={pts(arcPts)} fill="none" stroke={C.accent} strokeWidth={2} />
+              <text x={mid[0]} y={mid[1] + 4} fontSize={13} fill={C.accent} fontWeight={700} textAnchor="middle">{noon.alt.toFixed(1)}°</text>
+            </g>
+          );
+        })()}
         <circle cx={o[0]} cy={o[1]} r={5} fill={C.navy} />
         <text x={o[0] + 9} y={o[1] + 16} fontSize={11} fill={C.navy}>觀察者</text>
         {noon.alt >= 0 ? (
           <g>
             <circle cx={np[0]} cy={np[1]} r={14} fill="#ffd34d" stroke={C.accent} strokeWidth={2.5} />
-            <rect x={np[0] - 62} y={np[1] - 44} width={124} height={22} rx={11} fill="#fff" stroke={C.accent} />
-            <text x={np[0]} y={np[1] - 28} fontSize={13} fill={C.navy} fontWeight={700} textAnchor="middle">正午仰角 {noon.alt.toFixed(1)}°</text>
+            <text x={np[0]} y={np[1] - 22} fontSize={13} fill={C.navy} fontWeight={700} textAnchor="middle">正午太陽</text>
           </g>
         ) : (
           <text x={SKY.cx} y={70} fontSize={15} fill={C.blue} fontWeight={700} textAnchor="middle">太陽整天都在地平線下（永夜）</text>
