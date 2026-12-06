@@ -535,7 +535,7 @@ const boxPath: ToolDef = {
     ...VIEW_PARAMS,
   ],
   steps: [
-    { title: '螞蟻要爬過兩個面', text: 'A 在左下前方，G 在右上後方。螞蟻不能穿過盒子，最快的走法是先爬前面、再爬上面，中間跨過一條稜線。', values: { l: 4, w: 3, h: 2, u: 0, az: 25, el: 22 } },
+    { title: '螞蟻要爬過兩個面', text: 'A 在左下前方，G 在右上後方。螞蟻不能穿過盒子，最快的走法是先爬前面、再爬上面，中間跨過一條稜線。', values: { l: 4, w: 3, h: 2, u: 0, az: -62, el: 24 } },
     { title: '把上面攤開', text: '按播放，上面繞著前上方的稜線轉起來，轉到和前面在同一個平面。', values: { l: 4, w: 3, h: 2, u: 0.5 } },
     { title: '攤平後連直線', text: '兩個面攤成一個 4 × 5 的長方形，A 到 G 的直線長 √⟨4² + (3 + 2)²⟩ = √⟨41⟩ ≈ 6.40。兩點之間直線最短。', values: { l: 4, w: 3, h: 2, u: 1 } },
     { title: '摺回去看真正的路線', text: '把面摺回去，直線變成在稜線上轉彎的折線，轉彎點在長邊上距 A 那一側 ⟦4 × 2|2 + 3⟧ = 1.6 的地方。', values: { l: 4, w: 3, h: 2, u: 0 } },
@@ -544,8 +544,8 @@ const boxPath: ToolDef = {
   viewBox: [460, 400],
   render: (v) => {
     const { l, w, h } = v;
-    const sc = 200 / Math.max(l + w, h + w, l + h, 6);
-    const p = projector(v, 230, 260, sc);
+    const sc = 300 / Math.max(l + w, h + w, l + h, 6);
+    const p = projector(v, 230, 235, sc);
     const c: Vec3 = [l / 2, w / 2, h / 2];
     const T = (q: Vec3): Vec3 => [q[0] - c[0], q[1] - c[1], q[2] - c[2]];
     const pp = (q: Vec3) => p(T(q));
