@@ -86,12 +86,12 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="nav-link relative px-4 py-2 text-sm font-medium tracking-wide transition-colors duration-150"
+                  className="nav-link relative px-2 lg:px-3 xl:px-4 py-2 lg:whitespace-nowrap text-sm font-medium tracking-wide transition-colors duration-150"
                   style={{ color: active ? 'var(--navy)' : 'var(--muted)' }}
                 >
                   {item.label}
                   <span
-                    className="nav-underline absolute bottom-0 left-4 right-4 h-[2px] transition-transform duration-200 origin-left"
+                    className="nav-underline absolute bottom-0 left-2 right-2 lg:left-3 lg:right-3 xl:left-4 xl:right-4 h-[2px] transition-transform duration-200 origin-left"
                     style={{
                       background: 'var(--accent)',
                       transform: active ? 'scaleX(1)' : 'scaleX(0)',
