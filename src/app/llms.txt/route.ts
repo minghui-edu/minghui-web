@@ -94,8 +94,8 @@ export async function GET() {
   L.push(`- [科系測驗（科系羅盤）](${BASE}/major-quiz)：免費，12 到 20 題自適應問答，比對 18 個大學學群與 19 個興趣面向。`);
   L.push(`- [學測落點快查](${BASE}/gsat-check)：免費，輸入學測級分查詢校系歷年篩選。`, '');
 
-  L.push('## 互動圖解（數學、物理、化學）', '');
-  L.push(`- [互動圖解總覽](${BASE}/tools)：免費，照高中數學、物理、化學課本章節挑出經典範例，拉桿改數值、圖形即時變化；老師可投影、分享或嵌入上課使用。`);
+  L.push('## 互動圖解（數學、物理、化學、生物、地科）', '');
+  L.push(`- [互動圖解總覽](${BASE}/tools)：免費，照高中數學與自然科課本章節挑出經典範例，拉桿改數值、圖形即時變化；老師可投影、分享或嵌入上課使用。`);
   for (const t of TOOLS) L.push(`- [${t.title}](${BASE}/tools/${t.slug})：${bookLabel(t)}・${t.chapter}。${t.short}`);
   L.push('');
 

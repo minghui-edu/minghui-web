@@ -1,6 +1,7 @@
 import type { ToolDef, Values } from './types';
 import { C } from './types';
 import { SCIENCE_TOOLS } from './defs-science';
+import { BIO_EARTH_TOOLS } from './defs-bio-earth';
 
 /* ───────── 共用小工具 ───────── */
 
@@ -615,7 +616,7 @@ const screening: ToolDef = {
 
 /* ───────── 目錄 ───────── */
 
-export const TOOLS: ToolDef[] = [unitCircle, scatter, lattice, matrix, screening, ...SCIENCE_TOOLS];
+export const TOOLS: ToolDef[] = [unitCircle, scatter, lattice, matrix, screening, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS];
 
 export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
 /** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */
