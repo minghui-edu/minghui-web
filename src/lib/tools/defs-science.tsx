@@ -207,7 +207,7 @@ const kinematics: ToolDef = {
 
 /* ═════════ 化學：pH、稀釋與指示劑（基礎化學 酸鹼） ═════════ */
 
-const PH = { l: 30, r: 430, y: 44, h: 26 };
+const PH = { l: 52, r: 436, y: 44, h: 26 };
 const phX = (p: number) => PH.l + (p / 14) * (PH.r - PH.l);
 
 type Rgb = [number, number, number];
@@ -316,15 +316,14 @@ const phTool: ToolDef = {
         {v.k > 0 && tri(ph1, true, `稀釋後 ${ph1.toFixed(2)}`, false)}
 
         {/* pH 與 [H⁺] 對照 */}
-        <text x={PH.l - 4} y={128} fontSize={11} fill={C.axis} textAnchor="end">pH</text>
-        <text x={PH.l - 4} y={146} fontSize={11} fill={C.axis} textAnchor="end">[H⁺]</text>
-        {Array.from({ length: 8 }, (_, i) => i * 2).map((p) => (
+        <text x={PH.l - 14} y={128} fontSize={11} fill={C.axis} textAnchor="end">pH</text>
+        <text x={PH.l - 14} y={146} fontSize={11} fill={C.axis} textAnchor="end">[H⁺]</text>
+        {[0, 2, 4, 7, 10, 12, 14].map((p) => (
           <g key={p}>
-            <text x={phX(p)} y={128} fontSize={12} fill={p === 0 ? C.navy : C.axis} fontWeight={p === 0 ? 700 : 400} textAnchor="middle">{p}</text>
+            <text x={phX(p)} y={128} fontSize={12} fill={p === 7 ? C.green : C.navy} fontWeight={p === 0 || p === 7 ? 700 : 400} textAnchor="middle">{p === 7 ? '7 中性' : p}</text>
             <text x={phX(p)} y={146} fontSize={11} fill={C.muted} textAnchor="middle">{p === 0 ? '1' : `10${sup(-p)}`}</text>
           </g>
         ))}
-        <text x={phX(7)} y={128} fontSize={12} fill={C.green} fontWeight={700} textAnchor="middle">7 中性</text>
         <text x={PH.l} y={166} fontSize={11} fill={C.red}>← 酸性：[H⁺] 越大</text>
         <text x={PH.r} y={166} fontSize={11} fill={C.blue} textAnchor="end">鹼性：[OH⁻] 越大 →</text>
 
