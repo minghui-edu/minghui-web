@@ -328,18 +328,19 @@ const sunPath: ToolDef = {
         {lbl(0, 1, '北')}
         {lbl(0, -1, '南')}
         <line x1={o[0]} y1={o[1]} x2={zen[0]} y2={zen[1]} stroke="#c9d8ef" strokeWidth={1} strokeDasharray="2 4" />
-        <text x={zen[0]} y={zen[1] - 8} fontSize={11} fill={C.muted} textAnchor="middle">天頂</text>
+        <text x={zen[0] - 8} y={zen[1] - 6} fontSize={11} fill={C.muted} textAnchor="end">天頂</text>
 
         {/* 三條參考路徑：夏至、春秋分、冬至 */}
         {refs.map((r) => {
           const ps = upPath(r.dec);
           if (ps.length < 2) return null;
-          const top = sunAt(v.lat, r.dec, 0);
+          // 標籤放在上午 9 點左右的位置，避開正午太陽和天頂
+          const top = sunAt(v.lat, r.dec, -45);
           const tp = proj(top.E, top.N, top.U);
           return (
             <g key={r.name}>
               <polyline points={pts(ps)} fill="none" stroke="#9aa6bf" strokeWidth={1.3} strokeDasharray="5 4" />
-              {top.alt > 0 && <text x={tp[0] + (top.N < 0 ? -10 : 10)} y={tp[1] - 6} fontSize={11} fill="#7d89a3" textAnchor={top.N < 0 ? 'end' : 'start'}>{r.name}</text>}
+              {top.alt > 3 && <text x={tp[0] + 8} y={tp[1] - 6} fontSize={11} fill="#7d89a3">{r.name}</text>}
             </g>
           );
         })}
