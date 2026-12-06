@@ -30,6 +30,8 @@ export type Readout = {
 };
 
 export type ToolDef = {
+  /** 沒給就是數學 */
+  subject?: '數學' | '物理' | '化學';
   slug: string;
   title: string;
   /** 目錄卡上的一句話 */

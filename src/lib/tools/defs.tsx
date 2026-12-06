@@ -1,5 +1,6 @@
 import type { ToolDef, Values } from './types';
 import { C } from './types';
+import { SCIENCE_TOOLS } from './defs-science';
 
 /* ───────── 共用小工具 ───────── */
 
@@ -614,7 +615,11 @@ const screening: ToolDef = {
 
 /* ───────── 目錄 ───────── */
 
-export const TOOLS: ToolDef[] = [unitCircle, scatter, lattice, matrix, screening];
+export const TOOLS: ToolDef[] = [unitCircle, scatter, lattice, matrix, screening, ...SCIENCE_TOOLS];
+
+export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
+/** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */
+export const bookLabel = (t: ToolDef) => (subjectOf(t) === '數學' ? `高中數學${t.book}` : t.book);
 
 export function getTool(slug: string) {
   return TOOLS.find((t) => t.slug === slug);

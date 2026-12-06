@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { TOOLS, getTool } from '@/lib/tools/defs';
+import { TOOLS, getTool, bookLabel } from '@/lib/tools/defs';
 import ToolPlayer from '@/components/tools/ToolPlayer';
 import MathText, { plainMath } from '@/components/tools/MathText';
 
@@ -43,7 +43,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       inLanguage: 'zh-TW',
       learningResourceType: '互動圖解',
       educationalLevel: '高中',
-      teaches: `高中數學${t.book}・${t.chapter}`,
+      teaches: `${bookLabel(t)}・${t.chapter}`,
       isAccessibleForFree: true,
       publisher: { '@type': 'Organization', name: '明慧教育', url: BASE },
     },
@@ -57,7 +57,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: '首頁', item: BASE },
-        { '@type': 'ListItem', position: 2, name: '數學互動圖解', item: `${BASE}/tools` },
+        { '@type': 'ListItem', position: 2, name: '互動圖解', item: `${BASE}/tools` },
         { '@type': 'ListItem', position: 3, name: t.title, item: url },
       ],
     },
@@ -70,12 +70,12 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         <nav aria-label="頁面路徑" className="text-xs mb-4" style={{ color: 'var(--muted)' }}>
           <Link href="/" className="hover:underline">首頁</Link>
           {' / '}
-          <Link href="/tools" className="hover:underline">數學互動圖解</Link>
+          <Link href="/tools" className="hover:underline">互動圖解</Link>
           {' / '}
           <span>{t.book}・{t.chapter}</span>
         </nav>
         <p className="text-xs font-semibold tracking-wide mb-2" style={{ color: 'var(--accent)' }}>
-          高中數學 {t.book}・{t.chapter}（{t.track}）
+          {bookLabel(t)}・{t.chapter}（{t.track}）
         </p>
         <h1 className="font-display font-bold leading-tight mb-4" style={{ color: 'var(--navy)', fontSize: 'clamp(1.6rem, 4vw, 2.4rem)' }}>
           {t.title}
@@ -107,7 +107,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               <li><b>嵌入</b>：複製一行程式碼，貼進自己的教學網站或 Google 協作平台。</li>
               <li><b>下載圖片</b>：存成 PNG 放進講義或簡報。</li>
             </ul>
-            <p className="text-xs mt-3" style={{ color: 'var(--muted)' }}>免費使用，引用時請註明「明慧教育 數學互動圖解」並附上本頁網址。</p>
+            <p className="text-xs mt-3" style={{ color: 'var(--muted)' }}>免費使用，引用時請註明「明慧教育 互動圖解」並附上本頁網址。</p>
           </section>
         </div>
 
