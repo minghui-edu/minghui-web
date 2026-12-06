@@ -232,7 +232,7 @@ function dayInfo(lat: number, dec: number) {
   return { H0, hours, noon };
 }
 
-const SKY = { cx: 230, cy: 215, R: 165, el: 30 * RAD, az: 12 * RAD };
+const SKY = { cx: 230, cy: 262, R: 188, el: 26 * RAD, az: 0 };
 /** 從東南方高處往北看：南在前、東在左 */
 function proj(E: number, N: number, U: number) {
   const x1 = -E;
@@ -271,83 +271,125 @@ const sunPath: ToolDef = {
     { title: '夏至的北極圈內：永晝', text: '北緯 70° 的夏至，太陽整天都在地平線上，晝長 24 小時。北極圈是 66.5°N，緯度比它高的地方夏至都會永晝。', values: { d: 171, lat: 70 } },
     { title: '冬至的北極圈內：永夜', text: '同一個地方到了冬至，正午仰角算出來是負的，太陽一整天都在地平線下，就是永夜。', values: { d: 355, lat: 70 } },
   ],
-  viewBox: [460, 420],
+  viewBox: [460, 450],
   render: (v) => {
     const dec = decl(v.d);
     const info = dayInfo(v.lat, dec);
+    const pts = (ps: readonly (readonly [number, number])[]) => ps.map((p) => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(' ');
     const ring = Array.from({ length: 73 }, (_, i) => {
       const t = (i / 72) * 2 * Math.PI;
       return proj(Math.sin(t), Math.cos(t), 0);
     });
-    const arc = Array.from({ length: 145 }, (_, i) => {
-      const H = -180 + i * 2.5;
-      const s = sunAt(v.lat, dec, H);
-      return { p: proj(s.E, s.N, s.U), up: s.alt >= 0 };
-    });
-    // 天空半球的子午線（南、天頂、北）
-    const meridian = Array.from({ length: 37 }, (_, i) => {
-      const t = (i / 36) * Math.PI;
-      return proj(0, Math.cos(t), Math.sin(t));
-    });
-    const seg = (up: boolean) => {
-      const out: string[] = [];
-      let cur: string[] = [];
-      for (const a of arc) {
-        if (a.up === up) cur.push(`${a.p[0].toFixed(1)},${a.p[1].toFixed(1)}`);
-        else if (cur.length) {
-          out.push(cur.join(' '));
-          cur = [];
-        }
+    /** 某一天在地平線上的那段路徑 */
+    const upPath = (dd: number) => {
+      const out: (readonly [number, number])[] = [];
+      for (let H = -180; H <= 180; H += 1) {
+        const s = sunAt(v.lat, dd, H);
+        if (s.alt >= 0) out.push(proj(s.E, s.N, s.U));
       }
-      if (cur.length) out.push(cur.join(' '));
       return out;
     };
+    const refs = [
+      { dec: TILT, name: '夏至' },
+      { dec: 0, name: '春分、秋分' },
+      { dec: -TILT, name: '冬至' },
+    ];
+    const cur = upPath(dec);
     const noon = sunAt(v.lat, dec, 0);
     const np = proj(noon.E, noon.N, noon.U);
-    // 正午太陽在地面上的投影（量仰角用）
-    const ground = proj(noon.E, noon.N, 0);
-    const gLen = Math.hypot(noon.E, noon.N) || 1;
-    const foot = proj(noon.E / gLen, noon.N / gLen, 0);
     const o = proj(0, 0, 0);
     const zen = proj(0, 0, 1);
+    // 每小時一個點（太陽時）
+    const hourDots: (readonly [number, number])[] = [];
+    for (let h = -12; h <= 12; h++) {
+      const s = sunAt(v.lat, dec, h * 15);
+      if (s.alt > 0.3) hourDots.push(proj(s.E, s.N, s.U));
+    }
+    // 日出、日落在地平線上的位置
+    const H0 = info.H0;
+    const rise = H0 > 0 && H0 < 180 ? sunAt(v.lat, dec, -H0) : null;
+    const set = H0 > 0 && H0 < 180 ? sunAt(v.lat, dec, H0) : null;
     const lbl = (E: number, N: number, t: string) => {
-      const [x, y] = proj(E * 1.12, N * 1.12, 0);
-      return <text x={x} y={y + 5} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle">{t}</text>;
+      const [x, y] = proj(E * 1.1, N * 1.1, 0);
+      return <text x={x} y={y + 6} fontSize={16} fill={C.navy} fontWeight={700} textAnchor="middle">{t}</text>;
     };
     const dayW = (info.hours / 24) * 400;
+    const clock = (h: number) => {
+      const m = Math.round(h * 60);
+      return `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+    };
     return (
       <g>
-        <path d={`M ${SKY.cx - SKY.R} ${SKY.cy} A ${SKY.R} ${SKY.R} 0 0 1 ${SKY.cx + SKY.R} ${SKY.cy}`} fill="#f3f7fd" stroke={C.grid} strokeWidth={1.5} />
-        <polygon points={ring.map((p) => p.join(',')).join(' ')} fill="#eef3e6" stroke={C.axis} strokeWidth={1.5} />
-        <circle cx={zen[0]} cy={zen[1]} r={3} fill={C.muted} />
-        <text x={zen[0] + 8} y={zen[1] + 4} fontSize={11} fill={C.muted}>天頂</text>
-        <polyline points={meridian.map((p) => p.join(',')).join(' ')} fill="none" stroke={C.grid} strokeWidth={1.5} strokeDasharray="4 4" />
-        {seg(false).map((pts, i) => <polyline key={`d${i}`} points={pts} fill="none" stroke={C.muted} strokeWidth={1.5} strokeDasharray="4 4" />)}
-        {seg(true).map((pts, i) => <polyline key={`u${i}`} points={pts} fill="none" stroke={C.accent} strokeWidth={3.5} />)}
+        {/* 天空半球與地面 */}
+        <path d={`M ${SKY.cx - SKY.R} ${SKY.cy} A ${SKY.R} ${SKY.R} 0 0 1 ${SKY.cx + SKY.R} ${SKY.cy}`} fill="#eef4fd" stroke="#c9d8ef" strokeWidth={1.5} />
+        <polygon points={pts(ring)} fill="#e7efdc" stroke={C.axis} strokeWidth={1.5} />
+        <line x1={proj(-1, 0, 0)[0]} y1={proj(-1, 0, 0)[1]} x2={proj(1, 0, 0)[0]} y2={proj(1, 0, 0)[1]} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" />
+        <line x1={proj(0, -1, 0)[0]} y1={proj(0, -1, 0)[1]} x2={proj(0, 1, 0)[0]} y2={proj(0, 1, 0)[1]} stroke={C.muted} strokeWidth={1} strokeDasharray="3 4" />
         {lbl(1, 0, '東')}
         {lbl(-1, 0, '西')}
         {lbl(0, 1, '北')}
         {lbl(0, -1, '南')}
+        <line x1={o[0]} y1={o[1]} x2={zen[0]} y2={zen[1]} stroke="#c9d8ef" strokeWidth={1} strokeDasharray="2 4" />
+        <text x={zen[0]} y={zen[1] - 8} fontSize={11} fill={C.muted} textAnchor="middle">天頂</text>
+
+        {/* 三條參考路徑：夏至、春秋分、冬至 */}
+        {refs.map((r) => {
+          const ps = upPath(r.dec);
+          if (ps.length < 2) return null;
+          const top = sunAt(v.lat, r.dec, 0);
+          const tp = proj(top.E, top.N, top.U);
+          return (
+            <g key={r.name}>
+              <polyline points={pts(ps)} fill="none" stroke="#9aa6bf" strokeWidth={1.3} strokeDasharray="5 4" />
+              {top.alt > 0 && <text x={tp[0] + 34} y={tp[1] + 4} fontSize={11} fill="#7d89a3">{r.name}</text>}
+            </g>
+          );
+        })}
+
+        {/* 今天的路徑 */}
+        {cur.length > 1 && <polyline points={pts(cur)} fill="none" stroke={C.accent} strokeWidth={4} strokeLinecap="round" />}
+        {hourDots.map((p, i) => <circle key={i} cx={p[0]} cy={p[1]} r={2.6} fill="#fff" stroke={C.accent} strokeWidth={1.5} />)}
+        {rise && (() => {
+          const p = proj(rise.E, rise.N, 0);
+          return (
+            <g>
+              <circle cx={p[0]} cy={p[1]} r={5} fill={C.accent} />
+              <text x={p[0]} y={p[1] + 20} fontSize={12} fill={C.accent} fontWeight={700} textAnchor="middle">日出</text>
+            </g>
+          );
+        })()}
+        {set && (() => {
+          const p = proj(set.E, set.N, 0);
+          return (
+            <g>
+              <circle cx={p[0]} cy={p[1]} r={5} fill={C.accent} />
+              <text x={p[0]} y={p[1] + 20} fontSize={12} fill={C.accent} fontWeight={700} textAnchor="middle">日落</text>
+            </g>
+          );
+        })()}
+
         {/* 觀察者與正午太陽 */}
-        <line x1={o[0]} y1={o[1]} x2={foot[0]} y2={foot[1]} stroke={C.axis} strokeWidth={1} strokeDasharray="2 3" />
-        {noon.alt >= 0 && <line x1={o[0]} y1={o[1]} x2={np[0]} y2={np[1]} stroke={C.accent} strokeWidth={1.5} />}
-        {noon.alt >= 0 && <line x1={np[0]} y1={np[1]} x2={ground[0]} y2={ground[1]} stroke={C.muted} strokeWidth={1} strokeDasharray="2 3" />}
+        {noon.alt >= 0 && <line x1={o[0]} y1={o[1]} x2={np[0]} y2={np[1]} stroke={C.accent} strokeWidth={1.5} strokeDasharray="4 3" />}
         <circle cx={o[0]} cy={o[1]} r={5} fill={C.navy} />
-        <text x={o[0] + 8} y={o[1] + 16} fontSize={11} fill={C.navy}>觀察者</text>
+        <text x={o[0] + 9} y={o[1] + 16} fontSize={11} fill={C.navy}>觀察者</text>
         {noon.alt >= 0 ? (
           <g>
-            <circle cx={np[0]} cy={np[1]} r={13} fill="#ffd34d" stroke={C.accent} strokeWidth={2} />
-            <text x={np[0]} y={np[1] - 20} fontSize={12} fill={C.navy} fontWeight={700} textAnchor="middle">正午 {noon.alt.toFixed(1)}°</text>
+            <circle cx={np[0]} cy={np[1]} r={14} fill="#ffd34d" stroke={C.accent} strokeWidth={2.5} />
+            <rect x={np[0] - 62} y={np[1] - 44} width={124} height={22} rx={11} fill="#fff" stroke={C.accent} />
+            <text x={np[0]} y={np[1] - 28} fontSize={13} fill={C.navy} fontWeight={700} textAnchor="middle">正午仰角 {noon.alt.toFixed(1)}°</text>
           </g>
         ) : (
-          <text x={SKY.cx} y={40} fontSize={14} fill={C.blue} fontWeight={700} textAnchor="middle">太陽整天都在地平線下（永夜）</text>
+          <text x={SKY.cx} y={70} fontSize={15} fill={C.blue} fontWeight={700} textAnchor="middle">太陽整天都在地平線下（永夜）</text>
         )}
+
         {/* 晝長長條 */}
-        <text x={30} y={372} fontSize={12} fill={C.axis}>一天 24 小時裡的白天</text>
-        <rect x={30} y={380} width={400} height={20} rx={4} fill={C.navy} />
-        <rect x={30 + (400 - dayW) / 2} y={380} width={dayW} height={20} rx={4} fill="#ffd34d" />
+        <text x={30} y={392} fontSize={12} fill={C.axis}>
+          一天 24 小時裡的白天{info.hours > 0.01 && info.hours < 23.99 ? `（日出 ${clock(12 - info.hours / 2)}、日落 ${clock(12 + info.hours / 2)}，太陽時）` : ''}
+        </text>
+        <rect x={30} y={400} width={400} height={20} rx={4} fill={C.navy} />
+        <rect x={30 + (400 - dayW) / 2} y={400} width={dayW} height={20} rx={4} fill="#ffd34d" />
         {[0, 6, 12, 18, 24].map((h) => (
-          <text key={h} x={30 + (h / 24) * 400} y={416} fontSize={10} fill={C.muted} textAnchor="middle">{h} 時</text>
+          <text key={h} x={30 + (h / 24) * 400} y={438} fontSize={10} fill={C.muted} textAnchor="middle">{h} 時</text>
         ))}
       </g>
     );
