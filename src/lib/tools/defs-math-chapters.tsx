@@ -232,7 +232,7 @@ const expLog: ToolDef = {
     '拖動 y = aˣ 上的點 P，看它對直線 y = x 的對稱點 Q 落在 y = logₐx 上，底數 a 大於 1 與介於 0、1 之間的圖形差別一次看清楚。附常見錯誤，老師可投影或嵌入上課使用。',
   question: '在同一個坐標平面畫出 y = 2ˣ 與 y = log₂x，說明兩個圖形的關係。',
   params: [
-    { key: 'a', label: '底數 a', min: 0.2, max: 4, step: 0.1, ticks: [0.2, 0.5, 1, 2, 3, 4] },
+    { key: 'a', label: '底數 a', min: 0.2, max: 4, step: 0.1, ticks: [0.5, 1, 2, 3, 4] },
     { key: 't', label: '點 P 的 x 坐標', min: -3, max: 2.5, step: 0.1 },
   ],
   steps: [
@@ -369,7 +369,8 @@ const circleLine: ToolDef = {
         <text x={X(CL, hx / 2) + 8} y={Y(CL, hy / 2) - 6} fontSize={13} fill={C.navy} fontWeight={700}>d</text>
         <circle cx={X(CL, 0)} cy={Y(CL, 0)} r={4} fill={C.navy} />
         <Handle x={X(CL, hx)} y={Y(CL, hy)} label="H" dx={hx >= 0 ? 12 : -12} dy={hy >= 0 ? -10 : 20} />
-        <text x={CL.l + 6} y={CL.t + 18} fontSize={15} fill={col} fontWeight={700}>
+        <rect x={CL.l + 2} y={CL.t + 2} width={150} height={24} rx={4} fill="#fff" opacity={0.9} />
+        <text x={CL.l + 6} y={CL.t + 19} fontSize={15} fill={col} fontWeight={700}>
           {state === 'tan' ? 'd = r：相切' : state === 'cut' ? 'd < r：相交兩點' : 'd > r：相離'}
         </text>
       </g>
@@ -681,7 +682,6 @@ const compoundE: ToolDef = {
               <circle cx={X(CE, i)} cy={Y(CE, val)} r={i === k ? 8 : 5} fill={on ? C.accent : '#fff'} stroke={on ? C.accent : C.grid} strokeWidth={2} />
               {on && <text x={X(CE, i)} y={Y(CE, val) + (i < 2 ? 22 : 24)} fontSize={11} fill={C.navy} textAnchor="middle">{val.toFixed(i < 3 ? 3 : 4)}</text>}
               <text x={X(CE, i)} y={CE.b + 16} fontSize={11} fill={i === k ? C.navy : C.muted} fontWeight={i === k ? 700 : 400} textAnchor="middle">{NAMES[i]}</text>
-              <text x={X(CE, i)} y={CE.b + 30} fontSize={10} fill={C.muted} textAnchor="middle">n = {n.toLocaleString('en-US')}</text>
             </g>
           );
         })}
