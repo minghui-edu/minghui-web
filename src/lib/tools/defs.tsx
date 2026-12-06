@@ -378,8 +378,12 @@ const lattice: ToolDef = {
               </g>
             ))
           )}
-        <circle cx={X(0)} cy={Y(0)} r={5} fill={C.navy} />
-        <circle cx={X(m)} cy={Y(n)} r={5} fill={C.navy} />
+        {v.show !== 1 && (
+          <>
+            <circle cx={X(0)} cy={Y(0)} r={5} fill={C.navy} />
+            <circle cx={X(m)} cy={Y(n)} r={5} fill={C.navy} />
+          </>
+        )}
         <text x={X(0) - 10} y={Y(0) + 18} fontSize={16} fill={C.navy} fontWeight={700} textAnchor="end">A</text>
         <text x={X(m) + 10} y={Y(n) - 8} fontSize={16} fill={C.navy} fontWeight={700}>B</text>
       </g>
@@ -411,7 +415,7 @@ const lattice: ToolDef = {
 
 /* ═════════ 4. 矩陣與線性變換（第四冊 數A 矩陣） ═════════ */
 
-const MT = { cx: 210, cy: 210, s: 30 };
+const MT = { cx: 210, cy: 210, s: 45 };
 const mX = (x: number) => MT.cx + x * MT.s;
 const mY = (y: number) => MT.cy - y * MT.s;
 const L_SHAPE: [number, number][] = [
@@ -445,7 +449,7 @@ const matrix: ToolDef = {
     const poly = (ps: [number, number][], f: (p: [number, number]) => readonly [number, number]) =>
       ps.map((p) => f(p)).map(([x, y]) => `${mX(x).toFixed(1)},${mY(y).toFixed(1)}`).join(' ');
     const id = (p: [number, number]) => p as readonly [number, number];
-    const ticks = Array.from({ length: 13 }, (_, i) => i - 6);
+    const ticks = Array.from({ length: 9 }, (_, i) => i - 4);
     const arrow = (x: number, y: number, color: string, mid: string) => (
       <line x1={mX(0)} y1={mY(0)} x2={mX(x)} y2={mY(y)} stroke={color} strokeWidth={3.5} markerEnd={`url(#${mid})`} />
     );
@@ -461,12 +465,12 @@ const matrix: ToolDef = {
         </defs>
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={mX(t)} y1={mY(-6.5)} x2={mX(t)} y2={mY(6.5)} stroke={C.grid} />
-            <line x1={mX(-6.5)} y1={mY(t)} x2={mX(6.5)} y2={mY(t)} stroke={C.grid} />
+            <line x1={mX(t)} y1={mY(-4.5)} x2={mX(t)} y2={mY(4.5)} stroke={C.grid} />
+            <line x1={mX(-4.5)} y1={mY(t)} x2={mX(4.5)} y2={mY(t)} stroke={C.grid} />
           </g>
         ))}
-        <line x1={mX(-6.8)} y1={MT.cy} x2={mX(6.8)} y2={MT.cy} stroke={C.axis} />
-        <line x1={MT.cx} y1={mY(-6.8)} x2={MT.cx} y2={mY(6.8)} stroke={C.axis} />
+        <line x1={mX(-4.6)} y1={MT.cy} x2={mX(4.6)} y2={MT.cy} stroke={C.axis} />
+        <line x1={MT.cx} y1={mY(-4.6)} x2={MT.cx} y2={mY(4.6)} stroke={C.axis} />
         <polygon points={poly(sq, id)} fill="none" stroke={C.muted} strokeDasharray="4 4" />
         <polygon points={poly(L_SHAPE, id)} fill={C.grid} />
         <polygon points={poly(sq, T)} fill={C.accentSoft} stroke={C.accent} strokeWidth={2} />
