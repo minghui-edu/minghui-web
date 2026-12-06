@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticles } from '@/lib/articles';
 import ArticlesGrid from './ArticlesGrid';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
 import type { ShortVideo } from './ShortsGrid';
 import { sanityClient } from '@/lib/sanity/client';
 
@@ -42,7 +43,8 @@ export default async function ArticlesPage() {
     <div>
       <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className={`relative ${inner}`}>
+        <div className={`relative ${inner} grid gap-10 lg:grid-cols-[1fr_400px] lg:items-center`}>
+          <div>
           <p className="text-xs font-semibold tracking-[0.15em] mb-3 flex items-center gap-2" style={{ color: 'var(--accent-light)' }}>
             <span className="w-5 h-px shrink-0" style={{ background: 'currentColor' }} aria-hidden="true" />
             升學資源
@@ -53,6 +55,8 @@ export default async function ArticlesPage() {
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
             讀書方法、短影片、科系探索與家教費用，寫給高中生和家長。
           </p>
+          </div>
+          <NewsletterSignup source="articles_hero" variant="hero" />
         </div>
       </section>
       <section style={{ background: 'var(--cream)' }} aria-labelledby="official-links-heading">
