@@ -107,7 +107,7 @@ export default function ExamCountdown() {
   return (
     <div
       className="mb-8 md:mb-10 grid gap-3 p-4 md:p-6 lg:px-10 md:grid-cols-[auto_1fr] lg:grid-cols-[auto_1fr_auto] md:items-center md:gap-x-10"
-      style={{ border: '1px solid rgba(255,255,255,0.12)' }}
+      style={{ border: '1px solid rgba(255,255,255,0.07)' }}
     >
       <div className="flex items-baseline gap-2">
         {days > 0 ? (
