@@ -232,8 +232,8 @@ function dayInfo(lat: number, dec: number) {
   return { H0, hours, noon };
 }
 
-const SKY = { cx: 230, cy: 272, R: 185, el: 16 * RAD, az: 20 * RAD };
-/** 從東邊稍高處往西看：南在左、北在右、東在前。正午太陽所在的南北面幾乎正對螢幕，仰角看起來就是真的角度 */
+const SKY = { cx: 230, cy: 262, R: 185, el: 22 * RAD, az: 55 * RAD };
+/** 從東南方斜上往西北看（課本常用的角度）：南在左前、東在右前，夏天和冬天的正午高度差得出來 */
 function proj(E: number, N: number, U: number) {
   const hx = N * Math.cos(SKY.az) + E * Math.sin(SKY.az);
   const dp = -E * Math.cos(SKY.az) + N * Math.sin(SKY.az);
