@@ -309,6 +309,7 @@ const sunPath: ToolDef = {
     const gLen = Math.hypot(noon.E, noon.N) || 1;
     const foot = proj(noon.E / gLen, noon.N / gLen, 0);
     const o = proj(0, 0, 0);
+    const zen = proj(0, 0, 1);
     const lbl = (E: number, N: number, t: string) => {
       const [x, y] = proj(E * 1.12, N * 1.12, 0);
       return <text x={x} y={y + 5} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle">{t}</text>;
@@ -316,7 +317,10 @@ const sunPath: ToolDef = {
     const dayW = (info.hours / 24) * 400;
     return (
       <g>
+        <path d={`M ${SKY.cx - SKY.R} ${SKY.cy} A ${SKY.R} ${SKY.R} 0 0 1 ${SKY.cx + SKY.R} ${SKY.cy}`} fill="#f3f7fd" stroke={C.grid} strokeWidth={1.5} />
         <polygon points={ring.map((p) => p.join(',')).join(' ')} fill="#eef3e6" stroke={C.axis} strokeWidth={1.5} />
+        <circle cx={zen[0]} cy={zen[1]} r={3} fill={C.muted} />
+        <text x={zen[0] + 8} y={zen[1] + 4} fontSize={11} fill={C.muted}>天頂</text>
         <polyline points={meridian.map((p) => p.join(',')).join(' ')} fill="none" stroke={C.grid} strokeWidth={1.5} strokeDasharray="4 4" />
         {seg(false).map((pts, i) => <polyline key={`d${i}`} points={pts} fill="none" stroke={C.muted} strokeWidth={1.5} strokeDasharray="4 4" />)}
         {seg(true).map((pts, i) => <polyline key={`u${i}`} points={pts} fill="none" stroke={C.accent} strokeWidth={3.5} />)}
