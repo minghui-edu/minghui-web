@@ -68,6 +68,7 @@ const whyUs = [
   {
     icon: ShieldCheck,
     title: '嚴格師資把關',
+    big: '4', bigUnit: '級', bigLabel: '依學歷與教學經驗分級',
     desc: '每位家教老師皆經嚴格審核學歷與教學能力，絕非隨意刊登，確保每次媒合都能找到真正合適的師資。',
     color: 'var(--navy)',
     bg: 'rgba(11,10,63,0.06)',
@@ -75,6 +76,7 @@ const whyUs = [
   {
     icon: Banknote,
     title: '零抽成透明收費',
+    big: '0', bigUnit: '%', bigLabel: '老師的家教費不抽成',
     desc: '媒合成功後，老師日後收到的家教費用我們絕不抽成。僅向老師收取一次媒合費，讓雙方都能獲得最大利益。',
     color: '#0F5132',
     bg: 'rgba(15,81,50,0.06)',
@@ -82,6 +84,7 @@ const whyUs = [
   {
     icon: Award,
     title: '創辦人 12 年教學經驗',
+    big: '120', bigUnit: '+', bigLabel: '位學生錄取世界前 100 名校',
     desc: '創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。明慧教育 2025 年成立，延續這份升學輔導與營隊策劃經驗。',
     color: '#1E56A0',
     bg: 'rgba(30,86,160,0.06)',
@@ -274,7 +277,7 @@ export default async function HomePage() {
           <div className="dot-grid absolute inset-0" />
         </ParallaxBg>
 
-        <div className={`relative ${inner} py-24 w-full`}>
+        <div className={`relative ${inner} pt-20 pb-6 md:pt-24 md:pb-8 w-full`}>
           {/* 學測倒數與本週重點（放在首屏上方空白處） */}
           <ExamCountdown />
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
@@ -392,13 +395,13 @@ export default async function HomePage() {
 
           {/* Stats row */}
           <FadeIn delay={0.45}>
-          <div className="mt-20 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-px" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+          <div className="mt-16 pt-6 grid grid-cols-2 sm:grid-cols-4 gap-px" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
             {stats.map(({ value, unit, label }) => (
               <div key={label} className="py-6 pr-4 sm:pr-8">
-                <div className="font-display font-bold leading-none mb-1" style={{ color: '#FFFFFF', fontSize: '2.25rem' }}>
-                  <CountUp value={value} /><span style={{ color: 'var(--accent)', fontSize: '1.25rem' }}>{unit}</span>
+                <div className="font-display font-bold leading-none mb-2 whitespace-nowrap text-[2.1rem] sm:text-[2.5rem] md:text-[3.5rem]" style={{ color: '#FFFFFF' }}>
+                  <CountUp value={value} /><span className="text-[1.4rem] md:text-[1.9rem]" style={{ color: 'var(--accent)' }}>{unit}</span>
                 </div>
-                <div className="text-xs tracking-wide" style={{ color: 'rgba(255,255,255,0.45)' }}>{label}</div>
+                <div className="text-sm md:text-base tracking-wide" style={{ color: 'rgba(255,255,255,0.6)' }}>{label}</div>
               </div>
             ))}
           </div>
@@ -407,29 +410,37 @@ export default async function HomePage() {
       </section>
 
       {/* ── B: 為什麼選我們 ────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
+      <section className="py-16 md:py-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <RevealOnScroll>
-          <div className="text-center mb-14">
+          <div className="text-center mb-10 md:mb-12">
             <SectionLabel>我們的承諾</SectionLabel>
-            <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
+            <h2 className="font-display font-bold text-3xl md:text-[2.75rem]" style={{ color: 'var(--navy)' }}>
               為什麼選擇明慧教育
             </h2>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {whyUs.map(({ icon: Icon, title, desc, color, bg }) => (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {whyUs.map(({ icon: Icon, title, desc, color, bg, big, bigUnit, bigLabel }) => (
               <div
                 key={title}
-                className="p-8"
-                style={{ border: '1px solid var(--border)', borderLeft: `4px solid ${color}` }}
+                className="p-8 md:p-9 flex flex-col"
+                style={{ background: bg, borderTop: `4px solid ${color}` }}
               >
-                <div className="w-12 h-12 flex items-center justify-center mb-6" style={{ background: bg }}>
-                  <Icon aria-hidden="true" size={24} style={{ color }} />
+                <div className="flex items-start justify-between mb-6">
+                  <div>
+                    <div className="font-display font-bold leading-none" style={{ color, fontSize: '3.5rem' }}>
+                      {big}<span style={{ fontSize: '1.75rem' }}>{bigUnit}</span>
+                    </div>
+                    <div className="text-sm font-semibold mt-2" style={{ color }}>{bigLabel}</div>
+                  </div>
+                  <div className="w-12 h-12 flex items-center justify-center bg-white shrink-0">
+                    <Icon aria-hidden="true" size={24} style={{ color }} />
+                  </div>
                 </div>
-                <h3 className="font-display font-bold text-xl mb-3" style={{ color: 'var(--navy)' }}>
+                <h3 className="font-display font-bold text-2xl mb-3" style={{ color: 'var(--navy)' }}>
                   {title}
                 </h3>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
+                <p className="text-base leading-relaxed" style={{ color: 'var(--foreground)', opacity: 0.75 }}>{desc}</p>
               </div>
             ))}
           </div>
