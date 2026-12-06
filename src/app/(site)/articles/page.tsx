@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticles } from '@/lib/articles';
 import ArticlesGrid from './ArticlesGrid';
+import type { ShortVideo } from './ShortsGrid';
+import { sanityClient } from '@/lib/sanity/client';
+
+const SHORTS_QUERY = `*[_type == "shortVideo" && isActive != false && defined(cover.asset)] | order(sortOrder asc, views desc) { _id, title, platform, code, cover }`;
 
 export const revalidate = 60;
 
@@ -16,11 +20,11 @@ const OFFICIAL_LINKS: { tag: string; name: string; desc: string; url: string; in
 ];
 
 export const metadata: Metadata = {
-  title: '升學文章',
-  description: '給高中生與家長的升學資訊：營隊選擇、科系探索、家教費用、讀書方法與海外升學，由明慧教育團隊整理第一手經驗。',
+  title: '升學資源：升學文章、短影片與官方資訊入口',
+  description: '給高中生與家長的升學資源：學測讀書方法、猜題統計短影片、科系探索、家教費用與海外升學文章，加上大考中心、甄選會等官方資訊入口，由明慧教育團隊整理。',
   openGraph: {
-    title: '升學文章 | 明慧教育',
-    description: '給高中生與家長的升學資訊，由明慧教育團隊整理第一手經驗。',
+    title: '升學資源 | 明慧教育',
+    description: '升學文章、短影片與官方資訊入口，給高中生與家長，由明慧教育團隊整理。',
     url: 'https://www.minghuiedu.com/articles',
     images: [{ url: '/og-image.png', width: 1200, height: 630 }],
   },
@@ -28,7 +32,10 @@ export const metadata: Metadata = {
 };
 
 export default async function ArticlesPage() {
-  const articles = await getArticles();
+  const [articles, shorts]: [Awaited<ReturnType<typeof getArticles>>, ShortVideo[]] = await Promise.all([
+    getArticles(),
+    sanityClient.fetch(SHORTS_QUERY, {}, { next: { revalidate: 60 } }),
+  ]);
   if (articles.length === 0) notFound();
 
   return (
@@ -38,13 +45,13 @@ export default async function ArticlesPage() {
         <div className={`relative ${inner}`}>
           <p className="text-xs font-semibold tracking-[0.15em] mb-3 flex items-center gap-2" style={{ color: 'var(--accent-light)' }}>
             <span className="w-5 h-px shrink-0" style={{ background: 'currentColor' }} aria-hidden="true" />
-            升學文章
+            升學資源
           </p>
           <h1 className="font-display font-bold leading-[1.15] mb-4" style={{ color: '#fff', fontSize: 'clamp(2rem, 5vw, 3.25rem)' }}>
             升學路上的第一手資訊
           </h1>
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
-            營隊選擇、科系探索、家教費用與讀書方法，寫給高中生和家長。
+            讀書方法、短影片、科系探索與家教費用，寫給高中生和家長。
           </p>
         </div>
       </section>
@@ -86,7 +93,7 @@ export default async function ArticlesPage() {
       </section>
       <section style={{ background: 'var(--cream)' }}>
         <div className={`${inner} py-12`}>
-          <ArticlesGrid articles={articles} />
+          <ArticlesGrid articles={articles} shorts={shorts} />
         </div>
       </section>
     </div>

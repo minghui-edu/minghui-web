@@ -7,5 +7,6 @@ import { campGuestSchema } from './campGuest';
 import { overseasHighlightSchema } from './overseasHighlight';
 import { articleSchema } from './article';
 import { tutorCaseSchema } from './tutorCase';
+import { shortVideoSchema } from './shortVideo';
 
-export const schemaTypes = [activitySchema, tutorSchema, noteSchema, testimonialSchema, campHighlightSchema, campGuestSchema, overseasHighlightSchema, articleSchema, tutorCaseSchema];
+export const schemaTypes = [activitySchema, tutorSchema, noteSchema, testimonialSchema, campHighlightSchema, campGuestSchema, overseasHighlightSchema, articleSchema, tutorCaseSchema, shortVideoSchema];

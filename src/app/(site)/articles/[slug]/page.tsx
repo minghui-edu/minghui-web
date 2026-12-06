@@ -178,7 +178,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       '@type': 'BreadcrumbList',
       itemListElement: [
         { '@type': 'ListItem', position: 1, name: '首頁', item: BASE_URL },
-        { '@type': 'ListItem', position: 2, name: '升學文章', item: `${BASE_URL}/articles` },
+        { '@type': 'ListItem', position: 2, name: '升學資源', item: `${BASE_URL}/articles` },
         { '@type': 'ListItem', position: 3, name: article.title, item: url },
       ],
     },
@@ -199,7 +199,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <nav aria-label="頁面路徑" className="text-xs mb-6" style={{ color: 'var(--muted)' }}>
           <Link href="/" className="hover:underline">首頁</Link>
           {' / '}
-          <Link href="/articles" className="hover:underline">升學文章</Link>
+          <Link href="/articles" className="hover:underline">升學資源</Link>
           {' / '}
           <span>{category?.label}</span>
         </nav>

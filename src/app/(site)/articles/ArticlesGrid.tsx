@@ -5,8 +5,9 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
 import { categories, formatDate, type ArticleCard, type ArticleCategory } from '@/lib/articleMeta';
+import ShortsGrid, { type ShortVideo } from './ShortsGrid';
 
-type Filter = 'all' | ArticleCategory;
+type Filter = 'all' | 'shorts' | ArticleCategory;
 
 export function ArticleCardItem({ article }: { article: ArticleCard }) {
   return (
@@ -40,11 +41,12 @@ export function ArticleCardItem({ article }: { article: ArticleCard }) {
   );
 }
 
-export default function ArticlesGrid({ articles }: { articles: ArticleCard[] }) {
+export default function ArticlesGrid({ articles, shorts = [] }: { articles: ArticleCard[]; shorts?: ShortVideo[] }) {
   const [filter, setFilter] = useState<Filter>('all');
   const shown = filter === 'all' ? articles : articles.filter((a) => a.category === filter);
   const filters: { value: Filter; label: string }[] = [
     { value: 'all', label: '全部' },
+    ...(shorts.length > 0 ? [{ value: 'shorts' as Filter, label: '短影片' }] : []),
     ...(Object.keys(categories) as ArticleCategory[]).map((value) => ({ value, label: categories[value].label })),
   ];
 
@@ -71,12 +73,29 @@ export default function ArticlesGrid({ articles }: { articles: ArticleCard[] }) 
           );
         })}
       </div>
+      {filter === 'shorts' ? (
+        <ShortsGrid videos={shorts} />
+      ) : (
+        <>
+          {filter === 'all' && shorts.length > 0 && (
+            <div className="mb-12" id="shorts">
+              <div className="flex items-baseline justify-between gap-2 mb-4">
+                <h2 className="font-display font-bold text-xl" style={{ color: 'var(--navy)' }}>熱門短影片</h2>
+                <button type="button" onClick={() => setFilter('shorts')} className="text-sm font-semibold underline underline-offset-4" style={{ color: 'var(--navy)' }}>
+                  看全部短影片
+                </button>
+              </div>
+              <ShortsGrid videos={shorts.slice(0, 6)} compact />
+            </div>
+          )}
       {shown.length === 0 ? (
         <p className="py-8" style={{ color: 'var(--muted)' }}>這個分類的文章整理中，敬請期待。</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {shown.map((article) => <ArticleCardItem key={article.slug} article={article} />)}
         </div>
+      )}
+        </>
       )}
     </>
   );

@@ -17,7 +17,7 @@ const navItems = [
 ];
 
 export default function Navbar({ showArticles = false }: { showArticles?: boolean }) {
-  const items = showArticles ? [...navItems, { href: '/articles', label: '升學文章' }] : navItems;
+  const items = showArticles ? [...navItems, { href: '/articles', label: '升學資源' }] : navItems;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
