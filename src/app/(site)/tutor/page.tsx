@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import Image from 'next/image';
 import { ShieldCheck, Banknote, GraduationCap, ClipboardList, UserCheck, MessageCircle, Handshake, FileText } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
@@ -12,11 +13,12 @@ import { PARENT_FORM, TEACHER_FORM } from './lineLink';
 export const revalidate = 60;
 
 export const metadata: Metadata = {
-  title: '專業家教媒合平台',
-  description: '明慧教育家教媒合平台，零抽成透明化，嚴格篩選專業師資，提供海內外升學輔導、各科補強、考試準備等專業家教服務，讓您找到真正合適的家教老師。',
+  title: '家教媒合平台｜找家教老師，零抽成、家長免費媒合',
+  description: '明慧教育家教媒合平台：找國中、高中家教老師，數學、英文各科都有。老師經學歷與教學審核，四級時薪公開（NT$600 起），家長免費媒合、零抽成。大台北、桃園、新竹可到府，全台可線上家教。',
+  keywords: ['家教媒合平台', '找家教', '家教老師', '家教費用', '數學家教', '英文家教', '線上家教', '到府家教', '台北家教', '桃園家教', '新竹家教', '台大家教'],
   openGraph: {
-    title: '專業家教媒合平台 | 明慧教育',
-    description: '零抽成透明化，嚴格篩選專業師資，提供海內外升學輔導與各科專業家教服務。',
+    title: '家教媒合平台｜找家教老師，零抽成 | 明慧教育',
+    description: '老師經學歷與教學審核，四級時薪公開，家長免費媒合、零抽成。大台北、桃園、新竹到府，全台線上家教。',
     url: 'https://www.minghuiedu.com/tutor',
     images: [{ url: '/og/tutor.jpg', width: 1200, height: 630 }],
   },
@@ -60,6 +62,8 @@ const steps = [
   { num: '03', icon: MessageCircle, title: 'LINE 聯繫試教', desc: '按老師卡片或案件上的按鈕，會開啟官方 LINE 並帶入編號。我們確認需求，推薦 2～3 位老師並安排試教。' },
   { num: '04', icon: Handshake,    title: '成交開始上課', desc: '試教滿意才成交。老師付一次媒合費（一堂課費用）後交換聯絡方式，之後學費直接付給老師。' },
 ];
+
+const GUIDES_QUERY = `*[_type == "article" && category == "tutor" && defined(slug.current)] | order(publishedAt desc) { title, "slug": slug.current }`;
 
 const TUTORS_QUERY = `*[_type == "tutor" && isActive == true] | order(tier desc, _createdAt asc) {
   name,
@@ -131,9 +135,10 @@ const tiers: { key: TutorTier; name: string; exp: string; rate: string; desc: st
 ];
 
 export default async function TutorPage() {
-  const [tutors, cases]: [SanityTutor[], TutorCase[]] = await Promise.all([
+  const [tutors, cases, guides]: [SanityTutor[], TutorCase[], { title: string; slug: string }[]] = await Promise.all([
     sanityClient.fetch(TUTORS_QUERY, {}, { next: { revalidate: 60 } }),
     sanityClient.fetch(CASES_QUERY, {}, { next: { revalidate: 60 } }),
+    sanityClient.fetch(GUIDES_QUERY, {}, { next: { revalidate: 60 } }),
   ]);
 
   const breadcrumbSchema = {
@@ -141,7 +146,7 @@ export default async function TutorPage() {
     '@type': 'BreadcrumbList',
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://www.minghuiedu.com' },
-      { '@type': 'ListItem', position: 2, name: '專業家教媒合', item: 'https://www.minghuiedu.com/tutor' },
+      { '@type': 'ListItem', position: 2, name: '家教媒合平台', item: 'https://www.minghuiedu.com/tutor' },
     ],
   };
 
@@ -176,6 +181,9 @@ export default async function TutorPage() {
           <div className="gold-rule w-20 mb-8" aria-hidden="true" />
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
             升學輔導、各科補強、考試準備。家長刊登需求，老師看案件應徵，師資都經學歷與教學審核。
+          </p>
+          <p className="text-sm mt-3" style={{ color: 'rgba(255,255,255,0.5)' }}>
+            服務地區：大台北、桃園、新竹到府家教，全台線上家教。
           </p>
           <div className="grid sm:grid-cols-2 gap-4 mt-10 max-w-3xl">
             {/* 家長 */}
@@ -408,8 +416,35 @@ export default async function TutorPage() {
         { q: '學長姐級和 A、S、SS 級有什麼不同？', a: '學長姐級是台大等頂大的在學學長姐，學歷與學測成績都查核過，時薪較親民，適合段考複習、基礎補強與陪讀。A、S、SS 級是有多年教學經驗的老師，適合升學衝刺與長期規劃。學長姐級老師教滿一年、家長評價好，可以升為 A 級。' },
         { q: '家教老師的資格如何審核？', a: '每位老師都需提交學歷證明（海內外頂尖名校優先），並通過我們的背景審查與教學能力評估，確保師資品質。我們不開放自由刊登，每位老師都經過篩選。' },
         { q: '如何開始申請家教媒合？', a: '在師資卡片按「想找這位老師」，或填寫家長需求表（約 3 分鐘），我們會用 LINE 聯絡你，在 3 個工作天內確認雙方意願並安排試教。' },
+        { q: '家教一小時多少錢？', a: '依老師等級公開時薪：學長姐級 NT$600～900、A 級 NT$900～1,200、S 級 NT$1,200～1,500、SS 級 NT$1,500 起。實際時薪依年級、科目、地區與老師經歷而定，媒合前就會先講清楚。' },
+        { q: '試教要收費嗎？', a: '要。試教是一堂正式的課，老師會先看孩子的考卷並備課，試教費由家長直接付給老師，金額在安排試教時先說明。試教後沒成交，我們不向老師收媒合費，也可以重新配對。' },
+        { q: '服務哪些地區？可以線上上課嗎？', a: '大台北（台北、新北）、桃園、新竹可以到府或約在住家附近上課；其他縣市可以線上上課，全台都能媒合。也可以先線上試教，再決定要線上或到府。' },
+        { q: '數學家教、英文家教都找得到嗎？', a: '可以。國中、高中各科都能媒合，常見是數學、英文、自然與國文作文，也有學測、會考衝刺與海外升學輔導。填需求表時寫清楚年級、科目與目標，我們推薦 2～3 位老師給你選。' },
         { q: '如果試教後不滿意，可以更換老師嗎？', a: '可以。我們重視師生適配度，如果試教後雙方不合適，可以提出重新配對，確保你找到真正合適的師資。' },
       ]} />
+
+      {/* ── 家教指南（站內文章） ─────────────────── */}
+      {guides.length > 0 && (
+        <section className="py-16" style={{ background: 'var(--surface)' }}>
+          <div className={inner}>
+            <h2 className="font-display font-bold text-2xl md:text-3xl mb-2" style={{ color: 'var(--navy)' }}>
+              找家教指南
+            </h2>
+            <p className="text-sm mb-8" style={{ color: 'var(--muted)' }}>
+              家教費用、試教、挑老師、線上或到府，找家教前常見的問題都整理在這裡。
+            </p>
+            <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
+              {guides.map((g) => (
+                <li key={g.slug}>
+                  <Link href={`/articles/${g.slug}`} className="text-sm underline underline-offset-4 hover:opacity-70" style={{ color: 'var(--navy)' }}>
+                    {g.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── 老師招募（給老師） ─────────────────── */}
       <section className="py-12" style={{ background: 'var(--cream)', borderTop: '1px solid var(--border)' }}>
