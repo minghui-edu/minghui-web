@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { TOOLS, getTool } from '@/lib/tools/defs';
 import ToolPlayer from '@/components/tools/ToolPlayer';
+import MathText, { plainMath } from '@/components/tools/MathText';
 
 const BASE = 'https://www.minghuiedu.com';
 const inner = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -49,7 +50,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
     {
       '@context': 'https://schema.org',
       '@type': 'FAQPage',
-      mainEntity: t.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+      mainEntity: t.faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: plainMath(a) } })),
     },
     {
       '@context': 'https://schema.org',
@@ -81,7 +82,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
         </h1>
         <div className="rounded-xl border-l-4 bg-white px-4 py-3 mb-6" style={{ borderColor: 'var(--accent)' }}>
           <p className="text-xs font-semibold mb-1" style={{ color: 'var(--muted)' }}>範例</p>
-          <p className="leading-relaxed" style={{ color: 'var(--navy)' }}>{t.question}</p>
+          <p className="leading-relaxed" style={{ color: 'var(--navy)' }}><MathText>{t.question}</MathText></p>
         </div>
 
         <ToolPlayer slug={t.slug} />
@@ -93,7 +94,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
               {t.mistakes.map((m) => (
                 <li key={m} className="text-sm leading-relaxed pl-4 relative" style={{ color: 'var(--navy)' }}>
                   <span className="absolute left-0 top-[0.55em] h-1.5 w-1.5 rounded-full" style={{ background: 'var(--accent)' }} aria-hidden="true" />
-                  {m}
+                  <MathText>{m}</MathText>
                 </li>
               ))}
             </ul>
@@ -116,7 +117,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
             {t.faq.map(({ q, a }) => (
               <details key={q} className="rounded-xl bg-white p-4 border" style={{ borderColor: 'var(--border)' }}>
                 <summary className="font-semibold cursor-pointer" style={{ color: 'var(--navy)' }}>{q}</summary>
-                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--navy)' }}>{a}</p>
+                <p className="mt-2 text-sm leading-relaxed" style={{ color: 'var(--navy)' }}><MathText>{a}</MathText></p>
               </details>
             ))}
           </div>

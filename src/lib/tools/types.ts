@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 
+/** 文字欄位可用 MathText 的標記：⟦分子|分母⟧、√⟨…⟩、⟪a,b;c,d⟫ */
 export type Values = Record<string, number>;
 
 export type Param = {
@@ -26,8 +27,6 @@ export type Readout = {
   label: string;
   value: string;
   strong?: boolean;
-  /** 有給就畫成真正的矩陣（每列一個陣列） */
-  matrix?: string[][];
 };
 
 export type ToolDef = {

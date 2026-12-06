@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { getTool } from '@/lib/tools/defs';
+import MathText from './MathText';
 import type { Param, Values } from '@/lib/tools/types';
 import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check } from 'lucide-react';
 
@@ -354,17 +355,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
               >
                 <dt className="text-xs" style={{ color: 'var(--muted)' }}>{r.label}</dt>
                 <dd className="font-semibold tabular-nums" style={{ color: 'var(--navy)', fontSize: present ? '1.35rem' : r.strong ? '1.15rem' : '1rem' }}>
-                  {r.matrix ? (
-                    <span className="relative inline-block my-1 px-3 py-0.5" aria-label={r.value}>
-                      <span className="absolute left-0 top-0 bottom-0 w-1.5 border-l-2 border-t-2 border-b-2" style={{ borderColor: 'var(--navy)' }} aria-hidden="true" />
-                      <span className="absolute right-0 top-0 bottom-0 w-1.5 border-r-2 border-t-2 border-b-2" style={{ borderColor: 'var(--navy)' }} aria-hidden="true" />
-                      <span className="grid gap-x-5 gap-y-0.5 text-right" style={{ gridTemplateColumns: `repeat(${r.matrix[0].length}, minmax(1.6em, auto))` }} aria-hidden="true">
-                        {r.matrix.flatMap((row, i) => row.map((cell, j) => <span key={`${i}-${j}`}>{cell}</span>))}
-                      </span>
-                    </span>
-                  ) : (
-                    r.value
-                  )}
+                  <MathText>{r.value}</MathText>
                 </dd>
               </div>
             ))}
@@ -442,7 +433,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
                     </span>
                     {active === i && (
                       <span className="block mt-1 leading-relaxed" style={{ color: 'var(--navy)', fontSize: present ? '1.05rem' : '0.875rem' }}>
-                        {s.text}
+                        <MathText>{s.text}</MathText>
                       </span>
                     )}
                   </button>
