@@ -353,12 +353,12 @@ const spacePoint: ToolDef = {
       [0, 0, z], [x, 0, z], [x, y, z], [0, y, z],
     ];
     const edges = [[0, 1], [1, 2], [2, 3], [3, 0], [4, 5], [5, 6], [6, 7], [7, 4], [0, 4], [1, 5], [2, 6], [3, 7]];
-    const dot = (q: Vec3, col: string, lab: string) => {
+    const dot = (q: Vec3, col: string, lab: string, dy: number, left = false) => {
       const s = p(q);
       return (
         <g>
           <circle cx={s[0]} cy={s[1]} r={5} fill={col} />
-          <text x={s[0] + 7} y={s[1] - 6} fontSize={11} fill={col} fontWeight={700}>{lab}</text>
+          <text x={s[0] + (left ? -8 : 8)} y={s[1] + dy} fontSize={11} fill={col} fontWeight={700} textAnchor={left ? 'end' : 'start'}>{lab}</text>
         </g>
       );
     };
@@ -374,9 +374,9 @@ const spacePoint: ToolDef = {
         <line {...seg(p, P, pXZ)} stroke={C.red} strokeWidth={1.4} strokeDasharray="4 3" />
         <line {...seg(p, pXY, [x, 0, 0])} stroke={C.muted} strokeDasharray="2 3" />
         <line {...seg(p, pXY, [0, y, 0])} stroke={C.muted} strokeDasharray="2 3" />
-        {dot(pXY, C.blue, `(${fx(x, 1)}, ${fx(y, 1)}, 0)`)}
-        {dot(pYZ, C.green, `(0, ${fx(y, 1)}, ${fx(z, 1)})`)}
-        {dot(pXZ, C.red, `(${fx(x, 1)}, 0, ${fx(z, 1)})`)}
+        {dot(pXY, C.blue, `(${fx(x, 1)}, ${fx(y, 1)}, 0)`, 16)}
+        {dot(pYZ, C.green, `(0, ${fx(y, 1)}, ${fx(z, 1)})`, -8, true)}
+        {dot(pXZ, C.red, `(${fx(x, 1)}, 0, ${fx(z, 1)})`, 16, true)}
         {v.box === 1 && <line x1={O[0]} y1={O[1]} x2={Ps[0]} y2={Ps[1]} stroke={C.accent} strokeWidth={2.4} />}
         <circle cx={Ps[0]} cy={Ps[1]} r={8} fill={C.accent} stroke="#fff" strokeWidth={2} />
         <text x={Ps[0] + 10} y={Ps[1] - 10} fontSize={14} fill={C.navy} fontWeight={700}>P</text>
@@ -426,7 +426,7 @@ const pointPlane: ToolDef = {
   book: '第四冊',
   chapter: '平面與直線',
   track: '高二下・數A',
-  seoTitle: '點到平面距離互動圖解｜公式 |ax₀ + by₀ + cz₀ − d| ÷ √(a² + b² + c²) 怎麼來',
+  seoTitle: '點到平面距離互動圖解｜距離公式怎麼來、垂足怎麼求',
   seoDescription:
     '移動點 P 與平面 2x + y + 2z = k，在圖上拖曳旋轉立體圖，看 P 沿法向量垂直落到平面的垂足 H，距離與垂足坐標即時算出。附常見錯誤，老師可投影或嵌入上課使用。',
   question: '求點 P(1, 2, 3) 到平面 E：2x + y + 2z = 6 的距離，以及垂足 H 的坐標。',
