@@ -400,7 +400,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
                       <span key={t.x} className="absolute top-0 flex -translate-x-1/2 flex-col items-center" style={{ left: `${t.pct}%` }}>
                         <span style={{ width: t.zero ? 2 : 1, height: t.zero ? 9 : t.label ? 6 : 4, background: t.zero ? 'var(--navy)' : '#a7a4b8' }} />
                         {t.label && (
-                          <span className="tabular-nums leading-none mt-0.5" style={{ fontSize: present ? 13 : 11, color: t.zero ? 'var(--navy)' : 'var(--muted)', fontWeight: t.zero ? 700 : 400 }}>
+                          <span className="tabular-nums leading-none mt-0.5 whitespace-nowrap" style={{ fontSize: present ? 13 : 11, color: t.zero ? 'var(--navy)' : 'var(--muted)', fontWeight: t.zero ? 700 : 400 }}>
                             {t.text}
                           </span>
                         )}

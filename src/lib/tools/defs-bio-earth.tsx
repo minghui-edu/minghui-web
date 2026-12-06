@@ -82,8 +82,8 @@ const punnett: ToolDef = {
     '選親代基因型，棋盤方格即時排出子代的基因型與表現型比例：分離律的 3：1、試交的 1：1、不完全顯性的 1：2：1，加入第二對基因看獨立分配律的 9：3：3：1。老師可投影或嵌入上課使用。',
   question: '紅花（A）對白花（a）為顯性。兩株 Aa 的紅花雜交，子代出現白花的機率是多少？紅花和白花的比例是多少？',
   params: [
-    { key: 'p1', label: '父本的花色基因型', min: 0, max: 2, step: 1, smooth: false, fmt: (n) => GENO[n], tickLabel: (n) => GENO[n] },
-    { key: 'p2', label: '母本的花色基因型', min: 0, max: 2, step: 1, smooth: false, fmt: (n) => GENO[n], tickLabel: (n) => GENO[n] },
+    { key: 'p1', label: '父本的花色基因型', min: 0, max: 2, step: 1, smooth: false, fmt: (n) => GENO[n], ticks: [0, 1, 2], tickLabel: (n) => GENO[n] },
+    { key: 'p2', label: '母本的花色基因型', min: 0, max: 2, step: 1, smooth: false, fmt: (n) => GENO[n], ticks: [0, 1, 2], tickLabel: (n) => GENO[n] },
     { key: 'inc', label: '不完全顯性（Aa 開粉紅花）', min: 0, max: 1, step: 1, kind: 'toggle' },
     { key: 'two', label: '加入第二對基因：種子圓粒 B 對皺粒 b（雙親都是 Bb）', min: 0, max: 1, step: 1, kind: 'toggle' },
   ],
@@ -142,14 +142,33 @@ const punnett: ToolDef = {
           const x = 30 + acc;
           acc += w;
           const fl = name.startsWith('紅花') ? flower('AA', inc) : name.startsWith('粉紅') ? flower('Aa', true) : flower('aa', inc);
+          const dark = fl.color === '#d2453b';
           return (
             <g key={name}>
               <rect x={x} y={barY + 8} width={w} height={26} fill={fl.color} stroke={C.navy} strokeWidth={1} />
-              {w > 34 && (
-                <text x={x + w / 2} y={barY + 26} fontSize={11} fill={fl.color === '#ffffff' || fl.color === '#f19ab0' ? C.navy : '#fff'} fontWeight={700} textAnchor="middle">
+              {name.endsWith('皺粒') && <rect x={x} y={barY + 8} width={w} height={26} fill="url(#wrinkle)" />}
+              {w > 16 && (
+                <text x={x + w / 2} y={barY + 26} fontSize={11} fill={dark ? '#fff' : C.navy} fontWeight={700} textAnchor="middle">
                   {cnt}
                 </text>
               )}
+            </g>
+          );
+        })}
+        <defs>
+          <pattern id="wrinkle" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke={C.navy} strokeWidth={1.2} opacity={0.35} />
+          </pattern>
+        </defs>
+        {/* 圖例 */}
+        {t.phenList.map(([name, cnt], i) => {
+          const fl = name.startsWith('紅花') ? flower('AA', inc) : name.startsWith('粉紅') ? flower('Aa', true) : flower('aa', inc);
+          const per = 400 / Math.max(t.phenList.length, 2);
+          const x = 30 + i * per;
+          return (
+            <g key={`lg${name}`}>
+              <FlowerMark x={x + 8} y={barY + 52} r={7} color={fl.color} wrinkled={name.endsWith('皺粒')} />
+              <text x={x + 20} y={barY + 56} fontSize={12} fill={C.navy}>{name} {cnt}</text>
             </g>
           );
         })}
@@ -213,7 +232,7 @@ function dayInfo(lat: number, dec: number) {
   return { H0, hours, noon };
 }
 
-const SKY = { cx: 230, cy: 210, R: 160, el: 24 * RAD, az: 22 * RAD };
+const SKY = { cx: 230, cy: 215, R: 165, el: 30 * RAD, az: 12 * RAD };
 /** 從東南方高處往北看：南在前、東在左 */
 function proj(E: number, N: number, U: number) {
   const x1 = -E;
