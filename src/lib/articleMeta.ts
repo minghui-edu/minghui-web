@@ -7,10 +7,24 @@ export const categories: Record<ArticleCategory, { label: string; ctaText: strin
   study:       { label: '讀書方法', ctaText: '想看學霸怎麼整理重點？',   ctaHref: '/notes' },
 };
 
+export type ArticleSubject = 'chinese' | 'english' | 'math' | 'science' | 'social' | 'cap' | 'planning';
+
+/** 讀書方法的科目子分類（順序即按鈕順序） */
+export const subjects: Record<ArticleSubject, string> = {
+  chinese: '國文',
+  english: '英文',
+  math: '數學',
+  science: '自然',
+  social: '社會',
+  cap: '國中會考',
+  planning: '考試規劃',
+};
+
 export type ArticleCard = {
   title: string;
   slug: string;
   category: ArticleCategory;
+  subject?: ArticleSubject;
   summary: string;
   publishedAt: string;
   updatedAt?: string;

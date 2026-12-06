@@ -23,6 +23,7 @@ const CARD_FIELDS = `
   title,
   "slug": slug.current,
   category,
+  subject,
   summary,
   publishedAt,
   updatedAt,

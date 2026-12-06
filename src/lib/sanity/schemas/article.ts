@@ -30,6 +30,24 @@ export const articleSchema = defineType({
       validation: (Rule) => Rule.required(),
     }),
     defineField({
+      name: 'subject',
+      title: '科目（讀書方法文章用，升學資源頁可依科目篩選）',
+      type: 'string',
+      options: {
+        list: [
+          { title: '國文', value: 'chinese' },
+          { title: '英文', value: 'english' },
+          { title: '數學', value: 'math' },
+          { title: '自然', value: 'science' },
+          { title: '社會', value: 'social' },
+          { title: '國中會考', value: 'cap' },
+          { title: '考試規劃', value: 'planning' },
+        ],
+        layout: 'radio',
+      },
+      hidden: ({ document }) => document?.category !== 'study',
+    }),
+    defineField({
       name: 'author',
       title: '作者',
       type: 'reference',

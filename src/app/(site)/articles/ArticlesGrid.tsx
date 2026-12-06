@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { urlFor } from '@/lib/sanity/image';
-import { categories, formatDate, type ArticleCard, type ArticleCategory } from '@/lib/articleMeta';
+import { categories, subjects, formatDate, type ArticleCard, type ArticleCategory, type ArticleSubject } from '@/lib/articleMeta';
 import ShortsGrid, { type ShortVideo } from './ShortsGrid';
 
 type Filter = 'all' | 'shorts' | ArticleCategory;
@@ -43,7 +43,11 @@ export function ArticleCardItem({ article }: { article: ArticleCard }) {
 
 export default function ArticlesGrid({ articles, shorts = [] }: { articles: ArticleCard[]; shorts?: ShortVideo[] }) {
   const [filter, setFilter] = useState<Filter>('all');
-  const shown = filter === 'all' ? articles : articles.filter((a) => a.category === filter);
+  const [subject, setSubject] = useState<ArticleSubject | 'all'>('all');
+  const byCategory = filter === 'all' ? articles : articles.filter((a) => a.category === filter);
+  const shown = filter === 'study' && subject !== 'all' ? byCategory.filter((a) => a.subject === subject) : byCategory;
+  // 只列出有文章的科目
+  const subjectOptions = (Object.keys(subjects) as ArticleSubject[]).filter((s) => articles.some((a) => a.category === 'study' && a.subject === s));
   const filters: { value: Filter; label: string }[] = [
     { value: 'all', label: '全部' },
     ...(shorts.length > 0 ? [{ value: 'shorts' as Filter, label: '短影片' }] : []),
@@ -52,13 +56,16 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
 
   return (
     <>
-      <div className="flex flex-wrap gap-2 mb-10" role="group" aria-label="篩選文章分類">
+      <div className={`flex flex-wrap gap-2 ${filter === 'study' && subjectOptions.length > 0 ? 'mb-4' : 'mb-10'}`} role="group" aria-label="篩選文章分類">
         {filters.map(({ value, label }) => {
           const isActive = filter === value;
           return (
             <button
               key={value}
-              onClick={() => setFilter(value)}
+              onClick={() => {
+                setFilter(value);
+                setSubject('all');
+              }}
               aria-pressed={isActive}
               className="px-4 py-1.5 text-sm font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
               style={{
@@ -73,6 +80,31 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
           );
         })}
       </div>
+      {filter === 'study' && subjectOptions.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mb-10" role="group" aria-label="依科目篩選讀書方法">
+          <span className="text-xs font-semibold mr-1" style={{ color: 'var(--muted)' }}>科目</span>
+          {(['all', ...subjectOptions] as (ArticleSubject | 'all')[]).map((s) => {
+            const isActive = subject === s;
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => setSubject(s)}
+                aria-pressed={isActive}
+                className="px-3 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+                style={{
+                  background: isActive ? 'var(--navy)' : '#fff',
+                  color: isActive ? '#fff' : 'var(--navy)',
+                  border: `1px solid ${isActive ? 'var(--navy)' : 'var(--border)'}`,
+                  borderRadius: '9999px',
+                }}
+              >
+                {s === 'all' ? '全部科目' : subjects[s]}
+              </button>
+            );
+          })}
+        </div>
+      )}
       {filter === 'shorts' ? (
         <ShortsGrid videos={shorts} />
       ) : (
