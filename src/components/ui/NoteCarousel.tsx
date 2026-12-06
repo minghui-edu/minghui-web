@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
+import { track } from '@/lib/analytics';
 
 type CarouselImage = { src: string; alt: string };
 
@@ -13,6 +14,15 @@ export default function NoteCarousel({ images }: Props) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [lbVisible, setLbVisible] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const seenPages = useRef(new Set<number>([0]));
+
+  // 翻頁追蹤：每一張第一次被看到時送一次（第 1 張不送）
+  useEffect(() => {
+    const page = lightbox ?? current;
+    if (seenPages.current.has(page)) return;
+    seenPages.current.add(page);
+    track('note_preview_click', { cta_location: 'preview_page', preview_page: page + 1, item_name: images[page]?.alt });
+  }, [current, lightbox, images]);
 
   const prev = useCallback(
     () => setCurrent((c) => (c - 1 + images.length) % images.length),

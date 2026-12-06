@@ -22,7 +22,7 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
   };
 
   return (
-    <section className="py-20" style={{ background: 'var(--cream)' }}>
+    <section data-section="faq" className="py-20" style={{ background: 'var(--cream)' }}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}

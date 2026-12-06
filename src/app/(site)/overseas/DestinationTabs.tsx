@@ -205,7 +205,7 @@ export default function DestinationTabs() {
   return (
     <>
       {/* ── Tab Selector + 行程概覽（同一 navy 區塊）────────────── */}
-      <div style={{ background: 'var(--navy)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
+      <div data-section="itinerary" style={{ background: 'var(--navy)', borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
         <div className={inner}>
           {/* Pill buttons */}
           <div className="flex flex-wrap gap-3 pt-8 pb-6" role="group" aria-label="選擇遊學目的地">

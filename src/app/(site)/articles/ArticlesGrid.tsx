@@ -13,6 +13,8 @@ export function ArticleCardItem({ article }: { article: ArticleCard }) {
   return (
     <Link
       href={`/articles/${article.slug}`}
+      data-item-name={article.title}
+      data-item-category={article.category}
       className="group bg-white flex flex-col overflow-hidden card-lift"
       style={{ border: '1px solid var(--border)' }}
     >
@@ -62,6 +64,9 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
           return (
             <button
               key={value}
+              data-track="filter_click"
+              data-filter-value={value}
+              data-cta-location="article_category"
               onClick={() => {
                 setFilter(value);
                 setSubject('all');
@@ -89,6 +94,9 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
               <button
                 key={s}
                 type="button"
+                data-track="filter_click"
+                data-filter-value={`study_${s}`}
+                data-cta-location="article_subject"
                 onClick={() => setSubject(s)}
                 aria-pressed={isActive}
                 className="px-3 py-1 text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
@@ -113,7 +121,7 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
             <div className="mb-12" id="shorts">
               <div className="flex items-baseline justify-between gap-2 mb-4">
                 <h2 className="font-display font-bold text-xl" style={{ color: 'var(--navy)' }}>熱門短影片</h2>
-                <button type="button" onClick={() => setFilter('shorts')} className="text-sm font-semibold underline underline-offset-4" style={{ color: 'var(--navy)' }}>
+                <button type="button" data-track="filter_click" data-filter-value="shorts" data-cta-location="article_shorts_strip" onClick={() => setFilter('shorts')} className="text-sm font-semibold underline underline-offset-4" style={{ color: 'var(--navy)' }}>
                   看全部短影片
                 </button>
               </div>

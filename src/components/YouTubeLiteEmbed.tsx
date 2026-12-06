@@ -1,18 +1,54 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play, Youtube } from 'lucide-react';
+import { track } from '@/lib/analytics';
+
+const MARKS = [25, 50, 75, 100];
 
 type Props = { videoId: string; title: string };
 
 export default function YouTubeLiteEmbed({ videoId, title }: Props) {
   const [active, setActive] = useState(false);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+
+  // video_progress：透過 YouTube iframe 的 postMessage 讀播放進度，25／50／75／100% 各送一次
+  useEffect(() => {
+    if (!active) return;
+    const sent = new Set<number>();
+    let duration = 0;
+    const onMessage = (e: MessageEvent) => {
+      if (!/youtube(-nocookie)?\.com$/.test(new URL(e.origin).hostname)) return;
+      if (e.source !== frameRef.current?.contentWindow) return;
+      let data: { event?: string; info?: { currentTime?: number; duration?: number; playerState?: number } };
+      try { data = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      const info = data?.info;
+      if (!info) return;
+      if (info.duration) duration = info.duration;
+      let pct = duration && info.currentTime != null ? (info.currentTime / duration) * 100 : 0;
+      if (info.playerState === 0) pct = 100;
+      for (const m of MARKS) {
+        if (!sent.has(m) && pct >= (m === 100 ? 99 : m)) {
+          sent.add(m);
+          track('video_progress', { item_name: title, content_id: videoId, percent: m });
+        }
+      }
+    };
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [active, title, videoId]);
+
+  const listen = () => {
+    frameRef.current?.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: videoId }), '*');
+  };
 
   return (
     <div className="relative aspect-video w-full overflow-hidden" style={{ background: '#000' }}>
       {active ? (
         <iframe
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
+          ref={frameRef}
+          onLoad={listen}
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0&enablejsapi=1`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowFullScreen

@@ -1,6 +1,7 @@
 import Navbar from '@/components/layout/Navbar';
 import Footer from '@/components/layout/Footer';
 import { ClickTracker } from '@/components/ClickTracker';
+import { EngagementTracker } from '@/components/EngagementTracker';
 import { hasArticles } from '@/lib/articles';
 
 export default async function SiteLayout({
@@ -18,6 +19,7 @@ export default async function SiteLayout({
       </main>
       <Footer />
       <ClickTracker />
+      <EngagementTracker />
     </div>
   );
 }

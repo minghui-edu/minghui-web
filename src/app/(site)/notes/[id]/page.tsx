@@ -215,7 +215,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
             </div>
 
             {/* Price + CTA */}
-            <div className="shrink-0 flex flex-col items-start md:items-end gap-3">
+            <div data-section="buy_box" className="shrink-0 flex flex-col items-start md:items-end gap-3">
               <div className="font-display font-bold" style={{ color: 'var(--accent-light)', fontSize: '2rem' }}>
                 {priceLabel}
               </div>
@@ -302,7 +302,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
             {/* ① 筆記預覽（輪播） */}
             {carouselImages.length > 0 && (
-              <div
+              <div data-section="preview"
                 className="p-8"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
               >
@@ -418,7 +418,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
             {/* ③ 內容目錄 */}
             {note.contents && note.contents.length > 0 && (
-              <div
+              <div data-section="toc"
                 className="p-8"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid #0F5132' }}
               >

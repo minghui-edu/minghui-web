@@ -248,7 +248,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
 
         {subjectNotes.length > 0 && (
-          <section className="mt-12" aria-labelledby="subject-notes-heading">
+          <section data-section="article_notes" className="mt-12" aria-labelledby="subject-notes-heading">
             <h2 id="subject-notes-heading" className="font-display font-bold text-xl mb-1" style={{ color: 'var(--navy)' }}>
               這一科的重點筆記
             </h2>
@@ -356,7 +356,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
       />
 
       {related.length > 0 && (
-        <section style={{ background: 'var(--cream)' }}>
+        <section data-section="article_cards" style={{ background: 'var(--cream)' }}>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
             <h2 className="font-display font-bold text-2xl mb-8" style={{ color: 'var(--navy)' }}>相關文章</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">

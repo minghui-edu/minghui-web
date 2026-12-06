@@ -364,6 +364,7 @@ export default function ThesisPage() {
             target="_blank"
             rel="noopener noreferrer"
             data-cta-location="page_bottom"
+            data-track="thesis_contact_click"
             className="hero-cta-primary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
           >
             加入 LINE 諮詢

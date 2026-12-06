@@ -417,7 +417,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
 
       {/* ── 課程大綱 ──────────────────────────────────────────── */}
       {activity.schedule && activity.schedule.length > 0 && (
-        <section style={{ background: 'var(--surface)' }}>
+        <section data-section="schedule" style={{ background: 'var(--surface)' }}>
           <div className={`${inner} py-20`}>
             <SectionLabel>課程規劃</SectionLabel>
             <h2 className="font-display font-bold text-3xl md:text-4xl mb-10" style={{ color: 'var(--navy)' }}>
@@ -445,7 +445,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
 
       {/* ── 費用包含 + 注意事項 ────────────────────────────────── */}
       {((activity.includes && activity.includes.length > 0) || (activity.notes && activity.notes.length > 0)) && (
-        <section style={{ background: 'var(--cream)' }}>
+        <section data-section="price" style={{ background: 'var(--cream)' }}>
           <div className={`${inner} py-20`}>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
 
@@ -510,7 +510,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
       )}
 
       {/* ── CTA ───────────────────────────────────────────────── */}
-      <section className="relative overflow-hidden" style={{ background: 'var(--navy)' }}>
+      <section data-section="signup" className="relative overflow-hidden" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className={`relative ${inner} py-20 text-center`}>
           <SectionLabel light>立即行動</SectionLabel>

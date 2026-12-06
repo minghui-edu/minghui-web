@@ -266,7 +266,7 @@ export default async function HomePage() {
       />
 
       {/* ── Hero ──────────────────────────────── */}
-      <section
+      <section data-section="hero"
         className="relative overflow-hidden"
         style={{ background: 'var(--navy)', minHeight: '88svh', display: 'flex', alignItems: 'center' }}
       >
@@ -444,7 +444,7 @@ export default async function HomePage() {
       )}
 
       {/* ── Services ──────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
+      <section data-section="services" className="py-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <RevealOnScroll>
           <div className="flex items-end justify-between mb-12 gap-4">
@@ -466,7 +466,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── D: 精選師資 ───────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--cream)' }}>
+      <section data-section="teachers" className="py-20" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
           <RevealOnScroll>
           <div className="flex items-end justify-between mb-12 gap-4">
@@ -540,7 +540,7 @@ export default async function HomePage() {
       </section>
 
       {/* ── A: 學員心聲輪播 ────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--navy)' }}>
+      <section data-section="testimonials" className="py-20" style={{ background: 'var(--navy)' }}>
         <div className={inner}>
           <div className="text-center mb-14">
             <SectionLabel light>學員心聲</SectionLabel>

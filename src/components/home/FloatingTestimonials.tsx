@@ -33,7 +33,7 @@ export default function FloatingTestimonials({ items }: { items: ScreenshotTesti
   );
 
   return (
-    <section className="py-20" style={{ background: 'var(--cream)', overflow: 'hidden' }}>
+    <section data-section="youtube_comments" className="py-20" style={{ background: 'var(--cream)', overflow: 'hidden' }}>
       <style>{`
         @keyframes mh-marquee {
           from { transform: translateX(0); }

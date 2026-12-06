@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { MessageCircle, Copy, FileText } from 'lucide-react';
 import { PARENT_FORM } from './lineLink';
+import { track } from '@/lib/analytics';
 
 const TEMPLATE = `年級／科目：
 目標（段考、學測、分科、其他）：
@@ -15,6 +16,7 @@ export default function RequestBox() {
   const [status, setStatus] = useState('');
 
   async function copy() {
+    track('form_step', { form_name: 'tutor_request', step: 'copy_template', cta_location: 'request_box' });
     try {
       await navigator.clipboard.writeText(TEMPLATE);
       setStatus('已複製，貼到 LINE 填好送出就可以');

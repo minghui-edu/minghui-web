@@ -278,7 +278,7 @@ export default async function TutorPage() {
       </section>
 
       {/* ── 媒合流程 ───────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
+      <section data-section="process" className="py-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="text-center mb-14">
             <SectionLabel>媒合流程</SectionLabel>
@@ -312,7 +312,7 @@ export default async function TutorPage() {
       </section>
 
       {/* ── 師資分級說明 ───────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--cream)' }}>
+      <section data-section="pricing_tiers" className="py-20" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
           <div className="text-center mb-12">
             <SectionLabel>透明收費</SectionLabel>
@@ -354,7 +354,7 @@ export default async function TutorPage() {
       </section>
 
       {/* ── 師資列表 ───────────────────────────── */}
-      <section id="tutors" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
+      <section data-section="teacher_list" id="tutors" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="flex items-end justify-between mb-12 gap-4">
             <div>
@@ -375,7 +375,7 @@ export default async function TutorPage() {
       <RequestBox />
 
       {/* ── 家教案件（給老師） ─────────────────── */}
-      <section id="cases" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
+      <section data-section="case_list" id="cases" className="py-20 scroll-mt-16" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
             <div>
