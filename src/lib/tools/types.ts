@@ -1,0 +1,59 @@
+import type { ReactNode } from 'react';
+
+export type Values = Record<string, number>;
+
+export type Param = {
+  key: string;
+  label: string;
+  min: number;
+  max: number;
+  step: number;
+  /** 依其他參數決定的上限（例如捷徑的路徑編號） */
+  maxFn?: (v: Values) => number;
+  kind?: 'range' | 'toggle';
+  /** false：步驟切換時直接跳，不做中間值（只能是整數的參數） */
+  smooth?: boolean;
+  fmt?: (n: number) => string;
+};
+
+export type Step = { title: string; text: string; values: Values };
+
+export type Readout = { label: string; value: string; strong?: boolean };
+
+export type ToolDef = {
+  slug: string;
+  title: string;
+  /** 目錄卡上的一句話 */
+  short: string;
+  book: string;
+  chapter: string;
+  track: string;
+  seoTitle: string;
+  seoDescription: string;
+  question: string;
+  params: Param[];
+  steps: Step[];
+  viewBox: [number, number];
+  render: (v: Values) => ReactNode;
+  readout: (v: Values) => Readout[];
+  /** 在圖上拖曳時，把 SVG 座標換成參數值 */
+  onDrag?: (x: number, y: number, v: Values) => Values | null;
+  mistakes: string[];
+  faq: { q: string; a: string }[];
+};
+
+/** SVG 裡直接寫色碼：下載成圖片時 CSS 變數讀不到 */
+export const C = {
+  navy: '#0b0a3f',
+  navyLight: '#1c1b62',
+  accent: '#e89027',
+  accentSoft: 'rgba(232,144,39,0.18)',
+  blue: '#2f6fd6',
+  blueSoft: 'rgba(47,111,214,0.15)',
+  red: '#d2453b',
+  green: '#2e8b57',
+  grid: '#e6e2da',
+  axis: '#5a5a7a',
+  muted: '#8a8aa3',
+  text: '#0b0a3f',
+};

@@ -1,4 +1,5 @@
 import { sanityClient } from '@/lib/sanity/client';
+import { TOOLS } from '@/lib/tools/defs';
 
 /** 給 AI 讀的網站說明（https://llmstxt.org）。營隊、筆記、文章由 Sanity 自動帶入，其餘照官網現有內容。 */
 export const revalidate = 3600;
@@ -92,6 +93,11 @@ export async function GET() {
   L.push(`- [論文與研究顧問](${BASE}/thesis)：期刊選擇策略、審稿流程、重修再投稿與文獻整理。`);
   L.push(`- [科系測驗（科系羅盤）](${BASE}/major-quiz)：免費，12 到 20 題自適應問答，比對 18 個大學學群與 19 個興趣面向。`);
   L.push(`- [學測落點快查](${BASE}/gsat-check)：免費，輸入學測級分查詢校系歷年篩選。`, '');
+
+  L.push('## 數學互動圖解', '');
+  L.push(`- [數學互動圖解總覽](${BASE}/tools)：免費，照高中數學課本章節挑出經典範例，拉桿改數值、圖形即時變化；老師可投影、分享或嵌入上課使用。`);
+  for (const t of TOOLS) L.push(`- [${t.title}](${BASE}/tools/${t.slug})：高中數學${t.book}・${t.chapter}。${t.short}`);
+  L.push('');
 
   L.push('## 創辦人', '');
   L.push(
