@@ -11,6 +11,7 @@ const quickLinks = [
   { href: '/thesis', label: '論文與研究顧問' },
   { href: '/notes', label: '高分筆記商城' },
   { href: '/tools', label: '數學互動圖解' },
+  { href: '/newsletter', label: '免費學習電子報' },
 ];
 
 const socialLinks = [

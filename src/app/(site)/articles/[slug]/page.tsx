@@ -11,6 +11,7 @@ import { getArticle, getRelatedArticles } from '@/lib/articles';
 import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
+import { NewsletterSignup } from '@/components/NewsletterSignup';
 
 export const revalidate = 60;
 
@@ -241,6 +242,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             </Link>
           </div>
         )}
+
+        <NewsletterSignup source={`article:${slug}`} />
 
         {/* 文章底部推薦卡片：讀完給下一步 */}
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">

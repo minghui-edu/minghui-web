@@ -24,6 +24,7 @@ const CATEGORY_BY_PATH: Record<string, string> = {
   articles: 'article',
   'major-quiz': 'quiz',
   'gsat-check': 'gsat',
+  newsletter: 'newsletter',
 };
 
 /** 從網址推出服務類別與內容編號，例如 /notes/english_note → notes、english_note */
