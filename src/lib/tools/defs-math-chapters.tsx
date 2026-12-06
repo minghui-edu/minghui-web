@@ -9,6 +9,14 @@ const fx = (n: number, d = 2) => {
   const r = Number(n.toFixed(d));
   return minus(String(Object.is(r, -0) ? 0 : r));
 };
+const SUP: Record<string, string> = { '-': '⁻', '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹' };
+/** 很小或很大的數用科學記號 */
+const sci = (n: number) => {
+  if (n === 0 || (Math.abs(n) >= 0.001 && Math.abs(n) < 1e6)) return fx(n, 4);
+  const e = Math.floor(Math.log10(Math.abs(n)));
+  const m = n / 10 ** e;
+  return `${minus(m.toFixed(2))} × 10${String(e).split('').map((c) => SUP[c]).join('')}`;
+};
 const clamp = (n: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, n));
 
 /* ───────── 坐標平面小工具 ───────── */
@@ -139,18 +147,18 @@ const absIneq: ToolDef = {
         {[L, R].map((e, i) => (
           <g key={i}>
             <circle cx={X(AB, e)} cy={NL} r={6} fill="#fff" stroke={C.accent} strokeWidth={2.5} />
-            <text x={X(AB, e)} y={NL - 40} fontSize={13} fill={C.accent} fontWeight={700} textAnchor="middle">{fx(e, 1)}</text>
+            <text x={X(AB, e) + (i === 0 ? -9 : 9)} y={NL - 11} fontSize={13} fill={C.accent} fontWeight={700} textAnchor={i === 0 ? 'end' : 'start'}>{fx(e, 1)}</text>
           </g>
         ))}
         {/* 距離 r 的箭頭 */}
-        <line x1={X(AB, a)} y1={NL - 26} x2={X(AB, R)} y2={NL - 26} stroke={C.blue} strokeWidth={1.5} markerEnd="url(#abs-arr)" />
-        <line x1={X(AB, a)} y1={NL - 26} x2={X(AB, L)} y2={NL - 26} stroke={C.blue} strokeWidth={1.5} markerEnd="url(#abs-arr)" />
+        <line x1={X(AB, a)} y1={NL - 34} x2={X(AB, R)} y2={NL - 34} stroke={C.blue} strokeWidth={1.5} markerEnd="url(#abs-arr)" />
+        <line x1={X(AB, a)} y1={NL - 34} x2={X(AB, L)} y2={NL - 34} stroke={C.blue} strokeWidth={1.5} markerEnd="url(#abs-arr)" />
         <defs>
           <marker id="abs-arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
             <path d="M0,0 L10,5 L0,10 z" fill={C.blue} />
           </marker>
         </defs>
-        <text x={(X(AB, a) + X(AB, R)) / 2} y={NL - 31} fontSize={12} fill={C.blue} textAnchor="middle">r = {fx(r, 1)}</text>
+        <text x={(X(AB, a) + X(AB, R)) / 2} y={NL - 39} fontSize={12} fill={C.blue} textAnchor="middle">r = {fx(r, 1)}</text>
         {/* 中心 a */}
         <rect x={X(AB, a) - 7} y={NL - 7} width={14} height={14} fill={C.navy} transform={`rotate(45 ${X(AB, a)} ${NL})`} style={{ cursor: 'grab' }} />
         <text x={X(AB, a)} y={NL + 44} fontSize={13} fill={C.navy} fontWeight={700} textAnchor="middle">a = {fx(a, 1)}</text>
@@ -159,11 +167,11 @@ const absIneq: ToolDef = {
         <line x1={X(AB, a)} y1={NL + 56} x2={X(AB, a)} y2={NL + 68} stroke={ok ? C.green : C.red} strokeWidth={2} />
         <text x={(X(AB, a) + X(AB, x)) / 2} y={NL + 80} fontSize={12} fill={ok ? C.green : C.red} textAnchor="middle">距離 {fx(Math.abs(x - a), 1)}</text>
         <line x1={X(AB, x)} y1={NL} x2={X(AB, x)} y2={NL + 68} stroke={ok ? C.green : C.red} strokeWidth={1.2} strokeDasharray="3 3" />
-        <Handle x={X(AB, x)} y={NL} label={`x = ${fx(x, 1)}`} dx={-8} dy={-56} />
-        <text x={AB.l} y={30} fontSize={15} fill={C.navy} fontWeight={700}>
+        <Handle x={X(AB, x)} y={NL} label={`x = ${fx(x, 1)}`} dx={-8} dy={-64} />
+        <text x={AB.l} y={24} fontSize={15} fill={C.navy} fontWeight={700}>
           {`|x ${a < 0 ? '+' : '−'} ${fx(Math.abs(a), 1)}| ${gt ? '>' : '<'} ${fx(r, 1)}`}
         </text>
-        <text x={AB.l} y={52} fontSize={13} fill={C.muted}>拖橘點測試 x，拖深藍菱形移動中心 a，拖空心圈改距離 r</text>
+        <text x={AB.l} y={46} fontSize={13} fill={C.muted}>拖橘點測試 x，拖深藍菱形移動中心 a，拖空心圈改距離 r</text>
       </g>
     );
   },
@@ -474,8 +482,8 @@ const geoSeries: ToolDef = {
     for (let k = 0; k < n; k++) s += r ** k;
     const conv = Math.abs(r) < 1 - 1e-9;
     return [
-      { label: '第 n 項', value: `${fx(r, 2)} 的 ${n - 1} 次方 = ${fx(r ** (n - 1), 4)}` },
-      { label: `前 ${n} 項和 Sₙ`, value: fx(s, 4), strong: true },
+      { label: '第 n 項', value: `${fx(r, 2)} 的 ${n - 1} 次方 = ${sci(r ** (n - 1))}` },
+      { label: `前 ${n} 項和 Sₙ`, value: fx(s, 6), strong: true },
       { label: '公式', value: Math.abs(r - 1) < 1e-9 ? 'Sₙ = n' : 'Sₙ = ⟦1 − rⁿ|1 − r⟧' },
       { label: '無窮等比級數', value: conv ? `⟦1|1 − r⟧ = ${fx(1 / (1 - r), 4)}` : '沒有和（發散）', strong: true },
     ];
