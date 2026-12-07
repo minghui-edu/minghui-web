@@ -706,3 +706,5 @@ const greatCircle: ToolDef = {
 };
 
 export const MATH_BOOK4_SPACE_TOOLS: ToolDef[] = [crossArea, tripleVolume, planeShift, closestPoint, latLong, greatCircle];
+
+export { cross, add, scale, norm, unit, n0, vecText, surd, viewDir, ArrowDefs };

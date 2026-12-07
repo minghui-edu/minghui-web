@@ -8,6 +8,8 @@ import { MATH_BOOK2_TOOLS } from './defs-math-book2';
 import { MATH_BOOK2B_TOOLS } from './defs-math-book2b';
 import { MATH_BOOK4_TOOLS } from './defs-math-book4';
 import { MATH_BOOK4_SPACE_TOOLS } from './defs-math-book4-space';
+import { MATH_BOOK4C_TOOLS } from './defs-math-book4c';
+import { MATH_BOOK4C_SPACE_TOOLS } from './defs-math-book4c-space';
 
 /* ───────── 共用小工具 ───────── */
 
@@ -624,7 +626,7 @@ const screening: ToolDef = {
 
 const BOOK_ORDER = ['第一冊', '第二冊', '第三冊', '第四冊'];
 // 數學照冊別排（目錄頁分組照出現順序），同一冊裡先放先做好的
-const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_TOOLS, ...MATH_CHAPTER_TOOLS_2, ...MATH_BOOK2_TOOLS, ...MATH_BOOK2B_TOOLS, ...MATH_BOOK4_TOOLS, ...MATH_BOOK4_SPACE_TOOLS]
+const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_TOOLS, ...MATH_CHAPTER_TOOLS_2, ...MATH_BOOK2_TOOLS, ...MATH_BOOK2B_TOOLS, ...MATH_BOOK4_TOOLS, ...MATH_BOOK4_SPACE_TOOLS, ...MATH_BOOK4C_TOOLS, ...MATH_BOOK4C_SPACE_TOOLS]
   .map((t, i) => ({ t, i }))
   .sort((a, b) => BOOK_ORDER.indexOf(a.t.book) - BOOK_ORDER.indexOf(b.t.book) || a.i - b.i)
   .map((x) => x.t);
