@@ -133,7 +133,7 @@ const matrixCompose: ToolDef = {
         <polygon points={polyline(F_SHAPE.map(toS))} fill="rgba(90,90,122,0.12)" stroke={C.muted} strokeWidth={1.2} />
         <polygon points={polyline(now.map(toS))} fill={C.accentSoft} stroke={C.accent} strokeWidth={2.5} />
         <circle cx={tip[0]} cy={tip[1]} r={5} fill={C.red} />
-        <text x={X(CM, 4.9)} y={Y(CM, 0) - 8} fontSize={12} fill={C.red} textAnchor="end" {...HALO}>鏡射軸：x 軸</text>
+        <text x={X(CM, -4.9)} y={Y(CM, 0) - 8} fontSize={12} fill={C.red} {...HALO}>鏡射軸：x 軸</text>
         <text x={230} y={490} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle">{ORD_NAMES[ord]}・{stage}</text>
       </g>
     );
@@ -147,8 +147,9 @@ const matrixCompose: ToolDef = {
     if (v.rev !== 1) return [...rows, { label: '合成矩陣', value: '先在上面選答案，再按揭曉' }];
     return [
       ...rows,
-      { label: '先轉再鏡射 MR', value: '⟪1,0;0,−1⟫⟪0,−1;1,0⟫ = ⟪0,−1;−1,0⟫（對 y = −x 鏡射）', strong: ord === 0 },
-      { label: '先鏡射再轉 RM', value: '⟪0,−1;1,0⟫⟪1,0;0,−1⟫ = ⟪0,1;1,0⟫（對 y = x 鏡射）', strong: ord === 1 },
+      { label: '先轉再鏡射 MR', value: '⟪1,0;0,−1⟫⟪0,−1;1,0⟫ = ⟪0,−1;−1,0⟫', strong: true },
+      { label: '先鏡射再轉 RM', value: '⟪0,−1;1,0⟫⟪1,0;0,−1⟫ = ⟪0,1;1,0⟫', strong: true },
+      { label: '效果', value: `MR 是對 y = −x 鏡射，RM 是對 y = x 鏡射；現在播放的是${ord === 0 ? ' MR' : ' RM'}` },
       { label: '結論', value: 'MR ≠ RM：先做的矩陣寫在右邊，順序不能換' },
     ];
   },
@@ -288,7 +289,7 @@ const matrixTables: ToolDef = {
         <Grid T={TA} cols={MEALS} rows={CLASSES} cells={A} hiRow={r} color={blueRow} hiHead="cols" />
         <text x={222} y={112} fontSize={22} fill={C.navy} textAnchor="middle" fontWeight={700}>×</text>
         <Grid T={TB} cols={['價錢（元）', '熱量（大卡）']} rows={MEALS} cells={TB_PRICE} hiCol={c} color={greenCol} hiHead="rows" />
-        <text x={TA.x} y={TR.y + TR.hh + 44} fontSize={15} fill={C.navy} fontWeight={700}>=</text>
+        <text x={112} y={TR.y + TR.hh + 44} fontSize={22} fill={C.navy} fontWeight={700} textAnchor="middle">=</text>
         <text x={TR.x} y={TR.y - 10} fontSize={13} fill={C.navy} fontWeight={700}>表一 × 表二：每班的總價與總熱量（點格子）</text>
         <g style={{ cursor: 'pointer' }}>
           <Grid T={TR} cols={QTY} rows={CLASSES} cells={P} hiCell={[r, c]} />
@@ -657,7 +658,7 @@ const hyperbolaDiff: ToolDef = {
     const d2 = Math.hypot(px - HC, py);
     return [
       { label: '方程式', value: `⟦x²|${fx(a * a, 2)}⟧ − ⟦y²|${fx(b2, 2)}⟧ = 1` },
-      { label: 'a、b、c', value: `a = ${fx(a, 2)}、b = √⟨${fx(b2, 2)}⟩ ≈ ${fx(Math.sqrt(b2), 2)}、c = 5（c² = a² + b²）` },
+      { label: 'a、b、c', value: `a = ${fx(a, 2)}、b = ${Number.isInteger(Math.sqrt(b2)) ? Math.sqrt(b2) : `√⟨${fx(b2, 2)}⟩ ≈ ${fx(Math.sqrt(b2), 2)}`}、c = 5（c² = a² + b²）` },
       { label: 'P', value: `(${fx(px, 2)}, ${fx(py, 2)})，在${v.br === 1 ? '左' : '右'}支` },
       { label: 'PF₁、PF₂', value: `${fx(d1, 2)}、${fx(d2, 2)}` },
       { label: '∣PF₁ − PF₂∣', value: `${fx(Math.abs(d1 - d2), 2)} = 2a`, strong: true },

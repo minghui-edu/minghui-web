@@ -82,7 +82,7 @@ const dirCos: ToolDef = {
   ],
   viewBox: [460, 460],
   render: (v) => {
-    const p = projector(v, 230, 240, 40);
+    const p = projector(v, 230, 235, 52);
     const w: Vec3 = [v.x, v.y, v.z];
     const L = norm(w);
     const O: Vec3 = [0, 0, 0];
@@ -107,7 +107,7 @@ const dirCos: ToolDef = {
         <defs>
           <ArrowDefs id="dc-v" color={C.accent} />
         </defs>
-        <Axes3 p={p} L={4.5} />
+        <Axes3 p={p} L={4.2} />
         {box.map(([a, b], i) => {
           const A = p(a);
           const B = p(b);
@@ -115,11 +115,11 @@ const dirCos: ToolDef = {
         })}
         {L > 0 &&
           axes.map(({ e, c, n }, i) => {
-            const r = 1.1 + i * 0.25;
+            const r = L * (0.3 + i * 0.1);
             const pts = arcPts(w, e, r);
             if (!pts.length) return null;
             const midDir = unit(add(unit(w), e));
-            const lab: Vec3 = norm(midDir) > 1e-6 ? scale(r + 0.45, midDir) : pts[12];
+            const lab: Vec3 = norm(midDir) > 1e-6 ? scale(r + 0.35, midDir) : pts[12];
             return (
               <g key={n}>
                 <polyline points={pl(p, pts)} fill="none" stroke={c} strokeWidth={2} />
@@ -175,7 +175,7 @@ const dirCos: ToolDef = {
 
 /* ═════════ 空間向量：空間中的內積與夾角 ═════════ */
 
-const SD = { cx: 230, cy: 245, s: 42 };
+const SD = { cx: 230, cy: 235, s: 52 };
 const SD_A: Vec3 = [2, -1, 2];
 const sdB = (t: number): Vec3 => [t, 2, 2];
 
@@ -398,7 +398,7 @@ const planeAngle: ToolDef = {
 
 /* ═════════ 平面與直線：歪斜線與公垂線 ═════════ */
 
-const SK = { cx: 230, cy: 230, s: 36 };
+const SK = { cx: 230, cy: 225, s: 40 };
 const SK_D1: Vec3 = [1, 2, 0];
 const SK_D2: Vec3 = [0, 2, 1];
 const skP = (s: number): Vec3 => [-1 + s, -2 + 2 * s, 0];
@@ -421,10 +421,10 @@ const skewLines: ToolDef = {
     ...VIEW_PARAMS,
   ],
   steps: [
-    { title: '歪斜線', text: '兩條直線不平行也不相交，叫歪斜線。P 在 L₁ 上、Q 在 L₂ 上，拖曳 P、Q 看 PQ 的長度怎麼變。', values: { s: 0, t: 0, az: 20, el: 25 } },
-    { title: '還可以更短', text: 'PQ 沒有同時垂直兩條線時，總能把 P 或 Q 再移一點讓它變短。看讀數區兩個內積，不是 0 就還沒到最短。', values: { s: 2, t: 0.5, az: 20, el: 25 } },
-    { title: '最短：同時垂直兩條線', text: 'PQ·d₁ = 0、PQ·d₂ = 0，解出 s = 1、t = 1。P = (0, 0, 0)、Q = (2, −1, 2)，PQ = (2, −1, 2)，長度 3。', values: { s: 1, t: 1, az: 20, el: 25 } },
-    { title: '另一種算法', text: 'n = d₁ × d₂ = (2, −1, 2) 和兩條線都垂直。兩線上各取一點相連，投影到 n 上的長度就是距離：⟦∣(3, −1, 1)·(2, −1, 2)∣|3⟧ = ⟦9|3⟧ = 3。', values: { s: 0, t: 0, az: 20, el: 25 } },
+    { title: '歪斜線', text: '兩條直線不平行也不相交，叫歪斜線。P 在 L₁ 上、Q 在 L₂ 上，拖曳 P、Q 看 PQ 的長度怎麼變。', values: { s: 0, t: 0, az: 180, el: 45 } },
+    { title: '還可以更短', text: 'PQ 沒有同時垂直兩條線時，總能把 P 或 Q 再移一點讓它變短。看讀數區兩個內積，不是 0 就還沒到最短。', values: { s: 2, t: 0.5, az: 180, el: 45 } },
+    { title: '最短：同時垂直兩條線', text: 'PQ·d₁ = 0、PQ·d₂ = 0，解出 s = 1、t = 1。P = (0, 0, 0)、Q = (2, −1, 2)，PQ = (2, −1, 2)，長度 3。', values: { s: 1, t: 1, az: 180, el: 45 } },
+    { title: '另一種算法', text: 'n = d₁ × d₂ = (2, −1, 2) 和兩條線都垂直。兩線上各取一點相連，投影到 n 上的長度就是距離：⟦∣(3, −1, 1)·(2, −1, 2)∣|3⟧ = ⟦9|3⟧ = 3。', values: { s: 0, t: 0, az: 180, el: 45 } },
     { title: '沿著公垂線看過去', text: '轉到沿 n 的方向看，公垂線段縮成一個點，兩條線看起來像相交，交點就是 P、Q 重疊的地方。', values: { s: 1, t: 1, az: -27, el: 42 } },
   ],
   viewBox: [460, 470],
@@ -623,7 +623,7 @@ const threeViews: ToolDef = {
     const rev = v.rev === 1;
     const mode = Math.round(v.mode);
     const h = mode === 0 ? TV_MIN : TV_MAX;
-    const p = projector(v, 240, 230, 38);
+    const p = projector(v, 240, 215, 50);
     const floor: [Vec3, Vec3][] = [];
     for (let k = 0; k <= 3; k++) {
       floor.push([[k - 1.5, -1.5, 0], [k - 1.5, 1.5, 0]]);
@@ -733,7 +733,7 @@ const foldSquare: ToolDef = {
   ],
   viewBox: [460, 460],
   render: (v) => {
-    const p = projector(v, 230, 250, 72);
+    const p = projector(v, 230, 225, 105);
     const { A, B, C: Cc, D, M } = foldPts(v.th);
     const P = { A: p(A), B: p(B), C: p(Cc), D: p(D), M: p(M) };
     const arc = arcPts(B, D, 0.45, M);
@@ -869,11 +869,11 @@ const coneSlice: ToolDef = {
     ...VIEW_PARAMS,
   ],
   steps: [
-    { title: '平放：圓', text: '截面和底面平行（β = 0°），截出圓。', values: { beta: 0, h: 1.2, az: 25, el: 18 } },
-    { title: '斜一點：橢圓', text: '截面傾斜，但比母線平緩（β < 55°），只切到上面的圓錐，截出封閉的橢圓。', values: { beta: 30, h: 1.2, az: 25, el: 18 } },
-    { title: '和母線平行：拋物線', text: '母線和軸夾 35°，所以和底面夾 55°。截面也傾斜 55° 時和母線平行，曲線有一邊永遠切不完，是拋物線。', values: { beta: 55, h: 1.2, az: 25, el: 18 } },
-    { title: '比母線陡：雙曲線', text: 'β > 55° 時上下兩個圓錐都被切到，截出雙曲線的兩支。', values: { beta: 75, h: 1.2, az: 25, el: 18 } },
-    { title: '通過頂點：退化', text: '截面通過頂點時曲線退化：β 小於 55° 只剩一點，等於 55° 是一條直線，大於 55° 是兩條相交直線。', values: { beta: 75, h: 0, az: 25, el: 18 } },
+    { title: '平放：圓', text: '截面和底面平行（β = 0°），截出圓。', values: { beta: 0, h: 1.2, az: -60, el: 30 } },
+    { title: '斜一點：橢圓', text: '截面傾斜，但比母線平緩（β < 55°），只切到上面的圓錐，截出封閉的橢圓。', values: { beta: 30, h: 1.2, az: -60, el: 30 } },
+    { title: '和母線平行：拋物線', text: '母線和軸夾 35°，所以和底面夾 55°。截面也傾斜 55° 時和母線平行，曲線有一邊永遠切不完，是拋物線。', values: { beta: 55, h: 1.2, az: -60, el: 30 } },
+    { title: '比母線陡：雙曲線', text: 'β > 55° 時上下兩個圓錐都被切到，截出雙曲線的兩支。', values: { beta: 75, h: 1.2, az: -60, el: 30 } },
+    { title: '通過頂點：退化', text: '截面通過頂點時曲線退化：β 小於 55° 只剩一點，等於 55° 是一條直線，大於 55° 是兩條相交直線。', values: { beta: 75, h: 0, az: -60, el: 30 } },
   ],
   viewBox: [460, 480],
   render: (v) => {
@@ -898,7 +898,16 @@ const coneSlice: ToolDef = {
     const w: Vec3 = [0, Math.cos(b), Math.sin(b)];
     const u: Vec3 = [1, 0, 0];
     const S = 3;
-    const quad = [add(add(P0, scale(-S, u)), scale(-S, w)), add(add(P0, scale(S, u)), scale(-S, w)), add(add(P0, scale(S, u)), scale(S, w)), add(add(P0, scale(-S, u)), scale(S, w))];
+    // 截面只畫到圓錐上下緣附近，不要整片伸出去
+    let lo = -S / Math.max(Math.cos(b), 1e-6);
+    let hi = -lo;
+    if (Math.sin(b) > 1e-6) {
+      lo = Math.max(lo, (-ZM - 0.3 - v.h) / Math.sin(b));
+      hi = Math.min(hi, (ZM + 0.3 - v.h) / Math.sin(b));
+    }
+    lo = Math.max(lo, -S);
+    hi = Math.min(hi, S);
+    const quad = [add(add(P0, scale(-S, u)), scale(lo, w)), add(add(P0, scale(S, u)), scale(lo, w)), add(add(P0, scale(S, u)), scale(hi, w)), add(add(P0, scale(-S, u)), scale(hi, w))];
     const { curves, lines, point } = coneSliceCurve(v.beta, v.h);
     const kind = coneKind(v.beta, v.h);
     const O = p([0, 0, 0]);
