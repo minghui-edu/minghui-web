@@ -724,3 +724,6 @@ const ellipseString: ToolDef = {
 };
 
 export const MATH_CHAPTER_TOOLS_2: ToolDef[] = [quadInterval, linComb, spacePoint, pointPlane, boxPath, ellipseString];
+
+export type { Vec3 };
+export { projector, VIEW_PARAMS, rotateDrag, Axes3, seg, dot3 };
