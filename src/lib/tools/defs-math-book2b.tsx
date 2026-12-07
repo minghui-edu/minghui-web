@@ -7,6 +7,7 @@ import { fx, clamp, X, nearest, polyline, minus } from './defs-math-chapters';
 const deg = (r: number) => (r * 180) / Math.PI;
 const rad = (d: number) => (d * Math.PI) / 180;
 const pct = (n: number, d = 1) => `${fx(n * 100, d)}%`;
+const sup = (n: number) => String(n).split('').map((c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[Number(c)]).join('');
 const sub = (n: number) => String(n).split('').map((c) => '₀₁₂₃₄₅₆₇₈₉'[Number(c)]).join('');
 
 /* ═════════ 三角比：仰角測高，兩次觀測算塔高 ═════════ */
@@ -164,13 +165,26 @@ const triArea: ToolDef = {
         <polygon points={polyline([A, B, Cp])} fill={C.accentSoft} stroke={C.navy} strokeWidth={2} />
         {area > 1e-6 && <line x1={Cp[0]} y1={Cp[1]} x2={H[0]} y2={H[1]} stroke={C.red} strokeWidth={2} strokeDasharray="6 4" />}
         {area > 1e-6 && <rect x={H[0] - (H[0] >= A[0] ? 8 : 0)} y={H[1] - 8} width={8} height={8} fill="none" stroke={C.red} strokeWidth={1.2} />}
-        {area > 1e-6 && <text x={H[0] + 8} y={(Cp[1] + H[1]) / 2} fontSize={13} fill={C.red} fontWeight={700} stroke="#fff" strokeWidth={4} paintOrder="stroke">高 = b sin A = {fx(v.b * Math.sin(rad(v.A)), 2)}</text>}
+        {area > 1e-6 && <text x={H[0] + (H[0] < A[0] ? -8 : 8)} y={(Cp[1] + H[1]) / 2} fontSize={13} fill={C.red} fontWeight={700} textAnchor={H[0] < A[0] ? 'end' : 'start'} stroke="#fff" strokeWidth={4} paintOrder="stroke">高 = b sin A = {fx(v.b * Math.sin(rad(v.A)), 2)}</text>}
         <path d={`M${A[0] + 30},${A[1]} A30,30 0 ${v.A > 180 ? 1 : 0} 0 ${A[0] + 30 * Math.cos(rad(v.A))},${A[1] - 30 * Math.sin(rad(v.A))}`} fill="none" stroke={C.blue} strokeWidth={2} />
         <text x={A[0] - 10} y={A[1] + 18} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="end">A</text>
         <text x={B[0] + 8} y={B[1] + 18} fontSize={14} fill={C.navy} fontWeight={700}>B</text>
         <text x={Cp[0]} y={Cp[1] - 10} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle">C</text>
         <text x={(A[0] + B[0]) / 2} y={A[1] + 20} fontSize={13} fill={C.navy} textAnchor="middle">c = {fx(v.c, 1)}</text>
-        <text x={(A[0] + Cp[0]) / 2 - 10} y={(A[1] + Cp[1]) / 2} fontSize={13} fill={C.navy} textAnchor="end" stroke="#fff" strokeWidth={4} paintOrder="stroke">b = {fx(v.b, 1)}</text>
+        {(() => {
+          const mx = (A[0] + Cp[0]) / 2;
+          const my = (A[1] + Cp[1]) / 2;
+          const dx = Cp[0] - A[0];
+          const dy = Cp[1] - A[1];
+          const l = Math.hypot(dx, dy) || 1;
+          let nx = -dy / l;
+          let ny = dx / l;
+          if (nx * (B[0] - mx) + ny * (B[1] - my) > 0) {
+            nx = -nx;
+            ny = -ny;
+          }
+          return <text x={mx + nx * 16} y={my + ny * 16 + 4} fontSize={13} fill={C.navy} textAnchor="middle" stroke="#fff" strokeWidth={4} paintOrder="stroke">b = {fx(v.b, 1)}</text>;
+        })()}
         <text x={A[0] + 36} y={A[1] - 8} fontSize={13} fill={C.blue} fontWeight={700}>{v.A}°</text>
         {/* 面積對夾角的曲線 */}
         <line x1={AF.l} y1={AF.b} x2={AF.r} y2={AF.b} stroke={C.axis} />
@@ -191,7 +205,7 @@ const triArea: ToolDef = {
     return [
       { label: 'sin A', value: `sin ${v.A}° ≈ ${fx(s, 4)}` },
       { label: '高 b sin A', value: fx(v.b * s, 3) },
-      { label: '面積 ⟦1|2⟧bc sin A', value: `⟦1|2⟧ × ${fx(v.b, 1)} × ${fx(v.c, 1)} × ${fx(s, 4)} ≈ ${fx(area, 2)}`, strong: true },
+      { label: '面積 ½bc sin A', value: `⟦1|2⟧ × ${fx(v.b, 1)} × ${fx(v.c, 1)} × ${fx(s, 4)} ≈ ${fx(area, 2)}`, strong: true },
       { label: '這兩邊能圍出的最大面積', value: `${fx(0.5 * v.b * v.c, 2)}（夾角 90°）` },
     ];
   },
@@ -269,7 +283,7 @@ const recursionTrend: ToolDef = {
         {stable && (
           <g>
             <line x1={RF.l} y1={py(L)} x2={RF.r} y2={py(L)} stroke={C.green} strokeWidth={2.4} strokeDasharray="7 5" />
-            <text x={RF.r} y={py(L) - 6} fontSize={12} fill={C.green} fontWeight={700} textAnchor="end" stroke="#fff" strokeWidth={4} paintOrder="stroke">穩定值 {fx(L, 1)}</text>
+            <text x={RF.r} y={RF.t - 12} fontSize={12} fill={C.green} fontWeight={700} textAnchor="end">綠色虛線：穩定值 {fx(L, 1)}</text>
           </g>
         )}
         <polyline points={polyline(shown)} fill="none" stroke={C.blue} strokeWidth={1.6} />
@@ -305,7 +319,7 @@ const recursionTrend: ToolDef = {
 
 /* ═════════ 數列與級數：平方和的方塊堆疊 ═════════ */
 
-const ISO = { ox: 200, oy: 150, s: 24 };
+const ISO = { ox: 200, oy: 205, s: 24 };
 const iso = (x: number, y: number, z: number): [number, number] => [ISO.ox + (x - y) * 0.866 * ISO.s, ISO.oy + (x + y) * 0.5 * ISO.s - z * ISO.s];
 const LAYER = ['#2f6fd6', '#e89027', '#2e8b57', '#d2453b', '#7a5cc4', '#1c9aa8', '#b8862b'];
 function shade(hex: string, k: number) {
@@ -412,7 +426,7 @@ function NumberLine({ y, data, color, name, mu, sd }: { y: number; data: number[
       <rect x={sx(mu - sd)} y={y - 44} width={Math.max(0, sx(mu + sd) - sx(mu - sd))} height={8} fill={color} opacity={0.25} />
       <line x1={sx(mu - sd)} y1={y - 40} x2={sx(mu + sd)} y2={y - 40} stroke={color} strokeWidth={2} />
       {data.map((d, i) => (
-        <circle key={i} cx={sx(d)} cy={y - 14} r={7} fill={color} stroke="#fff" strokeWidth={1.5} />
+        <circle key={i} cx={sx(d)} cy={y - 14} r={5} fill={color} stroke="#fff" strokeWidth={1} />
       ))}
       <path d={`M${sx(mu)},${y - 2} l-7,12 h14 z`} fill={C.navy} />
       <text x={SF.l} y={y - 58} fontSize={13} fill={color} fontWeight={700}>{name}</text>
@@ -458,9 +472,9 @@ const shiftScale: ToolDef = {
   },
   readout: (v) => [
     { label: '調整後的資料', value: DATA5.map((x) => fx(v.a * x + v.b, 1)).join('、') },
-    { label: '平均 μ_y = aμ_x + b', value: `${fx(v.a, 1)} × 60 + ${minus(String(v.b))} = ${fx(v.a * 60 + v.b, 1)}`, strong: true },
-    { label: '標準差 σ_y = ∣a∣σ_x', value: `∣${fx(v.a, 1)}∣ × 8 = ${fx(Math.abs(v.a) * 8, 2)}`, strong: true },
-    { label: '變異數 σ_y² = a²σ_x²', value: `${fx(v.a * v.a, 2)} × 64 = ${fx(v.a * v.a * 64, 2)}` },
+    { label: '新平均 = a × 原平均 + b', value: `${fx(v.a, 1)} × 60 + ${minus(String(v.b))} = ${fx(v.a * 60 + v.b, 1)}`, strong: true },
+    { label: '新標準差 = ∣a∣ × 原標準差', value: `∣${fx(v.a, 1)}∣ × 8 = ${fx(Math.abs(v.a) * 8, 2)}`, strong: true },
+    { label: '新變異數 = a² × 原變異數', value: `${fx(v.a * v.a, 2)} × 64 = ${fx(v.a * v.a * 64, 2)}` },
   ],
   mistakes: [
     '以為加分也會讓標準差變大。加減常數只是整體平移，資料之間的距離不變，標準差不變。',
@@ -639,7 +653,7 @@ const atLeastOnce: ToolDef = {
   steps: [
     { title: '抽 10 次', text: '至少中一次的反面是「10 次全沒中」：0.97¹⁰ ≈ 0.737。所以至少一次 = 1 − 0.737 ≈ 26.3%。', values: { p: 3, n: 10 } },
     { title: '抽 23 次才過半', text: '1 − 0.97²³ ≈ 50.4%。藍色曲線剛好跨過 50% 的虛線。', values: { p: 3, n: 23 } },
-    { title: '抽 ⟦1|p⟧ ≈ 33 次', text: '很多人以為抽 33 次「一定會中」，其實只有 1 − 0.97³³ ≈ 63.4%，還有三成多的人一次都沒中。', values: { p: 3, n: 33 } },
+    { title: '抽 33 次，以為一定中', text: '很多人以為抽 33 次「一定會中」，其實只有 1 − 0.97³³ ≈ 63.4%，還有三成多的人一次都沒中。', values: { p: 3, n: 33 } },
     { title: '直接相加的錯誤', text: '抽 40 次如果用 40 × 3% = 120%，機率超過 1，一看就不對。正確是 1 − 0.97⁴⁰ ≈ 70.4%。紅色虛線就是錯誤算法。', values: { p: 3, n: 40 } },
     { title: '擲硬幣 5 次', text: '至少一次正面：1 − (⟦1|2⟧)⁵ = ⟦31|32⟧ ≈ 96.9%。機率大的事件，很快就接近 1。', values: { p: 50, n: 5 } },
   ],
@@ -664,9 +678,11 @@ const atLeastOnce: ToolDef = {
         ))}
         <text x={LF.r} y={LF.b + 32} fontSize={11} fill={C.muted} textAnchor="end">抽的次數 n</text>
         <line x1={lx(0)} y1={ly(0)} x2={lx(naiveEnd)} y2={ly(naiveEnd * p)} stroke={C.red} strokeWidth={2} strokeDasharray="6 5" />
-        <text x={lx(naiveEnd) - 4} y={ly(naiveEnd * p) + 16} fontSize={12} fill={C.red} fontWeight={700} textAnchor="end">錯誤：直接相加 n × p</text>
+        <line x1={LF.l + 12} y1={LF.t + 10} x2={LF.l + 36} y2={LF.t + 10} stroke={C.red} strokeWidth={2} strokeDasharray="6 5" />
+        <text x={LF.l + 42} y={LF.t + 14} fontSize={12} fill={C.red} fontWeight={700}>錯誤：直接相加 n × p</text>
+        <line x1={LF.l + 12} y1={LF.t + 30} x2={LF.l + 36} y2={LF.t + 30} stroke={C.blue} strokeWidth={2.6} />
+        <text x={LF.l + 42} y={LF.t + 34} fontSize={12} fill={C.blue} fontWeight={700}>正確：1 − (1 − p)ⁿ</text>
         <polyline points={polyline(curve)} fill="none" stroke={C.blue} strokeWidth={2.6} />
-        <text x={LF.r} y={ly(atLeast(p, 60)) + 18} fontSize={12} fill={C.blue} fontWeight={700} textAnchor="end">正確：1 − (1 − p)ⁿ</text>
         <line x1={lx(v.n)} y1={LF.b} x2={lx(v.n)} y2={ly(cur)} stroke={C.accent} strokeDasharray="4 3" />
         <circle cx={lx(v.n)} cy={ly(cur)} r={7} fill={C.accent} stroke="#fff" strokeWidth={2} />
         <text x={lx(v.n) + 10} y={ly(cur) - 10} fontSize={13} fill={C.navy} fontWeight={700} stroke="#fff" strokeWidth={4} paintOrder="stroke">{pct(cur)}</text>
@@ -677,7 +693,7 @@ const atLeastOnce: ToolDef = {
     const p = v.p / 100;
     const none = (1 - p) ** v.n;
     return [
-      { label: `${v.n} 次全沒中`, value: `(1 − ${fx(p, 3)})^${v.n} ≈ ${fx(none, 4)}` },
+      { label: `${v.n} 次全沒中`, value: `(1 − ${fx(p, 3)})${sup(v.n)} ≈ ${fx(none, 4)}` },
       { label: '至少中一次', value: `1 − ${fx(none, 4)} ≈ ${pct(1 - none)}`, strong: true },
       { label: '錯誤算法 n × p', value: `${v.n} × ${fx(p, 3)} = ${pct(v.n * p)}${v.n * p > 1 ? '（超過 100%，不可能）' : ''}` },
       { label: '要超過 50% 至少抽', value: `${halfN(p)} 次`, strong: true },
