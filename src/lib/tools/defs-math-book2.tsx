@@ -795,7 +795,7 @@ const birthday: ToolDef = {
             <text x={X(BD, n) + (n > 55 ? -10 : 10)} y={Y(BD, p) + (p > 0.85 ? 18 : -8)} fontSize={13} fill={C.navy} fontWeight={700} textAnchor={n > 55 ? 'end' : 'start'}>{`${n} 人：${pct(p)}`}</text>
           </g>
         ) : (
-          <text x={(BD.l + BD.r) / 2} y={(BD.t + BD.b) / 2} fontSize={15} fill={C.muted} textAnchor="middle">先猜答案，按「揭曉答案」才會畫出機率曲線</text>
+          <text x={(BD.l + BD.r) / 2} y={(BD.t + BD.b) / 2 - 24} fontSize={15} fill={C.muted} textAnchor="middle">先猜答案，按「揭曉答案」才會畫出機率曲線</text>
         )}
       </g>
     );
