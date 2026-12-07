@@ -211,7 +211,7 @@ const detLines: ToolDef = {
     { title: '差一點點平行', text: '第二條 3x − 8y = 12，斜率 ⟦3|8⟧ 和 ⟦1|2⟧ 很接近，Δ = −2 很小，交點 (−12, −6) 跑到畫面外。', values: { p1x: -4, p1y: -2, q1x: 4, q1y: 2, p2x: -4, p2y: -3, q2x: 4, q2y: 0 } },
     { title: '和反方陣的關係', text: '方程組寫成 AX = B，A = ⟪1,−2;1,1⟫。det A = 3 ≠ 0，A 有反方陣，X = A⁻¹B 只有一組。det A = 0 時 A⁻¹ 不存在，就是平行或重合。', values: { p1x: -4, p1y: -2, q1x: 4, q1y: 2, p2x: -3, p2y: 4, q2x: 3, q2y: -2 } },
   ],
-  viewBox: [440, 420],
+  viewBox: [440, 440],
   render: (v) => {
     const { D, Dx, Dy } = system(v);
     const far = (px: number, py: number, qx: number, qy: number): [number, number][] => {
@@ -249,7 +249,7 @@ const detLines: ToolDef = {
         {LINE_KEYS.map(([kx, ky], i) => (
           <Handle key={kx} x={X(DF, v[kx])} y={Y(DF, v[ky])} label={i < 2 ? 'L₁' : 'L₂'} />
         ))}
-        <text x={DF.l + 6} y={DF.t + 16} fontSize={13} fontWeight={700} fill={D !== 0 ? C.green : C.red}>
+        <text x={DF.l} y={DF.b + 32} fontSize={14} fontWeight={700} fill={D !== 0 ? C.green : C.red}>
           {D !== 0 ? 'Δ ≠ 0：恰有一組解' : same ? 'Δ = 0：重合，無限多解' : 'Δ = 0：平行，無解'}
         </text>
       </g>
@@ -365,7 +365,7 @@ const independence: ToolDef = {
         <text x={IG.x + 4} y={IG.y - 10} fontSize={13} fill={C.blue} fontWeight={700}>A：戴眼鏡 {nA} 人</text>
         <rect x={gx(bx)} y={gy(bh)} width={IG.c * bw} height={IG.c * bh} fill={C.accentSoft} stroke={C.accent} strokeWidth={3} style={{ cursor: 'move' }} />
         {dots}
-        <text x={gx(bx) + 4} y={gy(bh) - 6} fontSize={13} fill="#b86a10" fontWeight={700}>B：熱舞社 {nB} 人</text>
+        <text x={gx(bx) + 4} y={gy(bh) - 6} fontSize={13} fill="#b86a10" fontWeight={700} stroke="#fff" strokeWidth={4} paintOrder="stroke">B：熱舞社 {nB} 人</text>
         <Handle x={corner[0]} y={corner[1]} />
         <text x={220} y={418} fontSize={13} textAnchor="middle" fill={eq ? C.green : C.red} fontWeight={700}>
           B 裡戴眼鏡 {nAB} / {nB}，全班戴眼鏡 {nA} / 100：{eq ? '比例一樣，獨立' : '比例不同，不獨立'}
@@ -426,7 +426,7 @@ function bayesChain(v: Values) {
   }
   return cols;
 }
-const BCOL = { x0: 50, w: 90, gap: 40, top: 86, h: 240 };
+const BCOL = { x0: 72, w: 84, gap: 46, top: 86, h: 240 };
 const bcx = (j: number) => BCOL.x0 + j * (BCOL.w + BCOL.gap);
 const people = (n: number) => (Math.abs(n - Math.round(n)) < 0.05 ? fx(n, 0) : n >= 10 ? `約 ${fx(n, 0)}` : `約 ${fx(n, 1)}`);
 
@@ -585,8 +585,8 @@ const parabolaFocus: ToolDef = {
         <polyline points={polyline(pts)} fill="none" stroke={C.blue} strokeWidth={2.6} />
         <line x1={P[0]} y1={P[1]} x2={F[0]} y2={F[1]} stroke={C.accent} strokeWidth={2.6} />
         <line x1={P[0]} y1={P[1]} x2={D[0]} y2={D[1]} stroke={C.red} strokeWidth={2.6} strokeDasharray="6 4" />
-        <text x={(P[0] + F[0]) / 2 + (px >= 0 ? -8 : 8)} y={(P[1] + F[1]) / 2 - 6} fontSize={13} fill="#b86a10" fontWeight={700} textAnchor={px >= 0 ? 'end' : 'start'}>PF = {fx(d, 2)}</text>
-        <text x={D[0] + (px >= 0 ? 8 : -8)} y={(P[1] + D[1]) / 2 + 20} fontSize={13} fill={C.red} fontWeight={700} textAnchor={px >= 0 ? 'start' : 'end'}>到準線 {fx(d, 2)}</text>
+        <text x={(P[0] + F[0]) / 2 + (px >= 0 ? -8 : 8)} y={(P[1] + F[1]) / 2 - 6} fontSize={13} fill="#b86a10" fontWeight={700} textAnchor={px >= 0 ? 'end' : 'start'} stroke="#fff" strokeWidth={4} paintOrder="stroke">PF = {fx(d, 2)}</text>
+        <text x={D[0] + (px >= 0 ? 8 : -8)} y={D[1] - 10} fontSize={13} fill={C.red} fontWeight={700} textAnchor={px >= 0 ? 'start' : 'end'} stroke="#fff" strokeWidth={4} paintOrder="stroke">到準線 {fx(d, 2)}</text>
         <circle cx={D[0]} cy={D[1]} r={4} fill={C.red} />
         <Handle x={F[0]} y={F[1]} label="F" dx={-12} dy={4} />
         <Handle x={P[0]} y={P[1]} label="P" dx={px >= 0 ? 12 : -12} />
@@ -602,7 +602,7 @@ const parabolaFocus: ToolDef = {
       { label: '拋物線', value: `x² = ${fx(4 * c, 2)}y` },
       { label: '焦點 F、準線', value: `F(0, ${fx(c, 2)})，y = ${fx(-c, 2)}` },
       { label: 'P', value: `(${fx(px, 2)}, ${fx(py, 2)})` },
-      { label: 'PF', value: `√⟨${fx(px, 2)}² + (${fx(py, 2)} − ${fx(c, 2)})²⟩ = ${fx(Math.hypot(px, py - c), 2)}`, strong: true },
+      { label: 'PF', value: `√⟨${px < 0 ? `(${fx(px, 2)})` : fx(px, 2)}² + (${fx(py, 2)} − ${fx(c, 2)})²⟩ = ${fx(Math.hypot(px, py - c), 2)}`, strong: true },
       { label: 'P 到準線', value: `${fx(py, 2)} + ${fx(c, 2)} = ${fx(py + c, 2)}`, strong: true },
     ];
   },
@@ -741,7 +741,7 @@ const conicOptics: ToolDef = {
                 {end2 && <line x1={q[0]} y1={q[1]} x2={end2[0]} y2={end2[1]} stroke={C.accent} strokeWidth={2.2} />}
                 {end2 && r.back && (() => {
                   const b = P(r.back);
-                  return <line x1={q[0]} y1={q[1]} x2={b[0]} y2={b[1]} stroke={C.blue} strokeWidth={1.4} strokeDasharray="5 4" />;
+                  return <line x1={q[0]} y1={q[1]} x2={b[0]} y2={b[1]} stroke={C.blue} strokeWidth={1.8} strokeDasharray="6 4" />;
                 })()}
                 {!hit && dist > 0 && <circle cx={end1[0]} cy={end1[1]} r={3.5} fill={C.accent} />}
               </g>
@@ -753,7 +753,7 @@ const conicOptics: ToolDef = {
           return (
             <g>
               <circle cx={f[0]} cy={f[1]} r={7} fill={C.accent} stroke="#fff" strokeWidth={2} />
-              <text x={f[0]} y={f[1] + 22} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle">F（光源）</text>
+              <text x={f[0]} y={f[1] + 24} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="middle" stroke="#fbfaf7" strokeWidth={5} paintOrder="stroke">F（光源）</text>
             </g>
           );
         })()}
@@ -762,7 +762,7 @@ const conicOptics: ToolDef = {
           return (
             <g>
               <circle cx={f[0]} cy={f[1]} r={6} fill="#fff" stroke={C.blue} strokeWidth={2.5} />
-              <text x={f[0]} y={f[1] + 22} fontSize={14} fill={C.blue} fontWeight={700} textAnchor="middle">F′</text>
+              <text x={f[0]} y={f[1] + 24} fontSize={14} fill={C.blue} fontWeight={700} textAnchor="middle" stroke="#fbfaf7" strokeWidth={5} paintOrder="stroke">F′</text>
             </g>
           );
         })()}

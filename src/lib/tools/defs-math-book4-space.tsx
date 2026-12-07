@@ -82,7 +82,7 @@ const crossArea: ToolDef = {
   ],
   viewBox: [460, 440],
   render: (v) => {
-    const p = projector(v, 230, 230, 30);
+    const p = projector(v, 230, 240, 40);
     const { a, b, c } = crossVecs(v);
     const O = p([0, 0, 0]);
     const quad = [[0, 0, 0] as Vec3, a, add(a, b), b].map(p);
@@ -178,7 +178,7 @@ const tripleVolume: ToolDef = {
   ],
   viewBox: [460, 440],
   render: (v) => {
-    const p = projector(v, 210, 240, 34);
+    const p = projector(v, 215, 230, 46);
     const c: Vec3 = [v.c1, v.c2, v.c3];
     const O: Vec3 = [0, 0, 0];
     const base = [O, TA, add(TA, TB), TB];
@@ -275,7 +275,7 @@ const planeShift: ToolDef = {
   ],
   viewBox: [460, 440],
   render: (v) => {
-    const p = projector(v, 230, 230, 30);
+    const p = projector(v, 230, 225, 38);
     const n: Vec3 = [v.a, v.b, v.c];
     const nn = dot3(n, n);
     if (nn === 0) {
@@ -379,7 +379,7 @@ const closestPoint: ToolDef = {
     ...VIEW_PARAMS,
   ],
   steps: [
-    { title: '寫成參數式', text: 't 秒後無人機在 P(t) = (−3 + t, 4 − t, 1 + 0.5t)。t = 0 時離基地台 √⟨38⟩ ≈ 6.16。', values: { t: 0, az: 35, el: 22 } },
+    { title: '寫成參數式', text: 't 秒後無人機在 P(t) = (−3 + t, 4 − t, 1 + 0.5t)。t = 0 時離基地台 √⟨38⟩ ≈ 6.16。', values: { t: 0, az: 135, el: 50 } },
     { title: '越飛越近', text: 't = 2，P = (−1, 2, 2)。看右邊的距離圖，距離還在下降。PQ 和飛行方向的內積是正的，代表 Q 還在前方。', values: { t: 2 } },
     { title: '最近的那一刻', text: 't = 4，P = (1, 0, 3)。PQ = (1, 1, 0) 和方向 (1, −1, 0.5) 內積為 0，互相垂直，最近距離 √⟨2⟩。', values: { t: 4 } },
     { title: '過了之後越飛越遠', text: 't = 6，內積變成負的，Q 已經在後方，距離又變大。整段路只有一個最近點。', values: { t: 6 } },
@@ -387,7 +387,7 @@ const closestPoint: ToolDef = {
   ],
   viewBox: [610, 440],
   render: (v) => {
-    const p = projector(v, 210, 240, 26);
+    const p = projector(v, 215, 235, 34);
     const P = posAt(v.t);
     const Ps = p(P);
     const Qs = p(MQ);
@@ -408,10 +408,10 @@ const closestPoint: ToolDef = {
         <text x={start[0] - 8} y={start[1] - 8} fontSize={13} fill={C.blue} fontWeight={700} textAnchor="end">A</text>
         <line x1={Ps[0]} y1={Ps[1]} x2={Qs[0]} y2={Qs[1]} stroke={close ? C.green : C.accent} strokeWidth={2.4} strokeDasharray={close ? undefined : '6 4'} />
         <circle cx={Qs[0]} cy={Qs[1]} r={7} fill={C.navy} />
-        <text x={Qs[0] + 10} y={Qs[1] - 8} fontSize={14} fill={C.navy} fontWeight={700}>Q 基地台</text>
+        <text x={Qs[0] + 10} y={Qs[1] - 8} fontSize={14} fill={C.navy} fontWeight={700} stroke="#fff" strokeWidth={4} paintOrder="stroke">Q 基地台</text>
         <circle cx={Ps[0]} cy={Ps[1]} r={8} fill={C.accent} stroke="#fff" strokeWidth={2} />
         <text x={Ps[0] - 10} y={Ps[1] + 20} fontSize={14} fill={C.navy} fontWeight={700} textAnchor="end">P</text>
-        {close && <text x={(Ps[0] + Qs[0]) / 2 + 8} y={(Ps[1] + Qs[1]) / 2 + 18} fontSize={13} fill={C.green} fontWeight={700}>PQ ⊥ 飛行方向</text>}
+        {close && <text x={16} y={28} fontSize={14} fill={C.green} fontWeight={700}>最近：PQ ⊥ 飛行方向</text>}
         {/* 距離圖 */}
         <rect x={GF.l} y={GF.t} width={GF.r - GF.l} height={GF.b - GF.t} fill="#fff" stroke={C.grid} />
         <text x={GF.l} y={GF.t - 10} fontSize={12} fill={C.navy} fontWeight={700}>距離 PQ 隨時間變化</text>
@@ -533,7 +533,7 @@ const latLong: ToolDef = {
   viewBox: [440, 420],
   render: (v) => {
     const cx = 220;
-    const cy = 215;
+    const cy = 205;
     const s = 58;
     const p = projector(v, cx, cy, s);
     const e = viewDir(v);
@@ -561,7 +561,7 @@ const latLong: ToolDef = {
         <line x1={O[0]} y1={O[1]} x2={C0[0]} y2={C0[1]} stroke={C.navy} strokeWidth={1.2} strokeDasharray="2 3" />
         <circle cx={Ps[0]} cy={Ps[1]} r={7} fill={C.accent} stroke="#fff" strokeWidth={2} opacity={front ? 1 : 0.5} />
         <text x={Ps[0] + 10} y={Ps[1] - 8} fontSize={14} fill={C.navy} fontWeight={700}>P</text>
-        <text x={16} y={410} fontSize={12} fill={C.muted}>藍：P 的緯線圈　橘：P 的經線　灰：赤道與本初子午線</text>
+        <text x={16} y={414} fontSize={12} fill={C.muted}>藍：P 的緯線圈　橘：P 的經線　灰：赤道與本初子午線</text>
       </g>
     );
   },
@@ -642,7 +642,7 @@ const greatCircle: ToolDef = {
     reveal: 'rev',
   },
   steps: [
-    { title: '先猜', text: 'A、B 在北緯 60°，經度差 180°。藍線沿著緯線飛，橘線走大圓。從這個角度看橘線好像繞比較遠。先選答案再揭曉。', values: { lat: 60, dl: 180, rev: 0, az: 0, el: 20 } },
+    { title: '先猜', text: 'A、B 在北緯 60°，經度差 180°。藍線沿著緯線一直往東飛，橘線走大圓、經過北極。很多人直覺選藍線，先選你的答案再揭曉。', values: { lat: 60, dl: 180, rev: 0, az: 0, el: 20 } },
     { title: '揭曉：大圓短很多', text: '緯線：6400 × cos 60° × π ≈ 10,053 公里。大圓經過北極：6400 × ⟦π|3⟧ ≈ 6,702 公里，少了三分之一。', values: { lat: 60, dl: 180, rev: 1, az: 0, el: 20 } },
     { title: '從北極上方看', text: '轉到從上往下看：藍線是一個大半圓，橘線直直穿過北極。拖曳旋轉從各個角度比較。', values: { lat: 60, dl: 180, rev: 1, az: 0, el: 80 } },
     { title: '經度差 90°', text: '緯線約 5,027 公里，大圓約 4,625 公里。經度差越小，兩條越接近，但大圓永遠不會比較長。', values: { lat: 60, dl: 90, rev: 1, az: 0, el: 20 } },
