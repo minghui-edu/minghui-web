@@ -4,9 +4,11 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { getTool } from '@/lib/tools/defs';
 import MathText from './MathText';
 import type { Param, Values } from '@/lib/tools/types';
-import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check, Play, Pause } from 'lucide-react';
+import { Maximize2, Minimize2, Share2, Code2, Download, RotateCcw, Check, Play, Pause, Eye, X as XIcon } from 'lucide-react';
 
 const SITE = 'https://www.minghuiedu.com';
+const C_GREEN = '#2e8b57';
+const C_RED = '#d2453b';
 
 function clamp(n: number, lo: number, hi: number) {
   return Math.min(hi, Math.max(lo, n));
@@ -83,6 +85,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   const anim = useRef<number | null>(null);
   const dragging = useRef(false);
   const [playing, setPlaying] = useState<string | null>(null);
+  const [pick, setPick] = useState<number | null>(null);
   const playRef = useRef<number | null>(null);
   const stopPlay = () => {
     if (playRef.current) cancelAnimationFrame(playRef.current);
@@ -166,6 +169,7 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   const goStep = (i: number) => {
     const target = def.steps[i].values;
     setActive(i);
+    if (def.guess && target[def.guess.reveal] === 0) setPick(null);
     stopPlay();
     if (anim.current) cancelAnimationFrame(anim.current);
     const from = { ...v };
@@ -290,6 +294,9 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
   };
 
   const readouts = def.readout(v);
+  const g = def.guess;
+  const revealed = g ? v[g.reveal] === 1 : false;
+  const answer = g ? (typeof g.answer === 'function' ? g.answer(v) : g.answer) : -1;
   const thumb = present ? 28 : 20;
   const btn =
     'inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors hover:bg-[var(--accent-dim)]';
@@ -391,6 +398,73 @@ export default function ToolPlayer({ slug, embed = false }: { slug: string; embe
 
         {/* 數值、拉桿、步驟 */}
         <div className="flex flex-col gap-4">
+          {g && (
+            <div className="rounded-xl border p-3" style={{ borderColor: 'var(--accent)', background: '#fffaf2' }}>
+              <p className="text-xs font-bold mb-1" style={{ color: 'var(--accent)' }}>先猜猜看</p>
+              <p className="font-semibold mb-2 leading-relaxed" style={{ color: 'var(--navy)', fontSize: present ? '1.15rem' : '0.95rem' }}>
+                <MathText>{g.prompt}</MathText>
+              </p>
+              <div className="grid grid-cols-2 gap-2">
+                {g.options.map((o, i) => {
+                  const right = revealed && i === answer;
+                  const wrong = revealed && i === pick && i !== answer;
+                  const chosen = pick === i;
+                  return (
+                    <button
+                      key={o}
+                      type="button"
+                      disabled={revealed}
+                      onClick={() => setPick(i)}
+                      aria-pressed={chosen}
+                      className="rounded-lg border px-2 py-2 text-sm font-semibold transition-colors inline-flex items-center justify-center gap-1"
+                      style={{
+                        borderColor: right ? C_GREEN : wrong ? C_RED : chosen ? 'var(--accent)' : 'var(--border)',
+                        background: right ? 'rgba(46,139,87,0.12)' : wrong ? 'rgba(210,69,59,0.1)' : chosen ? 'var(--accent-dim)' : '#fff',
+                        color: 'var(--navy)',
+                        fontSize: present ? '1.05rem' : undefined,
+                      }}
+                    >
+                      {right && <Check size={14} aria-hidden="true" color={C_GREEN} />}
+                      {wrong && <XIcon size={14} aria-hidden="true" color={C_RED} />}
+                      <MathText>{o}</MathText>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="mt-2 flex items-center gap-3">
+                {!revealed ? (
+                  <button
+                    type="button"
+                    disabled={pick === null}
+                    onClick={() => setParam(g.reveal, 1)}
+                    className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-sm font-bold text-white disabled:opacity-40"
+                    style={{ background: 'var(--accent)' }}
+                  >
+                    <Eye size={14} aria-hidden="true" />
+                    揭曉答案
+                  </button>
+                ) : (
+                  <>
+                    <span className="text-sm font-bold" style={{ color: pick === answer ? C_GREEN : 'var(--navy)' }}>
+                      {pick === null ? '答案揭曉' : pick === answer ? '猜對了！' : '再看看圖，想想為什麼'}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setPick(null);
+                        setParam(g.reveal, 0);
+                      }}
+                      className="text-xs underline"
+                      style={{ color: 'var(--muted)' }}
+                    >
+                      再猜一次
+                    </button>
+                  </>
+                )}
+                {!revealed && pick === null && <span className="text-xs" style={{ color: 'var(--muted)' }}>先選一個答案</span>}
+              </div>
+            </div>
+          )}
           <dl className="grid grid-cols-2 gap-2">
             {readouts.map((r) => (
               <div

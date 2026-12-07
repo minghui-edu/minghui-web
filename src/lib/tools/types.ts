@@ -62,6 +62,18 @@ export type ToolDef = {
   onDrag?: (x: number, y: number, v: Values, start: boolean) => Values | null;
   /** 圖下方的拖曳提示；沒給就是「可以直接在圖上拖曳橘色的點」 */
   dragHint?: string;
+  /**
+   * 先猜再揭曉：學生先選一個答案，按「揭曉」才把 reveal 這個參數設成 1。
+   * render、readout 依 v[reveal] 決定要不要把答案畫出來。
+   */
+  guess?: {
+    prompt: string;
+    options: string[];
+    /** 正確選項的編號，可以依目前參數決定 */
+    answer: number | ((v: Values) => number);
+    /** 開關型參數的 key，揭曉後設成 1 */
+    reveal: string;
+  };
   mistakes: string[];
   faq: { q: string; a: string }[];
 };
