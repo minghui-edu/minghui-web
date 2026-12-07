@@ -191,7 +191,7 @@ const lawSines: ToolDef = {
             <line x1={Cc[0]} y1={Cc[1]} x2={B2[0]} y2={B2[1]} stroke={C.blue} strokeWidth={2} strokeDasharray="6 4" />
             <circle cx={B2[0]} cy={B2[1]} r={5} fill={C.blue} />
             {lab(B2, 'B′', C.blue)}
-            <text x={16} y={70} fontSize={13} fill={C.blue}>BB′ = 2R，∠BCB′ = 90°，∠B′ = ∠A</text>
+            <text x={16} y={432} fontSize={13} fill={C.blue}>BB′ = 2R，∠BCB′ = 90°，∠B′ = ∠A</text>
           </g>
         )}
         {lab(B, 'B', C.navy)}
@@ -281,7 +281,7 @@ const arithSeries: ToolDef = {
     { key: 'a1', label: '首項 a₁', min: 1, max: 5, step: 1 },
     { key: 'd', label: '公差 d', min: 0, max: 3, step: 0.5 },
     { key: 'n', label: '項數 n', min: 3, max: 12, step: 1, smooth: false },
-    { key: 'u', label: '倒過來疊上去', min: 0, max: 1, step: 0.01, play: 2.5, ticks: [0, 1], tickLabel: (n) => (n === 0 ? '還沒疊' : '疊好') },
+    { key: 'u', label: '倒過來疊上去', min: 0, max: 1, step: 0.01, play: 2.5, ticks: [0, 1], tickLabel: (n) => (n === 0 ? '還沒疊' : '疊好'), fmt: (n) => (n >= 1 ? '疊好了' : n <= 0 ? '還沒疊' : '疊上去中') },
   ],
   steps: [
     { title: '1 + 2 + … + 10 一根一根加很慢', text: '把每一項畫成一根長條，高度就是那一項。十根長條排起來像階梯。', values: { a1: 1, d: 1, n: 10, u: 0 } },
@@ -320,7 +320,7 @@ const arithSeries: ToolDef = {
         {u > 0.98 && (
           <g>
             <rect x={AS.l} y={AS.top} width={AS.r - AS.l} height={AS.base - AS.top} fill="none" stroke={C.navy} strokeWidth={2} strokeDasharray="7 5" />
-            <text x={AS.r + 6} y={(AS.top + AS.base) / 2} fontSize={13} fill={C.navy} fontWeight={700} transform={`rotate(90 ${AS.r + 6} ${(AS.top + AS.base) / 2})`} textAnchor="middle">每行 a₁ + aₙ = {fx(a1 + an, 1)}</text>
+            <text x={AS.r + 18} y={(AS.top + AS.base) / 2} fontSize={13} fill={C.navy} fontWeight={700} transform={`rotate(90 ${AS.r + 18} ${(AS.top + AS.base) / 2})`} textAnchor="middle">每行 a₁ + aₙ = {fx(a1 + an, 1)}</text>
           </g>
         )}
         <text x={16} y={26} fontSize={15} fill={C.navy} fontWeight={700}>
@@ -356,8 +356,10 @@ const arithSeries: ToolDef = {
 
 /* ═════════ 數列與級數：數學歸納法的骨牌 ═════════ */
 
-const DM = { x0: 40, gap: 36, base: 230, h: 76, w: 12, N: 12 };
-const domX = (k: number, brk: number) => DM.x0 + (k - 1) * DM.gap + (brk > 0 && k > brk ? 26 : 0);
+const DM = { x0: 40, gap: 32, base: 230, h: 64, w: 12, N: 12 };
+/** 靠在下一張上的角度 */
+const LEAN = deg(Math.asin((DM.gap - DM.w) / DM.h));
+const domX = (k: number, brk: number) => DM.x0 + (k - 1) * DM.gap + (brk > 0 && k > brk ? 70 : 0);
 
 const induction: ToolDef = {
   slug: 'mathematical-induction-dominoes',
@@ -395,7 +397,7 @@ const induction: ToolDef = {
           const x = domX(k, brk);
           const p = k <= last ? clamp(v.t - (k - 1), 0, 1) : 0;
           // 後面還有骨牌就靠在下一張上，最後一張倒平
-          const lean = k < last || (k === last && last === DM.N) ? 58 : 84;
+          const lean = k < last || last === DM.N ? LEAN : 86;
           const ang = p * lean;
           const fallen = p > 0.99;
           return (
@@ -412,17 +414,16 @@ const induction: ToolDef = {
                 style={{ cursor: k < DM.N ? 'pointer' : 'default' }}
               />
               <text x={x + DM.w / 2} y={DM.base + 18} fontSize={12} fill={C.muted} textAnchor="middle">{k}</text>
-              {brk === k && k < DM.N && v.link === 1 && <text x={x + DM.w + 14} y={DM.base - DM.h - 8} fontSize={12} fill={C.red} fontWeight={700} textAnchor="middle">斷</text>}
+              {brk === k && k < DM.N && v.link === 1 && <text x={x + DM.w + 40} y={DM.base - DM.h - 8} fontSize={12} fill={C.red} fontWeight={700} textAnchor="middle">斷</text>}
             </g>
           );
         })}
-        <text x={DM.x0 + DM.N * DM.gap + 28} y={DM.base - 20} fontSize={18} fill={C.muted}>…</text>
+        <text x={domX(DM.N, brk) + 26} y={DM.base - 20} fontSize={18} fill={C.muted}>…</text>
         <text x={16} y={26} fontSize={15} fill={C.navy} fontWeight={700}>P(n)：第 n 張骨牌倒下</text>
         <text x={16} y={50} fontSize={13} fill={v.base === 1 ? C.green : C.red}>{v.base === 1 ? '✓ 第一步：n = 1 成立' : '✗ 第一步：n = 1 沒有驗證'}</text>
         <text x={16} y={70} fontSize={13} fill={v.link === 1 && brk === 0 ? C.green : C.red}>
           {v.link === 0 ? '✗ 第二步：沒有證明 k 推到 k + 1' : brk > 0 ? `✗ 第二步：第 ${brk} 張推不倒第 ${brk + 1} 張` : '✓ 第二步：每一張都推得倒下一張'}
         </text>
-        <text x={16} y={286} fontSize={12} fill={C.muted}>點一張骨牌，可以把它和下一張拉開（再點一次接回去）</text>
       </g>
     );
   },
@@ -441,7 +442,7 @@ const induction: ToolDef = {
     if (py < DM.base - DM.h - 20 || py > DM.base + 24) return null;
     const brk = v.link === 1 ? Math.round(v.brk) : 1;
     let best = 0;
-    let bd = 22;
+    let bd = 16;
     for (let k = 1; k < DM.N; k++) {
       const d = Math.abs(domX(k, brk) + DM.w / 2 - px);
       if (d < bd) {
@@ -469,6 +470,19 @@ const induction: ToolDef = {
 const MM: Frame = { l: 40, r: 500, t: 0, b: 0, x0: 0, x1: 30, y0: 0, y1: 1 };
 const ML = 190;
 const PKEYS = ['p0', 'p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7', 'p8'];
+/** 點太近就往上疊一層，回傳每個點的畫面座標（照 PKEYS 順序） */
+function dotLayout(v: Values): [number, number][] {
+  const order = PKEYS.map((k, i) => ({ i, x: X(MM, v[k]) })).sort((a, b) => a.x - b.x || a.i - b.i);
+  const rowEnd: number[] = [];
+  const out: [number, number][] = new Array(PKEYS.length);
+  for (const d of order) {
+    let r = 0;
+    while (rowEnd[r] !== undefined && d.x - rowEnd[r] < 15) r++;
+    rowEnd[r] = d.x;
+    out[d.i] = [d.x, ML - 11 - r * 16];
+  }
+  return out;
+}
 
 const meanMedian: ToolDef = {
   slug: 'mean-vs-median-outlier',
@@ -494,7 +508,6 @@ const meanMedian: ToolDef = {
     const vals = PKEYS.map((k) => v[k]);
     const mean = vals.reduce((a, b) => a + b, 0) / 9;
     const med = [...vals].sort((a, b) => a - b)[4];
-    const stack: Record<string, number> = {};
     const ticks = Array.from({ length: 31 }, (_, i) => i);
     return (
       <g>
@@ -506,12 +519,12 @@ const meanMedian: ToolDef = {
           </g>
         ))}
         <text x={MM.r + 14} y={ML + 20} fontSize={11} fill={C.muted}>萬</text>
-        {vals.map((x, i) => {
-          const key = x.toFixed(1);
-          stack[key] = (stack[key] ?? 0) + 1;
-          const y = ML - 12 - (stack[key] - 1) * 20;
-          return <Handle key={i} x={X(MM, x)} y={y} />;
-        })}
+        {dotLayout(v).map(([x, y], i) => (
+          <g key={i}>
+            <circle cx={x} cy={y} r={11} fill={C.accent} opacity={0.18} />
+            <circle cx={x} cy={y} r={6.5} fill={C.accent} stroke="#fff" strokeWidth={1.5} style={{ cursor: 'grab' }} />
+          </g>
+        ))}
         {/* 平均數與中位數 */}
         <g>
           <line x1={X(MM, mean)} y1={ML + 28} x2={X(MM, mean)} y2={ML - 120} stroke={C.red} strokeWidth={1.5} strokeDasharray="4 4" />
@@ -536,19 +549,14 @@ const meanMedian: ToolDef = {
     const med = sorted[4];
     const below = vals.filter((x) => x < mean - 1e-9).length;
     return [
-      { label: '由小到大', value: sorted.map((x) => fx(x, 1)).join('、') },
+      { label: '由小到大', value: sorted.map((x) => fx(x, 1)).join('、'), strong: true },
       { label: '平均數', value: `⟦${fx(sum, 1)}|9⟧ ≈ ${fx(mean, 2)} 萬`, strong: true },
       { label: '中位數（第 5 位）', value: `${fx(med, 2)} 萬`, strong: true },
       { label: '領不到平均的人', value: `${below} 位` },
     ];
   },
   onDrag: (px, py, v, start): Values => {
-    const stack: Record<string, number> = {};
-    const pts: [number, number][] = PKEYS.map((k) => {
-      const key = v[k].toFixed(1);
-      stack[key] = (stack[key] ?? 0) + 1;
-      return [X(MM, v[k]), ML - 12 - (stack[key] - 1) * 20];
-    });
+    const pts = dotLayout(v);
     const g = start ? nearest(px, py, pts) : (v._g ?? 0);
     return { _g: g, [PKEYS[g]]: clamp(invX(MM, px), 0, 30) };
   },
@@ -694,12 +702,15 @@ const zScore: ToolDef = {
 const BD: Frame = { l: 60, r: 500, t: 210, b: 360, x0: 0, x1: 70, y0: 0, y1: 1 };
 const CAL = { x: 30, y: 62, cols: 37, cell: 12.4 };
 
+/** 固定種子的亂數（mulberry32），同一班每次打開都一樣 */
 function birthdays(n: number, seed: number) {
-  let s = seed * 9301 + 49297;
+  let t = (seed * 2654435761) >>> 0;
   const out: number[] = [];
   for (let i = 0; i < n; i++) {
-    s = (s * 1103515245 + 12345) % 2147483648;
-    out.push(Math.floor((s / 2147483648) * 365));
+    t = (t + 0x6d2b79f5) >>> 0;
+    let r = Math.imul(t ^ (t >>> 15), t | 1);
+    r ^= r + Math.imul(r ^ (r >>> 7), r | 61);
+    out.push(Math.floor((((r ^ (r >>> 14)) >>> 0) / 4294967296) * 365));
   }
   return out;
 }
@@ -762,8 +773,7 @@ const birthday: ToolDef = {
           const y = CAL.y + Math.floor(d / CAL.cols) * CAL.cell;
           return <rect key={d} x={x} y={y} width={CAL.cell - 2} height={CAL.cell - 2} rx={2} fill={c >= 2 ? C.red : c === 1 ? C.blue : '#efece6'} style={{ cursor: 'pointer' }} />;
         })}
-        <text x={CAL.x + CAL.cols * CAL.cell + 2} y={CAL.y + 10} fontSize={11} fill={C.muted}>點月曆</text>
-        <text x={CAL.x + CAL.cols * CAL.cell + 2} y={CAL.y + 24} fontSize={11} fill={C.muted}>換一班</text>
+        <text x={CAL.x + CAL.cols * CAL.cell - 2} y={48} fontSize={12} fill={C.muted} textAnchor="end">點月曆換一班</text>
         {/* 機率曲線 */}
         <line x1={BD.l} y1={BD.b} x2={BD.r} y2={BD.b} stroke={C.axis} strokeWidth={1.3} />
         <line x1={BD.l} y1={BD.t} x2={BD.l} y2={BD.b} stroke={C.axis} strokeWidth={1.3} />
@@ -817,7 +827,7 @@ const birthday: ToolDef = {
 
 /* ═════════ 排列組合：取捨原理（點選） ═════════ */
 
-const VC = { A: [125, 150], B: [215, 150], C: [170, 230], r: 82 } as const;
+const VC = { A: [125, 162], B: [215, 162], C: [170, 242], r: 82 } as const;
 const TERMS = [
   { key: 'tA', label: 'n(A)', val: 50, sign: 1, sets: ['A'] },
   { key: 'tB', label: 'n(B)', val: 33, sign: 1, sets: ['B'] },
@@ -829,13 +839,13 @@ const TERMS = [
 ];
 /** 七個區塊：屬於哪些集合、有幾個數、標籤位置 */
 const REGIONS = [
-  { in: ['A'], n: 27, at: [92, 128] },
-  { in: ['B'], n: 14, at: [248, 128] },
-  { in: ['C'], n: 7, at: [170, 282] },
-  { in: ['A', 'B'], n: 13, at: [170, 112] },
-  { in: ['A', 'C'], n: 7, at: [122, 214] },
-  { in: ['B', 'C'], n: 3, at: [218, 214] },
-  { in: ['A', 'B', 'C'], n: 3, at: [170, 177] },
+  { in: ['A'], n: 27, at: [92, 140] },
+  { in: ['B'], n: 14, at: [248, 140] },
+  { in: ['C'], n: 7, at: [170, 294] },
+  { in: ['A', 'B'], n: 13, at: [170, 122] },
+  { in: ['A', 'C'], n: 7, at: [122, 226] },
+  { in: ['B', 'C'], n: 3, at: [218, 226] },
+  { in: ['A', 'B', 'C'], n: 3, at: [170, 189] },
 ];
 const BTN = { x: 352, y: 50, w: 172, h: 38, gap: 6 };
 const tally = (v: Values, inSets: string[]) =>
@@ -873,9 +883,9 @@ const inclusion: ToolDef = {
             <circle cx={VC[k][0]} cy={VC[k][1]} r={VC.r} fill={k === 'A' ? C.blueSoft : k === 'B' ? 'rgba(46,139,87,0.1)' : 'rgba(232,144,39,0.1)'} stroke={k === 'A' ? C.blue : k === 'B' ? C.green : C.accent} strokeWidth={2} />
           </g>
         ))}
-        <text x={40} y={84} fontSize={14} fill={C.blue} fontWeight={700}>A：2 的倍數</text>
-        <text x={300} y={84} fontSize={14} fill={C.green} fontWeight={700} textAnchor="end">B：3 的倍數</text>
-        <text x={170} y={336} fontSize={14} fill={C.accent} fontWeight={700} textAnchor="middle">C：5 的倍數</text>
+        <text x={20} y={62} fontSize={14} fill={C.blue} fontWeight={700}>A：2 的倍數</text>
+        <text x={320} y={62} fontSize={14} fill={C.green} fontWeight={700} textAnchor="end">B：3 的倍數</text>
+        <text x={170} y={346} fontSize={14} fill={C.accent} fontWeight={700} textAnchor="middle">C：5 的倍數</text>
         {REGIONS.map((r) => {
           const t = tally(v, r.in);
           const col = TALLY_COL[t] ?? 'rgba(90,90,122,0.6)';
@@ -905,7 +915,8 @@ const inclusion: ToolDef = {
         <text x={BTN.x} y={BTN.y + 7 * (BTN.h + BTN.gap) + 18} fontSize={15} fill={allOne ? C.green : C.navy} fontWeight={700}>
           {`合計 ${total}${allOne ? '，每區剛好一次' : ''}`}
         </text>
-        <text x={16} y={372} fontSize={12} fill={C.muted}>圓圈裡的數字＝這一區目前被算了幾次（綠 1 次、橘 2 次、紅 3 次）</text>
+        <text x={16} y={374} fontSize={12} fill={C.muted}>圓圈裡的數字：這一區被算了幾次</text>
+        <text x={16} y={392} fontSize={12} fill={C.muted}>綠 1 次、橘 2 次、紅 3 次</text>
       </g>
     );
   },
