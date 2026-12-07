@@ -30,7 +30,7 @@ function AngleArc({ x, y, r, a, label, color }: { x: number; y: number; r: numbe
   return (
     <g>
       <path d={`M${x - r},${y} A${r},${r} 0 0 1 ${ex},${ey}`} fill="none" stroke={color} strokeWidth={2} />
-      <text x={x - r - 6} y={y - 8} fontSize={13} fill={color} fontWeight={700} textAnchor="end" stroke="#fff" strokeWidth={4} paintOrder="stroke">{label}</text>
+      <text x={x - (r + 22) * Math.cos(rad(a / 2))} y={y - (r + 14) * Math.sin(rad(a / 2)) + 4} fontSize={13} fill={color} fontWeight={700} textAnchor="middle" stroke="#fff" strokeWidth={4} paintOrder="stroke">{label}</text>
     </g>
   );
 }
