@@ -9,16 +9,23 @@ import ShortsGrid, { type ShortVideo } from './ShortsGrid';
 
 type Filter = 'all' | 'shorts' | ArticleCategory;
 
-export function ArticleCardItem({ article }: { article: ArticleCard }) {
+/** pinned：列表裡有置頂順序的卡（GA4 cta_location=pinned）；hot：顯示「熱門」標籤 */
+export function ArticleCardItem({ article, pinned = false, hot = false }: { article: ArticleCard; pinned?: boolean; hot?: boolean }) {
   return (
     <Link
       href={`/articles/${article.slug}`}
       data-item-name={article.title}
       data-item-category={article.category}
+      {...(pinned && { 'data-cta-location': 'pinned' })}
       className="group bg-white flex flex-col overflow-hidden card-lift"
       style={{ border: '1px solid var(--border)' }}
     >
       <div className="relative overflow-hidden" style={{ aspectRatio: '16 / 9', background: 'var(--border-light)' }}>
+        {hot && (
+          <span className="absolute top-3 left-3 z-10 px-2.5 py-1 text-xs font-bold" style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
+            熱門
+          </span>
+        )}
         <Image
           src={urlFor(article.cover).width(720).height(405).fit('crop').url()}
           alt={article.cover?.alt ?? article.title}
@@ -132,7 +139,7 @@ export default function ArticlesGrid({ articles, shorts = [] }: { articles: Arti
         <p className="py-8" style={{ color: 'var(--muted)' }}>這個分類的文章整理中，敬請期待。</p>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {shown.map((article) => <ArticleCardItem key={article.slug} article={article} />)}
+          {shown.map((article, i) => <ArticleCardItem key={article.slug} article={article} pinned={article.pinOrder != null} hot={i < 3 && article.pinOrder != null} />)}
         </div>
       )}
         </>

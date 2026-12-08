@@ -139,6 +139,16 @@ function extractFaq(body: any[]): { q: string; a: string }[] {
   return out;
 }
 
+/** 前段推薦卡插在第二個大標題之前（約文章 25% 處）；大標題不到兩個就插在全文約 25% 的段落後 */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function splitForTopCta(body: any[]): [any[], any[]] {
+  const h2 = (body ?? []).map((b, i) => (b?._type === 'block' && b.style === 'h2' ? i : -1)).filter((i) => i > 0);
+  const at = h2.length >= 2 ? h2[1] : Math.max(1, Math.round((body?.length ?? 0) * 0.25));
+  return [body.slice(0, at), body.slice(at)];
+}
+
+type TopCta = { href: string; item: string; eyebrow: string; title: string; desc: string; button: string; lineKeyword?: string };
+
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const article = await getArticle(slug);
@@ -168,6 +178,42 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const modified = article.updatedAt ?? article.publishedAt;
   const authorUrl = article.author?.id ? `/tutor/${article.author.id}` : undefined;
   const faq = extractFaq(article.body);
+  const [bodyTop, bodyRest] = splitForTopCta(article.body);
+  const firstNote = subjectNotes[0];
+  const topCta: TopCta =
+    article.category === 'exploration'
+      ? campOpen && !campStarted
+        ? { href: '/exploration/delc_2027_W', item: 'delc_2027_W', eyebrow: '寒假營隊・報名中', title: '2027 寒假台大科系探索營', desc: '1/30～31 在台大，兩天一夜，一次認識多個科系。', button: '看營隊內容' }
+        : { href: '/exploration', item: 'exploration', eyebrow: '科系營隊', title: '到台大實際體驗科系', desc: '真人圖書館、模擬面試、專題實作。', button: '看科系營隊' }
+      : article.category === 'study'
+        ? firstNote
+          ? { href: `/notes/${firstNote.slug}`, item: firstNote.slug, eyebrow: '這一科的重點筆記', title: firstNote.title, desc: '依近五年學測考題整理，可以先看試讀。', button: '看內容與試讀' }
+          : { href: '/notes', item: 'notes', eyebrow: '學霸筆記', title: '學測高分筆記', desc: '依歷屆考題整理重點，先看目錄和試讀。', button: '看學霸筆記' }
+        : article.category === 'tutor'
+          ? { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '家教諮詢', title: '想找適合的家教老師？', desc: '加入明慧教育官方 LINE，輸入「家教」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '家教' }
+          : { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '海外遊學諮詢', title: '想帶孩子走進海外名校？', desc: '加入明慧教育官方 LINE，輸入「海外遊學」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '海外遊學' };
+  const topCtaProps = {
+    'data-track': 'article_cta_click',
+    'data-cta-location': 'article_top',
+    'data-item-name': topCta.item,
+    'data-content-id': slug,
+    ...(topCta.lineKeyword && { 'data-line-keyword': topCta.lineKeyword }),
+    className: 'not-prose group my-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6',
+    style: { background: 'var(--cream)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)', textDecoration: 'none' },
+  };
+  const topCtaInner = (
+    <>
+      <span className="block min-w-0">
+        <span className="block text-xs font-semibold mb-1" style={{ color: 'var(--accent)' }}>{topCta.eyebrow}</span>
+        <span className="block font-bold text-lg leading-snug mb-1" style={{ color: 'var(--navy)' }}>{topCta.title}</span>
+        <span className="block text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{topCta.desc}</span>
+      </span>
+      <span className="inline-flex items-center gap-1 shrink-0 px-5 py-2.5 text-sm font-semibold" style={topCta.lineKeyword ? { background: '#06C755', color: '#fff' } : { background: 'var(--navy)', color: '#fff' }}>
+        {topCta.button}
+        <ChevronRight aria-hidden="true" size={15} />
+      </span>
+    </>
+  );
 
   const schemas = [
     {
@@ -239,12 +285,31 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
         <aside className="p-6 mb-10" style={{ background: 'var(--cream)', borderLeft: '4px solid var(--accent)' }}>
           <p className="font-semibold text-sm mb-2" style={{ color: 'var(--navy)' }}>本文重點</p>
-          <p className="text-base leading-relaxed" style={{ color: 'var(--navy)' }}>{article.summary}</p>
+          {article.keyPoints?.length ? (
+            <ul className="space-y-2">
+              {article.keyPoints.map((k) => (
+                <li key={k} className="flex gap-2 text-base leading-relaxed" style={{ color: 'var(--navy)' }}>
+                  <span aria-hidden="true" className="mt-[0.6em] w-1.5 h-1.5 shrink-0 rounded-full" style={{ background: 'var(--accent)' }} />
+                  <span>{k}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-base leading-relaxed" style={{ color: 'var(--navy)' }}>{article.summary}</p>
+          )}
         </aside>
 
         <ArticleReadTracker slug={slug} title={article.title} />
         <div className="article-body">
-          <PortableText value={article.body} components={bodyComponentsFor(slug)} />
+          <PortableText value={bodyTop} components={bodyComponentsFor(slug)} />
+        </div>
+        {topCta.href.startsWith('http') ? (
+          <a href={topCta.href} target="_blank" rel="noopener noreferrer" {...topCtaProps}>{topCtaInner}</a>
+        ) : (
+          <Link href={topCta.href} {...topCtaProps}>{topCtaInner}</Link>
+        )}
+        <div className="article-body">
+          <PortableText value={bodyRest} components={bodyComponentsFor(slug)} />
         </div>
 
         {subjectNotes.length > 0 && (

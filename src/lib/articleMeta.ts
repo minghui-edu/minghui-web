@@ -26,6 +26,8 @@ export type ArticleCard = {
   category: ArticleCategory;
   subject?: ArticleSubject;
   summary: string;
+  /** 置頂順序：有值的排在列表最前面 */
+  pinOrder?: number;
   publishedAt: string;
   updatedAt?: string;
   readingMinutes: number;

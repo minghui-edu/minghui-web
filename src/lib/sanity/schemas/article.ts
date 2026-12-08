@@ -72,6 +72,20 @@ export const articleSchema = defineType({
       validation: (Rule) => Rule.required().max(200),
     }),
     defineField({
+      name: 'keyPoints',
+      title: '本文重點（條列）',
+      type: 'array',
+      of: [{ type: 'string' }],
+      description: '3～5 點，每點一句話。有填就在文章開頭顯示條列，沒填就顯示上面的「本文重點」段落',
+      validation: (Rule) => Rule.max(5),
+    }),
+    defineField({
+      name: 'pinOrder',
+      title: '置頂順序（熱門文章）',
+      type: 'number',
+      description: '填 1、2、3…，數字小的排在升學資源列表最前面，各分類前三篇顯示「熱門」。空白就照發布日期排序',
+    }),
+    defineField({
       name: 'body',
       title: '內文',
       type: 'array',

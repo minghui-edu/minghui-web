@@ -2,6 +2,7 @@ import { sanityClient } from '@/lib/sanity/client';
 import type { ArticleCard, ArticleCategory } from '@/lib/articleMeta';
 
 export type Article = ArticleCard & {
+  keyPoints?: string[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   body: any[];
   seoTitle?: string;
@@ -25,6 +26,7 @@ const CARD_FIELDS = `
   category,
   subject,
   summary,
+  pinOrder,
   publishedAt,
   updatedAt,
   cover,
@@ -36,7 +38,7 @@ const fetchOptions = { next: { revalidate: 86400 } };
 
 export function getArticles(): Promise<ArticleCard[]> {
   return sanityClient
-    .fetch<ArticleCard[]>(`*[${PUBLISHED}] | order(publishedAt desc){ ${CARD_FIELDS} }`, {}, fetchOptions)
+    .fetch<ArticleCard[]>(`*[${PUBLISHED}] | order(coalesce(pinOrder, 9999) asc, publishedAt desc){ ${CARD_FIELDS} }`, {}, fetchOptions)
     .catch(() => []);
 }
 
@@ -44,6 +46,7 @@ export function getArticle(slug: string): Promise<Article | null> {
   return sanityClient.fetch<Article | null>(
     `*[${PUBLISHED} && slug.current == $slug][0]{
       ${CARD_FIELDS},
+      keyPoints,
       body,
       seoTitle,
       seoDescription,
