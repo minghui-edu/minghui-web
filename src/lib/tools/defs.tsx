@@ -15,6 +15,10 @@ import { MATH_BOOK1C_TOOLS } from './defs-math-book1c';
 import { MATH_BOOK3B_TOOLS } from './defs-math-book3b';
 import { MATH_BOOK3C_TOOLS } from './defs-math-book3c';
 import { MATH_BOOK3D_TOOLS } from './defs-math-book3d';
+import { MATH_ELECTIVE_A_TOOLS } from './defs-math-elective-a';
+import { MATH_ELECTIVE_B_TOOLS } from './defs-math-elective-b';
+import { MATH_ELECTIVE_C_TOOLS } from './defs-math-elective-c';
+import { MATH_ELECTIVE_D_TOOLS } from './defs-math-elective-d';
 
 /* ───────── 共用小工具 ───────── */
 
@@ -629,9 +633,9 @@ const screening: ToolDef = {
 
 /* ───────── 目錄 ───────── */
 
-const BOOK_ORDER = ['第一冊', '第二冊', '第三冊', '第四冊'];
+const BOOK_ORDER = ['第一冊', '第二冊', '第三冊', '第四冊', '選修數甲上', '選修數甲下', '選修數乙上', '選修數乙下'];
 // 數學照冊別排（目錄頁分組照出現順序），同一冊裡先放先做好的
-const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_TOOLS, ...MATH_CHAPTER_TOOLS_2, ...MATH_BOOK2_TOOLS, ...MATH_BOOK2B_TOOLS, ...MATH_BOOK4_TOOLS, ...MATH_BOOK4_SPACE_TOOLS, ...MATH_BOOK4C_TOOLS, ...MATH_BOOK4C_SPACE_TOOLS, ...MATH_BOOK1B_TOOLS, ...MATH_BOOK1C_TOOLS, ...MATH_BOOK3B_TOOLS, ...MATH_BOOK3C_TOOLS, ...MATH_BOOK3D_TOOLS]
+const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_TOOLS, ...MATH_CHAPTER_TOOLS_2, ...MATH_BOOK2_TOOLS, ...MATH_BOOK2B_TOOLS, ...MATH_BOOK4_TOOLS, ...MATH_BOOK4_SPACE_TOOLS, ...MATH_BOOK4C_TOOLS, ...MATH_BOOK4C_SPACE_TOOLS, ...MATH_BOOK1B_TOOLS, ...MATH_BOOK1C_TOOLS, ...MATH_BOOK3B_TOOLS, ...MATH_BOOK3C_TOOLS, ...MATH_BOOK3D_TOOLS, ...MATH_ELECTIVE_A_TOOLS, ...MATH_ELECTIVE_B_TOOLS, ...MATH_ELECTIVE_C_TOOLS, ...MATH_ELECTIVE_D_TOOLS]
   .map((t, i) => ({ t, i }))
   .sort((a, b) => BOOK_ORDER.indexOf(a.t.book) - BOOK_ORDER.indexOf(b.t.book) || a.i - b.i)
   .map((x) => x.t);
@@ -640,7 +644,7 @@ export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS];
 
 export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
 /** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */
-export const bookLabel = (t: ToolDef) => (subjectOf(t) === '數學' ? `高中數學${t.book}` : t.book);
+export const bookLabel = (t: ToolDef) => (subjectOf(t) !== '數學' ? t.book : t.book.startsWith('選修數') ? `高中選修數學${t.book.slice(3)}` : `高中數學${t.book}`);
 
 export function getTool(slug: string) {
   return TOOLS.find((t) => t.slug === slug);

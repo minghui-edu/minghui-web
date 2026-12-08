@@ -6,9 +6,9 @@ import { useState } from 'react';
 export type ToolCard = { slug: string; title: string; short: string; chapter: string; track: string; subject: string; book: string };
 
 const SUBJECTS = ['數學', '物理', '化學', '生物', '地科'] as const;
-const MATH_BOOKS = ['第一冊', '第二冊', '第三冊', '第四冊'] as const;
+const MATH_BOOKS = ['第一冊', '第二冊', '第三冊', '第四冊', '選修數甲上', '選修數甲下', '選修數乙上', '選修數乙下'] as const;
 /** 同一冊裡照課本章節排（順序同數學筆記） */
-const CHAPTERS = ['數與式', '多項式函數', '指數與對數', '直線與圓', '三角比', '數列與級數', '數據分析', '排列組合', '三角函數', '指數與對數函數', '平面向量', '矩陣', '機率', '空間向量', '平面與直線', '空間概念', '圓錐曲線'];
+const CHAPTERS = ['數與式', '多項式函數', '指數與對數', '直線與圓', '三角比', '數列與級數', '數據分析', '排列組合', '三角函數', '指數與對數函數', '平面向量', '矩陣', '機率', '空間向量', '平面與直線', '空間概念', '圓錐曲線', '數列的極限', '函數的極限', '微分', '函數性質的判定', '積分', '隨機變數', '二項分布與幾何分布', '複數', '多項式方程式', '線性規劃'];
 const chapterRank = (c: string) => {
   const i = CHAPTERS.indexOf(c);
   return i < 0 ? CHAPTERS.length : i;
