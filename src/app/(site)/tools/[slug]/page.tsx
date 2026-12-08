@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 import { TOOLS, getTool, bookLabel } from '@/lib/tools/defs';
 import ToolPlayer from '@/components/tools/ToolPlayer';
 import MathText, { plainMath } from '@/components/tools/MathText';
+import { JsonLd } from '@/components/JsonLd';
 
 const BASE = 'https://www.minghuiedu.com';
 const inner = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -65,7 +66,7 @@ export default async function ToolPage({ params }: { params: Promise<{ slug: str
 
   return (
     <div style={{ background: 'var(--cream)' }}>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas).replace(/</g, '\\u003c') }} />
+      <JsonLd data={schemas} />
       <div className={`${inner} py-10`}>
         <nav aria-label="頁面路徑" className="text-xs mb-4" style={{ color: 'var(--muted)' }}>
           <Link href="/" className="hover:underline">首頁</Link>

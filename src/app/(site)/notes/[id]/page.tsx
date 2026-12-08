@@ -6,6 +6,7 @@ import { ArrowLeft, ShoppingCart, BookOpen, List, Package, Users, Star, UserRoun
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import NoteCarousel from '@/components/ui/NoteCarousel';
+import { JsonLd } from '@/components/JsonLd';
 
 /* ─── Shared layout token ───────────────────── */
 const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -122,10 +123,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productSchema) }}
-      />
+      <JsonLd data={productSchema} />
 
       {/* ── Header ────────────────────────────── */}
       <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>

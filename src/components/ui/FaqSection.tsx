@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { pageParams, track } from '@/lib/analytics';
+import { JsonLd } from '@/components/JsonLd';
 
 export type FaqItem = { q: string; a: string };
 
@@ -23,10 +24,7 @@ export default function FaqSection({ items }: { items: FaqItem[] }) {
 
   return (
     <section data-section="faq" className="py-20" style={{ background: 'var(--cream)' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-      />
+      <JsonLd data={faqSchema} />
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
           <p className="text-xs font-semibold tracking-[0.15em] uppercase mb-3 flex items-center justify-center gap-2" style={{ color: 'var(--accent)' }}>

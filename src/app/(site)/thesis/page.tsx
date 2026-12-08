@@ -4,6 +4,7 @@ import { ChevronRight, Users, Zap, RefreshCcw, FileSearch, Upload, FileText, Bot
 import FaqSection from '@/components/ui/FaqSection';
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
+import { JsonLd } from '@/components/JsonLd';
 
 const heroImage = '/hero-thesis.png';
 
@@ -373,10 +374,7 @@ export default function ThesisPage() {
         </div>
       </section>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-      />
+      <JsonLd data={breadcrumbSchema} />
     </div>
   );
 }

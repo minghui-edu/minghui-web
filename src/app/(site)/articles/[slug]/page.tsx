@@ -13,6 +13,7 @@ import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
+import { JsonLd } from '@/components/JsonLd';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -252,10 +253,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
 
   return (
     <div style={{ background: 'var(--surface)' }}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemas).replace(/</g, '\\u003c') }}
-      />
+      <JsonLd data={schemas} />
       <article className={`${inner} py-12`}>
         <nav aria-label="頁面路徑" className="text-xs mb-6" style={{ color: 'var(--muted)' }}>
           <Link href="/" className="hover:underline">首頁</Link>

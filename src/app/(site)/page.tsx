@@ -11,6 +11,7 @@ import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import { CountUp } from '@/components/ui/CountUp';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
+import { JsonLd } from '@/components/JsonLd';
 
 type FeaturedTutor = {
   id: string;
@@ -263,10 +264,7 @@ export default async function HomePage() {
   const carouselItems = textMapped.length > 0 ? textMapped : undefined;
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, websiteSchema]) }}
-      />
+      <JsonLd data={[organizationSchema, websiteSchema]} />
 
       {/* ── Hero ──────────────────────────────── */}
       <section data-section="hero"

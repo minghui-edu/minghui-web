@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { CheckCircle, Facebook, Instagram, Youtube, MessageCircle, Target, TrendingUp, Compass, ExternalLink } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
+import { JsonLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: '關於明慧教育',
@@ -217,17 +218,14 @@ const webPageSchema = {
 export default function AboutPage() {
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([organizationSchema, webPageSchema, {
+      <JsonLd data={[organizationSchema, webPageSchema, {
           '@context': 'https://schema.org',
           '@type': 'BreadcrumbList',
           itemListElement: [
             { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://www.minghuiedu.com' },
             { '@type': 'ListItem', position: 2, name: '關於明慧教育', item: 'https://www.minghuiedu.com/about' },
           ],
-        }]) }}
-      />
+        }]} />
 
       {/* ── Hero ──────────────────────────────── */}
       <section

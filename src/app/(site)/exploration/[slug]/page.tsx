@@ -7,6 +7,7 @@ import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
+import { JsonLd } from '@/components/JsonLd';
 
 const inner = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -167,10 +168,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
 
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify([eventSchema, breadcrumbSchema]) }}
-      />
+      <JsonLd data={[eventSchema, breadcrumbSchema]} />
 
       {/* ── 已結束的活動：整版推目前報名中的營隊（頁面保留，不轉址） ── */}
       {openActivity && (

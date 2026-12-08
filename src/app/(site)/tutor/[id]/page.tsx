@@ -6,6 +6,7 @@ import { ArrowLeft, MessageCircle, BookOpen, Trophy, Lightbulb } from 'lucide-re
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { lineMsg } from '../lineLink';
+import { JsonLd } from '@/components/JsonLd';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -98,10 +99,7 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
   return (
     <div>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
-      />
+      <JsonLd data={personSchema} />
 
       {/* ── Header ────────────────────────────── */}
       <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>

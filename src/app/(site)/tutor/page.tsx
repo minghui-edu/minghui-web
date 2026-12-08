@@ -9,6 +9,7 @@ import TutorGrid from './TutorGrid';
 import RequestBox from './RequestBox';
 import CaseBoard, { type TutorCase } from './CaseBoard';
 import { PARENT_FORM, TEACHER_FORM } from './lineLink';
+import { JsonLd } from '@/components/JsonLd';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -152,7 +153,7 @@ export default async function TutorPage() {
 
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      <JsonLd data={breadcrumbSchema} />
 
       {/* ── Hero ──────────────────────────────── */}
       <section className="relative overflow-hidden py-28" style={{ background: 'var(--navy)' }}>

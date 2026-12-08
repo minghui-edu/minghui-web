@@ -9,6 +9,7 @@ import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
+import { JsonLd } from '@/components/JsonLd';
 
 
 /* ── 海外遊學學員心聲（直接在此編輯） ───────────────────── */
@@ -96,7 +97,7 @@ export default async function OverseasPage() {
 
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([...eventSchemas, breadcrumbSchema]) }} />
+      <JsonLd data={[...eventSchemas, breadcrumbSchema]} />
 
       {/* ── Hero ──────────────────────────────────────────────── */}
       <section className="relative overflow-hidden py-28" style={{ background: 'var(--navy)' }}>

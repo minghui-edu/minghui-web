@@ -7,6 +7,7 @@ import FaqSection from '@/components/ui/FaqSection';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import YouTubeLiteEmbed from '@/components/YouTubeLiteEmbed';
+import { JsonLd } from '@/components/JsonLd';
 
 export const metadata: Metadata = {
   title: '學測筆記商城',
@@ -137,14 +138,14 @@ export default async function NotesPage() {
 
   return (
     <div>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <JsonLd data={{
         '@context': 'https://schema.org',
         '@type': 'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: '首頁', item: 'https://www.minghuiedu.com' },
           { '@type': 'ListItem', position: 2, name: '學霸筆記商城', item: 'https://www.minghuiedu.com/notes' },
         ],
-      }) }} />
+      }} />
 
       {/* ── Hero ──────────────────────────────── */}
       <section className="relative overflow-hidden py-12 md:py-16" style={{ background: 'var(--navy)' }}>
