@@ -683,3 +683,5 @@ const hyperbolaDiff: ToolDef = {
 };
 
 export const MATH_BOOK4C_TOOLS: ToolDef[] = [matrixCompose, matrixTables, condDice, drawOrder, hyperbolaDiff];
+
+export { Buttons, hitBtn, btnX, frac, HALO, type BtnRow };

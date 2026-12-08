@@ -1,0 +1,95 @@
+'use client';
+
+import Link from 'next/link';
+import { useState } from 'react';
+
+export type ToolCard = { slug: string; title: string; short: string; chapter: string; track: string; subject: string; book: string };
+
+const SUBJECTS = ['數學', '物理', '化學', '生物', '地科'] as const;
+const MATH_BOOKS = ['第一冊', '第二冊', '第三冊', '第四冊'] as const;
+/** 同一冊裡照課本章節排（順序同數學筆記） */
+const CHAPTERS = ['數與式', '多項式函數', '指數與對數', '直線與圓', '三角比', '數列與級數', '數據分析', '排列組合', '三角函數', '指數與對數函數', '平面向量', '矩陣', '機率', '空間向量', '平面與直線', '空間概念', '圓錐曲線'];
+const chapterRank = (c: string) => {
+  const i = CHAPTERS.indexOf(c);
+  return i < 0 ? CHAPTERS.length : i;
+};
+
+function Pill({ active, label, value, location, onClick, small }: { active: boolean; label: string; value: string; location: string; onClick: () => void; small?: boolean }) {
+  return (
+    <button
+      type="button"
+      data-track="filter_click"
+      data-filter-value={value}
+      data-cta-location={location}
+      onClick={onClick}
+      aria-pressed={active}
+      className={`${small ? 'px-3 py-1 text-xs' : 'px-4 py-1.5 text-sm'} font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]`}
+      style={
+        small
+          ? { background: active ? 'var(--navy)' : '#fff', color: active ? '#fff' : 'var(--navy)', border: `1px solid ${active ? 'var(--navy)' : 'var(--border)'}`, borderRadius: '9999px' }
+          : { background: active ? 'var(--accent)' : 'transparent', color: active ? 'var(--navy)' : 'var(--muted)', border: `1px solid ${active ? 'var(--accent)' : 'var(--border)'}`, borderRadius: '9999px' }
+      }
+    >
+      {label}
+    </button>
+  );
+}
+
+export function ToolsGrid({ tools }: { tools: ToolCard[] }) {
+  const [subject, setSubject] = useState<string>('all');
+  const [book, setBook] = useState<string>('all');
+
+  const choose = (s: string, b: string) => {
+    setSubject(s);
+    setBook(b);
+  };
+
+  const count = (s: string, b?: string) => tools.filter((t) => t.subject === s && (!b || t.book === b)).length;
+  const shown = tools.filter((t) => (subject === 'all' || t.subject === subject) && (book === 'all' || t.book === book));
+  const groupKey = (t: ToolCard) => `${t.subject}|${t.book}`;
+  const order = (k: string) => {
+    const [s, b] = k.split('|');
+    return SUBJECTS.indexOf(s as (typeof SUBJECTS)[number]) * 10 + Math.max(0, MATH_BOOKS.indexOf(b as (typeof MATH_BOOKS)[number]));
+  };
+  const groups = Array.from(new Set(shown.map(groupKey))).sort((a, b) => order(a) - order(b));
+
+  return (
+    <>
+      <div className={`flex flex-wrap gap-2 ${subject === '數學' ? 'mb-4' : 'mb-2'}`} role="group" aria-label="依科目篩選互動圖解">
+        <Pill active={subject === 'all'} label={`全部（${tools.length}）`} value="all" location="tools_subject" onClick={() => choose('all', 'all')} />
+        {SUBJECTS.filter((s) => count(s) > 0).map((s) => (
+          <Pill key={s} active={subject === s} label={`${s}（${count(s)}）`} value={s} location="tools_subject" onClick={() => choose(s, 'all')} />
+        ))}
+      </div>
+      {subject === '數學' && (
+        <div className="flex flex-wrap items-center gap-2 mb-2" role="group" aria-label="依冊別篩選數學圖解">
+          <span className="text-xs font-semibold mr-1" style={{ color: 'var(--muted)' }}>冊別</span>
+          <Pill small active={book === 'all'} label="全部" value="數學_all" location="tools_book" onClick={() => choose('數學', 'all')} />
+          {MATH_BOOKS.map((b) => (
+            <Pill key={b} small active={book === b} label={`${b}（${count('數學', b)}）`} value={`數學_${b}`} location="tools_book" onClick={() => choose('數學', b)} />
+          ))}
+        </div>
+      )}
+      {groups.map((g) => {
+        const [s, b] = g.split('|');
+        const items = shown.filter((t) => groupKey(t) === g).sort((x, y) => chapterRank(x.chapter) - chapterRank(y.chapter));
+        return (
+          <div key={g}>
+            <h2 className="font-display font-bold text-2xl mb-4" style={{ color: 'var(--navy)' }}>{s === '數學' ? `數學・${b}` : `${s}・${b}`}</h2>
+            <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {items.map((t) => (
+                <li key={t.slug}>
+                  <Link href={`/tools/${t.slug}`} className="flex h-full flex-col rounded-2xl bg-white p-5 border hover:shadow-md transition-shadow" style={{ borderColor: 'var(--border)' }}>
+                    <span className="text-xs font-semibold mb-1" style={{ color: 'var(--accent)' }}>{t.chapter}・{t.track}</span>
+                    <span className="font-bold text-lg mb-2" style={{ color: 'var(--navy)' }}>{t.title}</span>
+                    <span className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{t.short}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        );
+      })}
+    </>
+  );
+}
