@@ -105,7 +105,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
   const activity: Activity | null = await sanityClient.fetch(
     ACTIVITY_QUERY,
     { slug },
-    { next: { revalidate: 60 } },
+    { next: { revalidate: 86400 } },
   );
 
   if (!activity) notFound();
@@ -119,7 +119,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
     image?: any;
   };
   const openActivity: OpenActivity | null = activity.status === '已結束'
-    ? await sanityClient.fetch(OPEN_ACTIVITY_QUERY, { slug }, { next: { revalidate: 60 } }).catch(() => null)
+    ? await sanityClient.fetch(OPEN_ACTIVITY_QUERY, { slug }, { next: { revalidate: 86400 } }).catch(() => null)
     : null;
 
   // Hero 橫式裁切（16:9 landscape）

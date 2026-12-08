@@ -218,7 +218,7 @@ const websiteSchema = {
   url: 'https://www.minghuiedu.com',
 };
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 export default async function HomePage() {
   // 第一屏主推：寒假營報名中就推營隊，後台改成其他狀態會自動回到品牌版

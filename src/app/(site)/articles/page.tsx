@@ -7,7 +7,7 @@ import { sanityClient } from '@/lib/sanity/client';
 
 const SHORTS_QUERY = `*[_type == "shortVideo" && isActive != false && defined(cover.asset)] | order(sortOrder asc, views desc) { _id, title, platform, code, cover }`;
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 const inner = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 export default async function ArticlesPage() {
   const [articles, shorts]: [Awaited<ReturnType<typeof getArticles>>, ShortVideo[]] = await Promise.all([
     getArticles(),
-    sanityClient.fetch(SHORTS_QUERY, {}, { next: { revalidate: 60 } }),
+    sanityClient.fetch(SHORTS_QUERY, {}, { next: { revalidate: 86400 } }),
   ]);
   if (articles.length === 0) notFound();
 

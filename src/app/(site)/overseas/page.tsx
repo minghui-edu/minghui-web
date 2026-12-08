@@ -90,7 +90,7 @@ export default async function OverseasPage() {
   const overseasPhotos = await sanityClient
     .fetch<{ photo: { asset: { _ref: string } }; caption?: string }[]>(
       `*[_type == "overseasHighlight"] | order(order asc){ photo, caption }`,
-      {}, { next: { revalidate: 60 } }
+      {}, { next: { revalidate: 86400 } }
     )
     .catch(() => []);
 

@@ -10,7 +10,7 @@ import RequestBox from './RequestBox';
 import CaseBoard, { type TutorCase } from './CaseBoard';
 import { PARENT_FORM, TEACHER_FORM } from './lineLink';
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 export const metadata: Metadata = {
   title: '家教媒合平台｜找家教老師，零抽成、家長免費媒合',
@@ -136,9 +136,9 @@ const tiers: { key: TutorTier; name: string; exp: string; rate: string; desc: st
 
 export default async function TutorPage() {
   const [tutors, cases, guides]: [SanityTutor[], TutorCase[], { title: string; slug: string }[]] = await Promise.all([
-    sanityClient.fetch(TUTORS_QUERY, {}, { next: { revalidate: 60 } }),
-    sanityClient.fetch(CASES_QUERY, {}, { next: { revalidate: 60 } }),
-    sanityClient.fetch(GUIDES_QUERY, {}, { next: { revalidate: 60 } }),
+    sanityClient.fetch(TUTORS_QUERY, {}, { next: { revalidate: 86400 } }),
+    sanityClient.fetch(CASES_QUERY, {}, { next: { revalidate: 86400 } }),
+    sanityClient.fetch(GUIDES_QUERY, {}, { next: { revalidate: 86400 } }),
   ]);
 
   const breadcrumbSchema = {

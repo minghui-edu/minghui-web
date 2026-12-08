@@ -14,7 +14,7 @@ import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 const BASE_URL = 'https://www.minghuiedu.com';
 const inner = 'max-w-3xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -153,7 +153,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           .fetch<{ title: string; slug: string; price?: number; cover?: any }[]>(
             `*[_type == "note" && isActive != false && slug.current in $slugs]{ title, "slug": slug.current, price, cover }`,
             { slugs: noteSlugs },
-            { next: { revalidate: 60 } }
+            { next: { revalidate: 86400 } }
           )
           .catch(() => [])
       ).sort((a, b) => noteSlugs.indexOf(a.slug) - noteSlugs.indexOf(b.slug))

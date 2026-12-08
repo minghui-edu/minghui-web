@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.minghuiedu.com/notes' },
 };
 
-export const revalidate = 60; // ISR：每 60 秒重新驗證
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 /* ─── Shared layout token ───────────────────── */
 const inner = 'max-w-7xl mx-auto px-4 sm:px-6 lg:px-8';

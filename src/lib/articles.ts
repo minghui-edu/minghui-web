@@ -32,7 +32,7 @@ const CARD_FIELDS = `
   "readingMinutes": round(length(pt::text(body)) / 400) + 1
 `;
 
-const fetchOptions = { next: { revalidate: 60 } };
+const fetchOptions = { next: { revalidate: 86400 } };
 
 export function getArticles(): Promise<ArticleCard[]> {
   return sanityClient

@@ -7,7 +7,7 @@ import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { lineMsg } from '../lineLink';
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -76,7 +76,7 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
   const tutor: Tutor | null = await sanityClient.fetch(
     TUTOR_QUERY,
     { id },
-    { next: { revalidate: 60 } },
+    { next: { revalidate: 86400 } },
   );
   if (!tutor) notFound();
 

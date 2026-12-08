@@ -13,7 +13,7 @@ import { CountUp } from '@/components/ui/CountUp';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 
-export const revalidate = 60;
+export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
 const heroImage = '/hero-exploration.png';
 
@@ -136,14 +136,14 @@ const explorationTestimonials: Testimonial[] = [
 
 export default async function ExplorationPage() {
   const [activities, campHighlights, guests] = await Promise.all([
-    sanityClient.fetch<SanityActivity[]>(ACTIVITIES_QUERY, {}, { next: { revalidate: 60 } }),
+    sanityClient.fetch<SanityActivity[]>(ACTIVITIES_QUERY, {}, { next: { revalidate: 86400 } }),
     sanityClient.fetch<{ photo: { asset: { _ref: string } }; caption?: string }[]>(
       `*[_type == "campHighlight"] | order(order asc){ photo, caption }`,
-      {}, { next: { revalidate: 60 } }
+      {}, { next: { revalidate: 86400 } }
     ).catch(() => []) as Promise<{ photo: { asset: { _ref: string } }; caption?: string }[]>,
     sanityClient.fetch<{ photo: { asset: { _ref: string } }; name: string; title: string }[]>(
       `*[_type == "campGuest"] | order(order asc){ photo, name, title }`,
-      {}, { next: { revalidate: 60 } }
+      {}, { next: { revalidate: 86400 } }
     ).catch(() => []),
   ]);
 
