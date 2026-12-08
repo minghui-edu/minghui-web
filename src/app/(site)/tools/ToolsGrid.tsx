@@ -6,9 +6,13 @@ import { useState } from 'react';
 export type ToolCard = { slug: string; title: string; short: string; chapter: string; track: string; subject: string; book: string };
 
 const SUBJECTS = ['數學', '物理', '化學', '生物', '地科'] as const;
-const MATH_BOOKS = ['第一冊', '第二冊', '第三冊', '第四冊', '選修數甲上', '選修數甲下', '選修數乙上', '選修數乙下'] as const;
+/** 有分冊的科目才顯示冊別列 */
+const BOOKS: Record<string, readonly string[]> = {
+  數學: ['第一冊', '第二冊', '第三冊', '第四冊', '選修數甲上', '選修數甲下', '選修數乙上', '選修數乙下'],
+  地科: ['基礎地球科學', '選修地球科學'],
+};
 /** 同一冊裡照課本章節排（順序同數學筆記） */
-const CHAPTERS = ['數與式', '多項式函數', '指數與對數', '直線與圓', '三角比', '數列與級數', '數據分析', '排列組合', '三角函數', '指數與對數函數', '平面向量', '矩陣', '機率', '空間向量', '平面與直線', '空間概念', '圓錐曲線', '數列的極限', '函數的極限', '微分', '函數性質的判定', '積分', '隨機變數', '二項分布與幾何分布', '複數', '多項式方程式', '線性規劃'];
+const CHAPTERS = ['數與式', '多項式函數', '指數與對數', '直線與圓', '三角比', '數列與級數', '數據分析', '排列組合', '三角函數', '指數與對數函數', '平面向量', '矩陣', '機率', '空間向量', '平面與直線', '空間概念', '圓錐曲線', '數列的極限', '函數的極限', '微分', '函數性質的判定', '積分', '隨機變數', '二項分布與幾何分布', '複數', '多項式方程式', '線性規劃', '宇宙與天文', '固體地球', '大氣與天氣', '海洋'];
 const chapterRank = (c: string) => {
   const i = CHAPTERS.indexOf(c);
   return i < 0 ? CHAPTERS.length : i;
@@ -49,24 +53,24 @@ export function ToolsGrid({ tools }: { tools: ToolCard[] }) {
   const groupKey = (t: ToolCard) => `${t.subject}|${t.book}`;
   const order = (k: string) => {
     const [s, b] = k.split('|');
-    return SUBJECTS.indexOf(s as (typeof SUBJECTS)[number]) * 10 + Math.max(0, MATH_BOOKS.indexOf(b as (typeof MATH_BOOKS)[number]));
+    return SUBJECTS.indexOf(s as (typeof SUBJECTS)[number]) * 10 + Math.max(0, (BOOKS[s] ?? []).indexOf(b));
   };
   const groups = Array.from(new Set(shown.map(groupKey))).sort((a, b) => order(a) - order(b));
 
   return (
     <>
-      <div className={`flex flex-wrap gap-2 ${subject === '數學' ? 'mb-4' : 'mb-2'}`} role="group" aria-label="依科目篩選互動圖解">
+      <div className={`flex flex-wrap gap-2 ${BOOKS[subject] ? 'mb-4' : 'mb-2'}`} role="group" aria-label="依科目篩選互動圖解">
         <Pill active={subject === 'all'} label={`全部（${tools.length}）`} value="all" location="tools_subject" onClick={() => choose('all', 'all')} />
         {SUBJECTS.filter((s) => count(s) > 0).map((s) => (
           <Pill key={s} active={subject === s} label={`${s}（${count(s)}）`} value={s} location="tools_subject" onClick={() => choose(s, 'all')} />
         ))}
       </div>
-      {subject === '數學' && (
-        <div className="flex flex-wrap items-center gap-2 mb-2" role="group" aria-label="依冊別篩選數學圖解">
+      {BOOKS[subject] && (
+        <div className="flex flex-wrap items-center gap-2 mb-2" role="group" aria-label={`依冊別篩選${subject}圖解`}>
           <span className="text-xs font-semibold mr-1" style={{ color: 'var(--muted)' }}>冊別</span>
-          <Pill small active={book === 'all'} label="全部" value="數學_all" location="tools_book" onClick={() => choose('數學', 'all')} />
-          {MATH_BOOKS.map((b) => (
-            <Pill key={b} small active={book === b} label={`${b}（${count('數學', b)}）`} value={`數學_${b}`} location="tools_book" onClick={() => choose('數學', b)} />
+          <Pill small active={book === 'all'} label="全部" value={`${subject}_all`} location="tools_book" onClick={() => choose(subject, 'all')} />
+          {BOOKS[subject].filter((b) => count(subject, b) > 0).map((b) => (
+            <Pill key={b} small active={book === b} label={`${b}（${count(subject, b)}）`} value={`${subject}_${b}`} location="tools_book" onClick={() => choose(subject, b)} />
           ))}
         </div>
       )}

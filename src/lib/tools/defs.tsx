@@ -2,6 +2,7 @@ import type { ToolDef, Values } from './types';
 import { C } from './types';
 import { SCIENCE_TOOLS } from './defs-science';
 import { BIO_EARTH_TOOLS } from './defs-bio-earth';
+import { EARTH_TOOLS } from './defs-earth';
 import { MATH_CHAPTER_TOOLS } from './defs-math-chapters';
 import { MATH_CHAPTER_TOOLS_2 } from './defs-math-chapters2';
 import { MATH_BOOK2_TOOLS } from './defs-math-book2';
@@ -640,7 +641,7 @@ const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_T
   .sort((a, b) => BOOK_ORDER.indexOf(a.t.book) - BOOK_ORDER.indexOf(b.t.book) || a.i - b.i)
   .map((x) => x.t);
 
-export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS];
+export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS, ...EARTH_TOOLS];
 
 export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
 /** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */
