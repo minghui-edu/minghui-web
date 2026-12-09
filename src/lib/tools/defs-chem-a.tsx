@@ -377,12 +377,12 @@ const titration: ToolDef = {
       <g>
         <rect x={102} y={20} width={16} height={130} fill="#eef3fb" stroke={C.axis} />
         <rect x={103} y={r1(21 + (v.v / 50) * 128)} width={14} height={r1(128 - (v.v / 50) * 128)} fill="#cfe0f7" />
-        <line x1={110} y1={150} x2={110} y2={170} stroke={C.axis} strokeWidth={3} />
-        {v.v > 0 && v.v < 50 && <circle cx={110} cy={r1(175 + drop * 20)} r={3} fill="#9cc0ef" />}
+        <line x1={110} y1={150} x2={110} y2={162} stroke={C.axis} strokeWidth={3} />
+        {v.v > 0 && v.v < 50 && <circle cx={110} cy={r1(164 + drop * 14)} r={3} fill="#9cc0ef" />}
         <T x={124} y={40} size={11} color={C.muted}>
           NaOH 0.1 M
         </T>
-        <Flask x={110} y={190} w={110} fill={indColor(v.i, ph)} />
+        <Flask x={110} y={176} w={110} fill={indColor(v.i, ph)} />
         <T x={110} y={296} anchor="middle" size={11} color={C.muted}>
           HCl 25 mL 0.1 M ＋ {I.n}
         </T>
@@ -1021,14 +1021,17 @@ const hess: ToolDef = {
         {lv(0, H.top, 70, 300)}
         {lv(H.h1, H.mid, 170, 300)}
         {lv(tot, H.bot, 70, 300)}
-        <Arrow x1={110} y1={yy(0)} x2={110} y2={yy(tot)} col={v.w === 0 ? C.accent : C.grid} w={3} label={`ΔH = ${fx(tot, 1)}`} lx={-100} ly={-80} />
+        <Arrow x1={100} y1={yy(0)} x2={100} y2={yy(tot)} col={v.w === 0 ? C.accent : C.grid} w={3} />
+        <T x={106} y={(yy(0) + yy(tot)) / 2 + 30} size={11} color={v.w === 0 ? C.accent : C.muted} bold>
+          ΔH = {fx(tot, 1)}
+        </T>
         <Arrow x1={190} y1={yy(0)} x2={190} y2={yy(H.h1)} col={v.w === 1 ? C.blue : C.grid} w={3} />
         <Arrow x1={270} y1={yy(H.h1)} x2={270} y2={yy(tot)} col={v.w === 1 ? C.blue : C.grid} w={3} />
         <T x={196} y={(yy(0) + yy(H.h1)) / 2} size={11} color={C.blue} bold>
-          ΔH₁ = {fx(H.h1, 1)}
+          {v.rev === 1 || v.w === 1 ? <>ΔH₁ = {fx(H.h1, 1)}</> : '?'}
         </T>
         <T x={276} y={(yy(H.h1) + yy(tot)) / 2} size={11} color={C.blue} bold>
-          ΔH₂ = {fx(H.h2, 1)}
+          {v.rev === 1 || v.w === 1 ? <>ΔH₂ = {fx(H.h2, 1)}</> : '?'}
         </T>
         <circle cx={bx} cy={r1(by)} r={9} fill={C.accent} stroke="#fff" strokeWidth={2} />
         {v.rev === 1 && (
