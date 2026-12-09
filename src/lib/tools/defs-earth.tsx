@@ -1273,3 +1273,5 @@ const geostrophic: ToolDef = {
 };
 
 export const EARTH_TOOLS: ToolDef[] = [moonPhase, magnitude, shadowZone, cloudBase, tides, kepler, parallax, epicenter, foehnWind, geostrophic];
+
+export { T, r1, rad, deg, hm, rev };

@@ -3,6 +3,12 @@ import { C } from './types';
 import { SCIENCE_TOOLS } from './defs-science';
 import { BIO_EARTH_TOOLS } from './defs-bio-earth';
 import { EARTH_TOOLS } from './defs-earth';
+import { PHYSICS_A_TOOLS } from './defs-physics-a';
+import { PHYSICS_B_TOOLS } from './defs-physics-b';
+import { PHYSICS_C_TOOLS } from './defs-physics-c';
+import { CHEM_A_TOOLS } from './defs-chem-a';
+import { CHEM_B_TOOLS } from './defs-chem-b';
+import { CHEM_C_TOOLS } from './defs-chem-c';
 import { BIO_A_TOOLS } from './defs-bio-a';
 import { BIO_B_TOOLS } from './defs-bio-b';
 import { BIO_C_TOOLS } from './defs-bio-c';
@@ -644,7 +650,7 @@ const MATH = [unitCircle, scatter, lattice, matrix, screening, ...MATH_CHAPTER_T
   .sort((a, b) => BOOK_ORDER.indexOf(a.t.book) - BOOK_ORDER.indexOf(b.t.book) || a.i - b.i)
   .map((x) => x.t);
 
-export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS, ...EARTH_TOOLS, ...BIO_A_TOOLS, ...BIO_B_TOOLS, ...BIO_C_TOOLS];
+export const TOOLS: ToolDef[] = [...MATH, ...SCIENCE_TOOLS, ...BIO_EARTH_TOOLS, ...EARTH_TOOLS, ...PHYSICS_A_TOOLS, ...PHYSICS_B_TOOLS, ...PHYSICS_C_TOOLS, ...CHEM_A_TOOLS, ...CHEM_B_TOOLS, ...CHEM_C_TOOLS, ...BIO_A_TOOLS, ...BIO_B_TOOLS, ...BIO_C_TOOLS];
 
 export const subjectOf = (t: ToolDef) => t.subject ?? '數學';
 /** 頁面上「高中數學 第二冊」「基礎物理」這類完整的冊名 */
