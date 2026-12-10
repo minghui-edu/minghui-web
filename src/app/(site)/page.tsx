@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronRight, ShieldCheck, Banknote, Award } from 'lucide-react';
+import { ChevronRight, ShieldCheck, BookOpen, Tent } from 'lucide-react';
 import { TrackedInternalLink } from '@/components/ui/TrackedLink';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import FloatingTestimonials from '@/components/home/FloatingTestimonials';
@@ -67,26 +67,29 @@ const stats = [
 
 const whyUs = [
   {
-    icon: ShieldCheck,
-    title: '嚴格師資把關',
-    big: '4', bigUnit: '級', bigLabel: '依學歷與教學經驗分級',
-    desc: '每位家教老師皆經嚴格審核學歷與教學能力，絕非隨意刊登，確保每次媒合都能找到真正合適的師資。',
+    icon: BookOpen,
+    title: '照考題整理的筆記',
+    big: '4.9', bigUnit: '★', bigLabel: '蝦皮 500 則買家評價',
+    desc: '每本都從近五年學測考題整理，重點標出考過的題號，沒考過的不寫太細。買之前可以先看試讀。',
+    href: '/notes', cta: '看學霸筆記',
     color: 'var(--navy)',
     bg: 'rgba(11,10,63,0.06)',
   },
   {
-    icon: Banknote,
-    title: '零抽成透明收費',
-    big: '0', bigUnit: '%', bigLabel: '老師的家教費不抽成',
-    desc: '媒合成功後，老師日後收到的家教費用我們絕不抽成。僅向老師收取一次媒合費，讓雙方都能獲得最大利益。',
+    icon: Tent,
+    title: '到台大先體驗科系',
+    big: '第 11', bigUnit: '屆', bigLabel: 'DELC 台大科系探索營',
+    desc: '真人圖書館聽學長姐講科系，再加上模擬面試和專題實作。填志願前，先弄清楚自己想讀什麼。',
+    href: '/exploration', cta: '看科系營隊',
     color: '#0F5132',
     bg: 'rgba(15,81,50,0.06)',
   },
   {
-    icon: Award,
-    title: '創辦人 12 年教學經驗',
-    big: '120', bigUnit: '+', bigLabel: '位學生錄取世界前 100 名校',
-    desc: '創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。明慧教育 2025 年成立，延續這份升學輔導與營隊策劃經驗。',
+    icon: ShieldCheck,
+    title: '家教老師分級把關',
+    big: '4', bigUnit: '級', bigLabel: '依學歷與教學經驗分級',
+    desc: '每位老師都審核學歷與教學能力。老師的家教費我們不抽成，只收一次媒合費。',
+    href: '/tutor', cta: '找家教老師',
     color: '#1E56A0',
     bg: 'rgba(30,86,160,0.06)',
   },
@@ -412,16 +415,18 @@ export default async function HomePage() {
         <div className={inner}>
           <RevealOnScroll>
           <div className="text-center mb-10 md:mb-12">
-            <SectionLabel>我們的承諾</SectionLabel>
+            <SectionLabel>筆記・營隊・家教</SectionLabel>
             <h2 className="font-display font-bold text-3xl md:text-[2.75rem]" style={{ color: 'var(--navy)' }}>
               為什麼選擇明慧教育
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {whyUs.map(({ icon: Icon, title, desc, color, bg, big, bigUnit, bigLabel }) => (
-              <div
+            {whyUs.map(({ icon: Icon, title, desc, color, bg, big, bigUnit, bigLabel, href, cta }) => (
+              <TrackedInternalLink
                 key={title}
-                className="p-8 md:p-9 flex flex-col"
+                href={href}
+                ga={{ event: 'home_cta_click', location: 'home_why_us', name: cta }}
+                className="group p-8 md:p-9 flex flex-col card-lift"
                 style={{ background: bg, borderTop: `4px solid ${color}` }}
               >
                 <div className="flex items-start justify-between mb-6">
@@ -438,8 +443,12 @@ export default async function HomePage() {
                 <h3 className="font-display font-bold text-2xl mb-3" style={{ color: 'var(--navy)' }}>
                   {title}
                 </h3>
-                <p className="text-base leading-relaxed" style={{ color: 'var(--foreground)', opacity: 0.75 }}>{desc}</p>
-              </div>
+                <p className="text-base leading-relaxed mb-6" style={{ color: 'var(--foreground)', opacity: 0.75 }}>{desc}</p>
+                <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold group-hover:underline underline-offset-4" style={{ color }}>
+                  {cta}
+                  <ChevronRight aria-hidden="true" size={15} />
+                </span>
+              </TrackedInternalLink>
             ))}
           </div>
           </RevealOnScroll>
