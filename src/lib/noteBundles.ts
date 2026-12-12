@@ -18,7 +18,7 @@ export const NOTE_BUNDLES: NoteBundle[] = [
     category: '自然',
     slugs: ['biology_note', 'physics_note', 'chemistry_note', 'earth_science_note'],
     price: 999,
-    url: null,
+    url: 'https://p.ecpay.com.tw/D63326D',
   },
   {
     id: 'social_bundle',
@@ -26,7 +26,7 @@ export const NOTE_BUNDLES: NoteBundle[] = [
     category: '社會',
     slugs: ['civics_note', 'history_note', 'geography_note'],
     price: 799,
-    url: null,
+    url: 'https://p.ecpay.com.tw/9D7BD7F',
   },
   {
     id: 'composition_bundle',
