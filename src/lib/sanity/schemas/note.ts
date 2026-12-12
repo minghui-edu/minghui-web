@@ -18,6 +18,7 @@ export const noteSchema = defineType({
     }),
     defineField({ name: 'sortOrder',   title: '排序（數字小的排前面）', type: 'number' }),
     defineField({ name: 'trialKeyword', title: '免費試讀的 LINE 關鍵字', type: 'string', description: '只能填 LINE 關鍵字總表上已存在的詞，例如 英作、國寫、單字' }),
+    defineField({ name: 'trialPages', title: '試讀頁數（試讀按鈕顯示用，可留空）', type: 'number' }),
     defineField({ name: 'level',       title: '難度／學級',   type: 'string' }),
     defineField({ name: 'author',      title: '作者',         type: 'string' }),
     defineField({ name: 'pages',       title: '頁數',         type: 'number' }),

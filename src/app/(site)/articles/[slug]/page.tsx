@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { NOTE_BUNDLES, lineMessageUrl } from '@/lib/noteBundles';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
@@ -148,6 +149,8 @@ function splitForTopCta(body: any[]): [any[], any[]] {
   return [body.slice(0, at), body.slice(at)];
 }
 
+const TRIAL_FIRST_NOTES = NOTE_BUNDLES.filter((b) => b.id !== 'composition_bundle').flatMap((b) => b.slugs);
+
 type TopCta = { href: string; item: string; eyebrow: string; title: string; desc: string; button: string; lineKeyword?: string };
 
 export default async function ArticlePage({ params }: { params: Promise<{ slug: string }> }) {
@@ -161,8 +164,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
     ? (
         await sanityClient
           // eslint-disable-next-line @typescript-eslint/no-explicit-any
-          .fetch<{ title: string; slug: string; price?: number; cover?: any }[]>(
-            `*[_type == "note" && isActive != false && slug.current in $slugs]{ title, "slug": slug.current, price, cover }`,
+          .fetch<{ title: string; slug: string; price?: number; cover?: any; subject?: string; trialKeyword?: string; trialPages?: number }[]>(
+            `*[_type == "note" && isActive != false && slug.current in $slugs]{ title, "slug": slug.current, price, cover, subject, trialKeyword, trialPages }`,
             { slugs: noteSlugs },
             { next: { revalidate: 86400 } }
           )
@@ -193,6 +196,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         : article.category === 'tutor'
           ? { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '家教諮詢', title: '想找適合的家教老師？', desc: '加入明慧教育官方 LINE，輸入「家教」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '家教' }
           : { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '海外遊學諮詢', title: '想帶孩子走進海外名校？', desc: '加入明慧教育官方 LINE，輸入「海外遊學」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '海外遊學' };
+  // 自然、社會筆記有 LINE 試讀關鍵字時，文章前段改成先領試讀（2026-12-12 方案）
+  const trialNote =
+    article.category === 'study' && firstNote?.trialKeyword && TRIAL_FIRST_NOTES.includes(firstNote.slug) ? firstNote : null;
   const topCtaProps = {
     'data-track': 'article_cta_click',
     'data-cta-location': 'article_top',
@@ -301,7 +307,48 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="article-body">
           <PortableText value={bodyTop} components={bodyComponentsFor(slug)} />
         </div>
-        {topCta.href.startsWith('http') ? (
+        {trialNote ? (
+          <div
+            className="not-prose my-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6"
+            style={{ background: 'var(--cream)', border: '1px solid var(--border)', borderLeft: '4px solid #06C755' }}
+          >
+            <span className="block min-w-0">
+              <span className="block text-xs font-semibold mb-1" style={{ color: '#06A045' }}>免費試讀</span>
+              <span className="block font-bold text-lg leading-snug mb-1" style={{ color: 'var(--navy)' }}>{trialNote.title}</span>
+              <span className="block text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                {trialNote.trialPages ? `先看 ${trialNote.trialPages} 頁試讀，` : '先看試讀，'}開 LINE 輸入「{trialNote.trialKeyword}」就會收到。
+              </span>
+            </span>
+            <span className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+              <a
+                href={lineMessageUrl(trialNote.trialKeyword!)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="note_trial_click"
+                data-cta-location="article_top"
+                data-item-name={trialNote.slug}
+                data-content-id={slug}
+                data-line-keyword={trialNote.trialKeyword}
+                className="inline-flex items-center gap-1 px-5 py-2.5 text-sm font-semibold"
+                style={{ background: '#06C755', color: '#fff', textDecoration: 'none' }}
+              >
+                免費領{trialNote.subject ?? ''}筆記試讀（加 LINE）
+                <ChevronRight aria-hidden="true" size={15} />
+              </a>
+              <Link
+                href={`/notes/${trialNote.slug}`}
+                data-track="article_cta_click"
+                data-cta-location="article_top"
+                data-item-name={trialNote.slug}
+                data-content-id={slug}
+                className="text-xs hover:underline"
+                style={{ color: 'var(--muted)' }}
+              >
+                直接看筆記 →
+              </Link>
+            </span>
+          </div>
+        ) : topCta.href.startsWith('http') ? (
           <a href={topCta.href} target="_blank" rel="noopener noreferrer" {...topCtaProps}>{topCtaInner}</a>
         ) : (
           <Link href={topCta.href} {...topCtaProps}>{topCtaInner}</Link>

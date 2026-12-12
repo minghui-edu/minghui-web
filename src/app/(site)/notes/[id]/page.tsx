@@ -7,6 +7,7 @@ import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import NoteCarousel from '@/components/ui/NoteCarousel';
 import { JsonLd } from '@/components/JsonLd';
+import { bundleForNote, lineMessageUrl } from '@/lib/noteBundles';
 
 /* ─── Shared layout token ───────────────────── */
 const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -23,6 +24,7 @@ type SanityNote = {
   subject?: string;
   tagline?: string;
   trialKeyword?: string;
+  trialPages?: number;
   level?: string;
   author?: string;
   pages?: number;
@@ -87,7 +89,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
   const note: SanityNote | null = await sanityClient.fetch(
     `*[_type == "note" && slug.current == $slug][0]{
-      _id, title, slug, cover, subject, tagline, trialKeyword, level, author, pages,
+      _id, title, slug, cover, subject, tagline, trialKeyword, trialPages, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
       contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, excerpt, previewImages
     }`,
@@ -98,6 +100,10 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
   const priceLabel = note.price != null ? `NT$ ${note.price.toLocaleString()}` : '洽詢價格';
   const buyHref = note.purchaseUrl ?? '#';
+  const trialHref = note.trialKeyword ? lineMessageUrl(note.trialKeyword) : null;
+  const trialLabel = `免費試讀${note.trialPages ? ` ${note.trialPages} 頁` : ''}`;
+  const bundle = bundleForNote(id);
+  const bundleOriginal = bundle && note.price != null ? note.price * bundle.slugs.length : null;
   const paperLabel = note.paperPrice != null ? `購買紙本版 NT$ ${note.paperPrice.toLocaleString()}` : '購買紙本版';
 
   /* Preview images → carousel-ready array */
@@ -260,7 +266,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 立即購買
               </a>
               <p className="text-xs leading-relaxed md:text-right" style={{ color: 'rgba(255,255,255,0.6)' }}>
-                PDF 電子檔，付款後由官方 LINE 寄送檔案
+                付款後到官方 LINE 輸入「已付款」，一天內寄出 PDF
                 <br />
                 數位商品寄出後無法退款，建議先看目錄與試讀
               </p>
@@ -280,20 +286,39 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   )}
                 </a>
               )}
-              {note.trialKeyword && (
+              {trialHref && (
                 <a
-                  href="https://lin.ee/6uAXvJu"
+                  href={trialHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-track="line_click"
-                  data-cta-location="hero_trial"
-                  data-item-name={note.title}
-                  className="inline-flex flex-col items-start md:items-end text-sm font-semibold"
-                  style={{ color: '#FFFFFF' }}
+                  data-track="note_trial_click"
+                  data-cta-location="page_hero"
+                  data-item-name={id}
+                  data-line-keyword={note.trialKeyword}
+                  className="hero-cta-secondary inline-flex flex-col items-start md:items-end px-6 py-3 text-sm font-semibold md:text-right"
                 >
-                  <span className="underline underline-offset-4">先免費試讀</span>
-                  <span className="text-xs font-normal mt-1" style={{ color: 'rgba(255,255,255,0.55)' }}>
-                    加官方 LINE，輸入「{note.trialKeyword}」
+                  <span>{trialLabel}</span>
+                  <span className="text-xs font-normal mt-1" style={{ color: 'rgba(255,255,255,0.6)' }}>
+                    開 LINE 輸入「{note.trialKeyword}」就會收到
+                  </span>
+                </a>
+              )}
+              {bundle && bundleOriginal != null && (
+                <a
+                  href={bundle.url!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="note_purchase_click"
+                  data-cta-location="page_hero_bundle"
+                  data-item-name={bundle.id}
+                  className="inline-flex flex-col items-start md:items-end px-5 py-3 text-sm md:text-right"
+                  style={{ border: '1px dashed rgba(255,255,255,0.35)', color: '#FFFFFF' }}
+                >
+                  <span className="font-semibold">
+                    {bundle.name} NT$ {bundle.price.toLocaleString()}
+                  </span>
+                  <span className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.65)' }}>
+                    分開買 NT$ {bundleOriginal.toLocaleString()}，合購省 {(bundleOriginal - bundle.price).toLocaleString()} 元
                   </span>
                 </a>
               )}
@@ -510,6 +535,20 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
               >
                 {paperLabel}
+              </a>
+            )}
+            {trialHref && (
+              <a
+                href={trialHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="note_trial_click"
+                data-cta-location="page_bottom"
+                data-item-name={id}
+                data-line-keyword={note.trialKeyword}
+                className="hero-cta-secondary inline-flex items-center gap-2 px-8 py-4 font-semibold text-sm tracking-wide"
+              >
+                {trialLabel}（LINE 輸入「{note.trialKeyword}」）
               </a>
             )}
             <Link

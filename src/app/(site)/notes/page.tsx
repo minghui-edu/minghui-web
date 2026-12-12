@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { bundleForCategory } from '@/lib/noteBundles';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, ShoppingCart, BookOpen, FileText } from 'lucide-react';
@@ -216,12 +217,42 @@ export default async function NotesPage() {
               ? notes.filter((n) => !CATEGORIES.some((c) => c.key === n.category))
               : notes.filter((n) => n.category === cat.key);
             if (items.length === 0) return null;
+            // 商城只在自然、社會分類放合購卡（2026-12-12 方案）
+            const bundle = cat.key === '自然' || cat.key === '社會' ? bundleForCategory(cat.key) : null;
+            const bundleItems = bundle ? notes.filter((n) => bundle.slugs.includes(n.slug.current)) : [];
+            const bundleOriginal = bundleItems.reduce((sum, n) => sum + (n.price ?? 0), 0);
             return (
               <div key={cat.key} id={`cat-${cat.key}`} className="scroll-mt-32">
                 <div className="mb-6">
                   <h2 className="font-display font-bold text-2xl md:text-3xl" style={{ color: 'var(--navy)' }}>{cat.label}</h2>
                   {cat.desc && <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>{cat.desc}</p>}
                 </div>
+                {bundle && bundleItems.length === bundle.slugs.length && (
+                  <div
+                    className="mb-6 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white"
+                    style={{ border: '2px solid var(--accent)' }}
+                  >
+                    <div>
+                      <p className="font-bold text-base" style={{ color: 'var(--navy)' }}>
+                        {bundle.name} NT$ {bundle.price.toLocaleString()}
+                      </p>
+                      <p className="text-sm mt-1" style={{ color: 'var(--muted)' }}>
+                        {bundleItems.map((n) => n.subject).join('、')}一次帶走。分開買 NT$ {bundleOriginal.toLocaleString()}，合購省 {(bundleOriginal - bundle.price).toLocaleString()} 元
+                      </p>
+                    </div>
+                    <TrackedLink
+                      href={bundle.url!}
+                      ga={{ event: 'note_purchase_click', location: 'store_bundle', name: bundle.id }}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-center text-sm font-semibold px-6 py-3 hover:opacity-85 inline-flex items-center justify-center gap-1"
+                      style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+                    >
+                      <ShoppingCart aria-hidden="true" size={14} />
+                      合購購買
+                    </TrackedLink>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {items.map((item) => (
                     <article key={item._id} className="bg-white flex flex-col" style={{ border: '1px solid var(--border)' }}>
