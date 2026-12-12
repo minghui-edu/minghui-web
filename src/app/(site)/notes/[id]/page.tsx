@@ -71,6 +71,17 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
 
 /* ─── Page ──────────────────────────────────── */
 
+// 後台文字欄位用 **粗體** 標記，這裡轉成 <strong>，避免畫面出現星號
+function renderBold(text: string) {
+  return text.split(/(\*\*[^*\n]+?\*\*)/g).map((part, i) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+      <strong key={i} style={{ color: 'var(--navy)', fontWeight: 700 }}>{part.slice(2, -2)}</strong>
+    ) : (
+      part
+    ),
+  )
+}
+
 export default async function NoteDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
 
@@ -325,7 +336,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       </div>
                       <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>適合誰</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.targetAudience}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.targetAudience)}</p>
                   </div>
                 )}
 
@@ -340,7 +351,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       </div>
                       <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>筆記特色</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.features}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.features)}</p>
                   </div>
                 )}
 
@@ -355,7 +366,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       </div>
                       <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>關於作者</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.aboutAuthor}</p>
+                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.aboutAuthor)}</p>
                   </div>
                 )}
               </>
@@ -370,7 +381,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   </div>
                   <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>筆記簡介</h2>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{note.description}</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.description)}</p>
               </div>
             ) : null}
 
