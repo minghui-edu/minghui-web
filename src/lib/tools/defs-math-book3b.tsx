@@ -386,6 +386,138 @@ const superpose: ToolDef = {
   ],
 };
 
+/* ═════════ 三角函數：疊合前、疊合後（播放動畫） ═════════ */
+
+/** g 是疊合後的寫法；d 有給時，g 後面接分數 π/d 再補右括號 */
+const SA_EX: { a: number; b: number; f: string; g: string; d?: string }[] = [
+  { a: 1, b: Math.sqrt(3), f: 'sin x + √3 cos x', g: '2 sin(x + ', d: '3' },
+  { a: Math.sqrt(3), b: -1, f: '√3 sin x − cos x', g: '2 sin(x − ', d: '6' },
+  { a: 1, b: -1, f: 'sin x − cos x', g: '√2 sin(x − ', d: '4' },
+  { a: 3, b: 4, f: '3 sin x + 4 cos x', g: '5 sin(x + φ)' },
+];
+const saStage = (k: number) => (k < 0.15 ? 0 : k < 0.6 ? 1 : 2);
+const SA_STAGE = ['疊合前：兩條波分開畫', '疊合中：把綠色的波一段一段加到藍色上', '疊合後：變成一條波'];
+
+const superposeAnim: ToolDef = {
+  slug: 'sine-cosine-superposition-animation',
+  title: '疊合動畫：兩條波變一條波',
+  short: '按播放，看 a sin x 和 b cos x 一點一點加起來，最後變成一條 r sin(x + φ)。',
+  book: BOOK,
+  chapter: '三角函數',
+  track: TRACK_A,
+  seoTitle: '三角函數疊合動畫｜sin x + √3 cos x 疊合前、疊合後，變成 2 sin(x + π/3)',
+  seoDescription:
+    '按播放看三角函數疊合的過程：疊合前是 a sin x 與 b cos x 兩條波，疊合中把 cos 波逐點加到 sin 波上，疊合後變成一條振幅 √(a² + b²)、向左平移 φ 的正弦波 r sin(x + φ)。內建 sin x + √3 cos x、√3 sin x − cos x、sin x − cos x、3 sin x + 4 cos x 四個例子，附常見錯誤，老師可投影或嵌入上課使用。',
+  question: 'y = sin x + √3 cos x 疊合前是兩條波，疊合後是哪一條波？振幅和平移量各是多少？',
+  params: [
+    { key: 'k', label: '疊合進度', min: 0, max: 1, step: 0.01, play: 6, ticks: [0, 0.6, 1], tickLabel: (n) => (n === 0 ? '疊合前' : n === 1 ? '疊合後' : '加完'), fmt: (n) => ['疊合前', '疊合中', '疊合後'][saStage(n)] },
+    { key: 'ex', label: '例子', min: 0, max: 3, step: 1, smooth: false, ticks: [0, 1, 2, 3], tickLabel: (n) => ['sin+√3cos', '√3sin−cos', 'sin−cos', '3sin+4cos'][n] ?? '' },
+  ],
+  steps: [
+    { title: '疊合前', text: 'y = sin x + √⟨3⟩ cos x 是兩條波相加：藍色 sin x 振幅 1，綠色 √⟨3⟩ cos x 振幅 √⟨3⟩。兩條波的高峰不在同一個地方。', values: { k: 0, ex: 0 } },
+    { title: '一點一點加上去', text: '每個 x 都把綠色的高度加到藍色上（綠色箭頭）。綠色是負的地方，橘色曲線就往下拉。', values: { k: 0.4, ex: 0 } },
+    { title: '疊合後', text: '加完還是一條正弦波：y = 2 sin(x + ⟦π|3⟧)。振幅 √⟨1 + 3⟩ = 2，比 1 + √⟨3⟩ 小；整條波比 2 sin x（虛線）往左移 ⟦π|3⟧。', values: { k: 1, ex: 0 } },
+    { title: '係數有負的', text: '√⟨3⟩ sin x − cos x = 2 sin(x − ⟦π|6⟧)。φ 是負的，波往右移 ⟦π|6⟧。按播放再看一次。', values: { k: 0, ex: 1 } },
+    { title: 'φ 不是特別角', text: '3 sin x + 4 cos x = 5 sin(x + φ)，cos φ = ⟦3|5⟧、sin φ = ⟦4|5⟧，φ ≈ 53°。最大值是 5，不是 7。', values: { k: 1, ex: 3 } },
+  ],
+  viewBox: [540, 350],
+  render: (v) => {
+    const k = clamp(v.k, 0, 1);
+    const e = SA_EX[clamp(Math.round(v.ex), 0, 3)];
+    const { a, b } = e;
+    const R = Math.hypot(a, b);
+    const phi = Math.atan2(b, a);
+    const lim = Math.ceil(R) + 1;
+    const F: Frame = { l: 42, r: 515, t: 60, b: 300, x0: 0, x1: 2 * PI, y0: -lim, y1: lim };
+    const st = saStage(k);
+    const t = st === 0 ? 0 : st === 1 ? (k - 0.15) / 0.45 : 1;
+    const u = st === 2 ? (k - 0.6) / 0.4 : 0;
+    const partOp = 1 - 0.8 * u;
+    const xs: number[] = [];
+    for (let i = 1; i < 16; i++) xs.push((i * PI) / 8);
+    const xm = (((PI / 2 - phi) % (2 * PI)) + 2 * PI) % (2 * PI);
+    const yTop = Y(F, R) - 14;
+    return (
+      <g>
+        <defs>
+          <marker id="sa-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={C.green} /></marker>
+          <marker id="sa-ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={C.navy} /></marker>
+        </defs>
+        <text x={F.l} y={22} fontSize={15} fontWeight={700} fill={C.navy}>{SA_STAGE[st]}</text>
+        {st < 2 ? (
+          <text x={F.l} y={44} fontSize={13} fill={C.text}><tspan fill={C.muted}>y = </tspan><tspan fontWeight={700}>{e.f}</tspan></text>
+        ) : (
+          <g>
+            <text x={F.l} y={44} fontSize={13} fontWeight={700} fill={C.accent}>{`y = ${e.g}`}</text>
+            {e.d && <SFrac x={F.l + (e.g.length + 4) * 5.9 + 6} y={40} num="π" den={e.d} col={C.accent} size={12} />}
+            {e.d && <text x={F.l + (e.g.length + 4) * 5.9 + 13} y={44} fontSize={13} fontWeight={700} fill={C.accent}>)</text>}
+            <text x={F.l + (e.g.length + 4) * 5.9 + (e.d ? 24 : 4)} y={44} fontSize={12} fill={C.muted}>{`（原本是 ${e.f}）`}</text>
+          </g>
+        )}
+        <PiAxes F={F} yStep={1} yLabel={lim > 4 ? 2 : 1} />
+        {/* 疊合後：r sin x 當參考，顯示平移 */}
+        {u > 0 && <polyline points={curve(F, (x) => R * Math.sin(x))} fill="none" stroke={C.navy} strokeWidth={1.4} strokeDasharray="5 4" opacity={0.55 * u} />}
+        {/* 兩條原本的波 */}
+        <polyline points={curve(F, (x) => a * Math.sin(x))} fill="none" stroke={C.blue} strokeWidth={st === 0 ? 2.6 : 1.6} opacity={partOp} />
+        <polyline points={curve(F, (x) => b * Math.cos(x))} fill="none" stroke={C.green} strokeWidth={st === 0 ? 2.6 : 1.6} opacity={partOp} />
+        {/* 疊合中：綠色高度加到藍色上 */}
+        {st === 1 && xs.map((x) => {
+          const y0 = a * Math.sin(x);
+          const d = t * b * Math.cos(x);
+          if (Math.abs(d) < 0.08) return null;
+          return <line key={x} x1={X(F, x)} y1={Y(F, y0)} x2={X(F, x)} y2={Y(F, y0 + d)} stroke={C.green} strokeWidth={1.8} markerEnd="url(#sa-ar)" />;
+        })}
+        {st >= 1 && <polyline points={curve(F, (x) => a * Math.sin(x) + t * b * Math.cos(x))} fill="none" stroke={C.accent} strokeWidth={3.2} />}
+        {/* 疊合後：振幅與平移 */}
+        {u > 0.3 && (
+          <g opacity={Math.min(1, (u - 0.3) / 0.4)}>
+            <line x1={F.l} y1={Y(F, R)} x2={F.r} y2={Y(F, R)} stroke={C.accent} strokeDasharray="4 4" opacity={0.6} />
+            <line x1={F.l} y1={Y(F, -R)} x2={F.r} y2={Y(F, -R)} stroke={C.accent} strokeDasharray="4 4" opacity={0.6} />
+            <circle cx={X(F, xm)} cy={Y(F, R)} r={5} fill={C.accent} />
+            <circle cx={X(F, PI / 2)} cy={Y(F, R)} r={4} fill="#fff" stroke={C.navy} strokeWidth={1.5} />
+            {Math.abs(X(F, PI / 2) - X(F, xm)) > 12 && <line x1={X(F, PI / 2)} y1={yTop} x2={X(F, xm) + (xm < PI / 2 ? 4 : -4)} y2={yTop} stroke={C.navy} strokeWidth={1.6} markerEnd="url(#sa-ar2)" />}
+            <text x={(X(F, PI / 2) + X(F, xm)) / 2} y={yTop - 6} fontSize={12} fontWeight={700} fill={C.navy} textAnchor="middle" {...HALO}>{phi > 0 ? '往左移 φ' : '往右移 |φ|'}</text>
+            <text x={F.r - 2} y={Y(F, R) - 5} fontSize={12} fontWeight={700} fill={C.accent} textAnchor="end" {...HALO}>{`最大 ${fx(R, 3)}`}</text>
+            <text x={F.r - 2} y={Y(F, -R) + 15} fontSize={12} fontWeight={700} fill={C.accent} textAnchor="end" {...HALO}>{`最小 −${fx(R, 3)}`}</text>
+          </g>
+        )}
+        <text x={F.r} y={F.b + 38} fontSize={12} textAnchor="end">
+          <tspan fill={C.blue} fontWeight={700}>a sin x</tspan>
+          <tspan fill={C.muted}>　+　</tspan>
+          <tspan fill={C.green} fontWeight={700}>b cos x</tspan>
+          <tspan fill={C.muted}>　=　</tspan>
+          <tspan fill={C.accent} fontWeight={700}>r sin(x + φ)</tspan>
+          {u > 0 && <tspan fill={C.navy}>　虛線：r sin x</tspan>}
+        </text>
+      </g>
+    );
+  },
+  readout: (v) => {
+    const e = SA_EX[clamp(Math.round(v.ex), 0, 3)];
+    const R = Math.hypot(e.a, e.b);
+    const phi = Math.atan2(e.b, e.a);
+    const pt = piText(phi);
+    const exact = pt.includes('π');
+    const st = saStage(v.k);
+    return [
+      { label: '目前', value: ['疊合前', '疊合中', '疊合後'][st] },
+      { label: '疊合前', value: `y = ${e.f}` },
+      { label: '振幅 r', value: `√⟨a² + b²⟩ = ${surdText(R)}` },
+      { label: '平移 φ', value: exact ? `${pt}（${phi > 0 ? '往左' : '往右'}移 ${piText(Math.abs(phi))}）` : `cos φ = ${fx(e.a / R, 3)}、sin φ = ${fx(e.b / R, 3)}（φ ≈ ${fx((phi * 180) / PI, 1)}°）` },
+      { label: '疊合後', value: `y = ${surdText(R)} sin(x ${phi < 0 ? '−' : '+'} ${exact ? piText(Math.abs(phi)) : 'φ'})`, strong: true },
+    ];
+  },
+  mistakes: [
+    '以為疊合後振幅是 a + b。兩條波的高峰在不同位置，加起來的最高點是 √⟨a² + b²⟩，例如 sin x + √⟨3⟩ cos x 最大是 2，不是 1 + √⟨3⟩。',
+    '平移方向弄反。sin(x + φ) 是把 sin x 往左移 φ，φ 是負的才往右移。',
+    '以為加起來會變成奇怪的形狀。同週期的 sin 和 cos 相加，結果一定還是同週期的正弦波，只是振幅和位置變了。',
+  ],
+  faq: [
+    { q: '週期會變嗎？', a: '不會。sin x 和 cos x 週期都是 2π，加起來週期還是 2π。如果是 sin x + cos 2x 這種週期不同的，就不能疊合成一條正弦波。' },
+    { q: '要求最大值時一定要疊合嗎？', a: '題目只問最大值、最小值時，直接用 ±√⟨a² + b²⟩ 就可以；要找取得最大值的 x，或定義域有限制時，就要寫出 r sin(x + φ) 再看範圍。' },
+  ],
+};
+
 /* ═════════ 三角函數：摩天輪的高度 ═════════ */
 
 const FW = { cx: 115, ground: 315, k: 2.2 };
@@ -696,7 +828,7 @@ const trigEq: ToolDef = {
   ],
 };
 
-export const MATH_BOOK3B_TOOLS: ToolDef[] = [sinusoid, radian, superpose, ferris, tangent, trigEq];
+export const MATH_BOOK3B_TOOLS: ToolDef[] = [sinusoid, radian, superpose, superposeAnim, ferris, tangent, trigEq];
 
 export { piText, surdText, SFrac, PiAxes, curve, snapPi, gcd };
 export type { P2 };
