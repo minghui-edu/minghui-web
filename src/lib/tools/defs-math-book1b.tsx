@@ -794,4 +794,134 @@ const signChart: ToolDef = {
   ],
 };
 
-export const MATH_BOOK1B_TOOLS: ToolDef[] = [amgm, sectionPoint, nines, absSum, quadVertex, cubicRoots, bisection, signChart];
+/* ═════════ 絕對值函數疊合：兩個 V 加成一個盆 ═════════ */
+
+const AV: Frame = { l: 40, r: 515, t: 60, b: 300, x0: -10, x1: 7, y0: -1, y1: 17 };
+const avStage = (k: number) => (k < 0.15 ? 0 : k < 0.6 ? 1 : 2);
+const AV_STAGE = ['疊合前：兩個 V 分開畫', '疊合中：把藍色的高度一段一段加到紅色上', '疊合後：兩個 V 加成一個盆'];
+/** |x + m| 的寫法 */
+const absTerm = (m: number) => (m === 0 ? '|x|' : `|x ${m > 0 ? '+' : '−'} ${Math.abs(m)}|`);
+
+const absAnim: ToolDef = {
+  slug: 'absolute-value-graph-superposition-animation',
+  title: '絕對值函數疊合：兩個 V 加成一個盆',
+  short: '按播放，看 |x + 1| 和 |x + 5| 兩個 V 加起來，變成中間一段平的圖形。',
+  book: BOOK,
+  chapter: '數與式',
+  track: TRACK,
+  seoTitle: '絕對值函數疊合動畫｜y = |x + 1| + |x + 5| 的圖形與最小值 4',
+  seoDescription:
+    '按播放看兩個絕對值函數相加的過程：疊合前是 |x + 1| 與 |x + 5| 兩個 V 形，疊合中把一個 V 的高度逐點加到另一個上，疊合後變成兩邊斜率 ±2、中間一段平的圖形，最小值等於兩個轉折點的距離 4。可調整兩個轉折點，附常見錯誤，老師可投影或嵌入上課使用。',
+  question: 'y = |x + 1| + |x + 5| 的圖形長什麼樣子？最小值是多少？在哪些 x 取到？',
+  params: [
+    { key: 'k', label: '疊合進度', min: 0, max: 1, step: 0.01, play: 6, ticks: [0, 0.6, 1], tickLabel: (n) => (n === 0 ? '疊合前' : n === 1 ? '疊合後' : '加完'), fmt: (n) => ['疊合前', '疊合中', '疊合後'][avStage(n)] },
+    { key: 'm', label: '紅色 |x + m| 的 m', min: -4, max: 6, step: 1, smooth: false },
+    { key: 'n', label: '藍色 |x + n| 的 n', min: -4, max: 6, step: 1, smooth: false },
+  ],
+  steps: [
+    { title: '疊合前', text: '紅色 y = |x + 1| 的轉折點在 x = −1，藍色 y = |x + 5| 的轉折點在 x = −5。兩個都是 V 形，斜率 −1 和 1。', values: { k: 0, m: 1, n: 5 } },
+    { title: '一點一點加上去', text: '每個 x 都把藍色的高度加到紅色上（藍色箭頭）。兩個轉折點把數線切成三段，每段的斜率各自相加。', values: { k: 0.4, m: 1, n: 5 } },
+    { title: '疊合後', text: 'x ≤ −5：斜率 −1 + (−1) = −2；−5 ≤ x ≤ −1：斜率 1 + (−1) = 0，是平的；x ≥ −1：斜率 2。所以圖形像一個盆，最小值 4。', values: { k: 1, m: 1, n: 5 } },
+    { title: '最小值就是距離', text: '|x + 1| + |x + 5| 是 x 到 −1 和到 −5 的距離和。x 夾在兩點中間時，距離和剛好是兩點的距離 4。', values: { k: 1, m: 1, n: 5 } },
+    { title: '轉折點靠近一點', text: '|x − 2| + |x + 1|：轉折點在 2 和 −1，平的那段變成 −1 ≤ x ≤ 2，最小值 3。把 m、n 調成一樣，平的那段縮成一個點，最小值 0。', values: { k: 1, m: -2, n: 1 } },
+  ],
+  viewBox: [540, 350],
+  render: (v) => {
+    const k = clamp(v.k, 0, 1);
+    const m = Math.round(v.m);
+    const n = Math.round(v.n);
+    const F = AV;
+    const st = avStage(k);
+    const t = st === 0 ? 0 : st === 1 ? (k - 0.15) / 0.45 : 1;
+    const u = st === 2 ? (k - 0.6) / 0.4 : 0;
+    const partOp = 1 - 0.8 * u;
+    const f1 = (x: number) => Math.abs(x + m);
+    const f2 = (x: number) => Math.abs(x + n);
+    const line = (f: (x: number) => number) => {
+      const xs = [F.x0, -m, -n, F.x1].filter((x) => x >= F.x0 && x <= F.x1).sort((a, b) => a - b);
+      return polyline(xs.map((x) => [X(F, x), Y(F, clamp(f(x), F.y0 - 3, F.y1 + 3))]));
+    };
+    const lo = Math.min(-m, -n);
+    const hi = Math.max(-m, -n);
+    const minV = hi - lo;
+    const xs: number[] = [];
+    for (let x = -9; x <= 6; x++) xs.push(x);
+    return (
+      <g>
+        <defs>
+          <clipPath id="av-clip"><rect x={F.l} y={F.t} width={F.r - F.l} height={F.b - F.t} /></clipPath>
+          <marker id="av-ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill={C.blue} /></marker>
+        </defs>
+        <text x={F.l} y={22} fontSize={15} fontWeight={700} fill={C.navy}>{AV_STAGE[st]}</text>
+        <text x={F.l} y={44} fontSize={13} fontWeight={700}>
+          <tspan fill={C.muted}>y = </tspan>
+          <tspan fill={C.red}>{absTerm(m)}</tspan>
+          <tspan fill={C.muted}> + </tspan>
+          <tspan fill={C.blue}>{absTerm(n)}</tspan>
+        </text>
+        <Plane F={F} step={1} label={2} />
+        <g clipPath="url(#av-clip)">
+          <polyline points={line(f1)} fill="none" stroke={C.red} strokeWidth={st === 0 ? 2.6 : 1.6} opacity={partOp} />
+          <polyline points={line(f2)} fill="none" stroke={C.blue} strokeWidth={st === 0 ? 2.6 : 1.6} opacity={partOp} />
+          {st === 1 && xs.map((x) => {
+            const d = t * f2(x);
+            if (d < 0.15 || f1(x) + d > F.y1) return null;
+            return <line key={x} x1={X(F, x)} y1={Y(F, f1(x))} x2={X(F, x)} y2={Y(F, f1(x) + d)} stroke={C.blue} strokeWidth={1.8} markerEnd="url(#av-ar)" />;
+          })}
+          {st >= 1 && <polyline points={line((x) => f1(x) + t * f2(x))} fill="none" stroke={C.accent} strokeWidth={3.2} />}
+        </g>
+        {st === 0 && (
+          <g>
+            <circle cx={X(F, -m)} cy={Y(F, 0)} r={4} fill={C.red} />
+            <circle cx={X(F, -n)} cy={Y(F, 0)} r={4} fill={C.blue} />
+          </g>
+        )}
+        {u > 0.3 && (
+          <g opacity={Math.min(1, (u - 0.3) / 0.4)}>
+            <line x1={X(F, lo)} y1={Y(F, 0)} x2={X(F, lo)} y2={Y(F, minV)} stroke={C.navy} strokeDasharray="3 3" />
+            <line x1={X(F, hi)} y1={Y(F, 0)} x2={X(F, hi)} y2={Y(F, minV)} stroke={C.navy} strokeDasharray="3 3" />
+            <line x1={X(F, lo)} y1={Y(F, minV)} x2={X(F, hi)} y2={Y(F, minV)} stroke={C.accent} strokeWidth={6} opacity={0.35} />
+            <circle cx={X(F, lo)} cy={Y(F, minV)} r={4.5} fill={C.accent} />
+            <circle cx={X(F, hi)} cy={Y(F, minV)} r={4.5} fill={C.accent} />
+            <text x={X(F, (lo + hi) / 2)} y={Y(F, minV) - 10} fontSize={12} fontWeight={700} fill={C.accent} textAnchor="middle" {...HALO}>{`最小值 ${minV}`}</text>
+            {minV > 0 && <text x={X(F, (lo + hi) / 2)} y={Y(F, minV) + 18} fontSize={11} fill={C.navy} textAnchor="middle" {...HALO}>斜率 0</text>}
+            <text x={X(F, Math.max(F.x0 + 1.2, lo - 3.2))} y={Y(F, Math.min(F.y1 - 1, minV + 2 * (lo - Math.max(F.x0 + 1.2, lo - 3.2)) ))} fontSize={11} fill={C.navy} textAnchor="middle" {...HALO}>斜率 −2</text>
+            <text x={X(F, Math.min(F.x1 - 1.2, hi + 3.2))} y={Y(F, Math.min(F.y1 - 1, minV + 2 * (Math.min(F.x1 - 1.2, hi + 3.2) - hi)))} fontSize={11} fill={C.navy} textAnchor="middle" {...HALO}>斜率 2</text>
+          </g>
+        )}
+        <text x={F.r} y={F.b + 38} fontSize={12} textAnchor="end">
+          <tspan fill={C.red} fontWeight={700}>{absTerm(m)}</tspan>
+          <tspan fill={C.muted}>　+　</tspan>
+          <tspan fill={C.blue} fontWeight={700}>{absTerm(n)}</tspan>
+          <tspan fill={C.muted}>　=　</tspan>
+          <tspan fill={C.accent} fontWeight={700}>兩者的和</tspan>
+        </text>
+      </g>
+    );
+  },
+  readout: (v) => {
+    const m = Math.round(v.m);
+    const n = Math.round(v.n);
+    const lo = Math.min(-m, -n);
+    const hi = Math.max(-m, -n);
+    const st = avStage(v.k);
+    return [
+      { label: '目前', value: ['疊合前', '疊合中', '疊合後'][st] },
+      { label: '函數', value: `y = ${absTerm(m)} + ${absTerm(n)}` },
+      { label: '轉折點', value: lo === hi ? `x = ${minus(String(lo))}` : `x = ${minus(String(lo))}、x = ${minus(String(hi))}` },
+      { label: '三段斜率', value: lo === hi ? '−2、2' : '−2、0、2' },
+      { label: '最小值', value: lo === hi ? `0（只在 x = ${minus(String(lo))}）` : `${hi - lo}（${minus(String(lo))} ≤ x ≤ ${minus(String(hi))} 都取到）`, strong: true },
+    ];
+  },
+  mistakes: [
+    '以為最小值只在一個點取到。兩個轉折點中間整段都是最小值，答案要寫成一個範圍。',
+    '把最小值算成兩個轉折點的和。|x + 1| + |x + 5| 的最小值是 −1 和 −5 的距離 4，不是 1 + 5。',
+    '畫圖時中間那段畫成 V。兩段斜率 1 和 −1 在中間抵消，那一段是水平線。',
+  ],
+  faq: [
+    { q: '三個絕對值相加呢？', a: '例如 |x − 1| + |x − 2| + |x − 6|，轉折點有三個，斜率依序是 −3、−1、1、3，最小值在中間那個轉折點 x = 2 取到，平的那段縮成一個點。' },
+    { q: '一定要畫圖嗎？', a: '只問最小值時，用「距離和」最快：x 夾在兩點之間，距離和就是兩點的距離。要畫圖或解 |x + 1| + |x + 5| = k 時，分三段去絕對值。' },
+  ],
+};
+
+export const MATH_BOOK1B_TOOLS: ToolDef[] = [amgm, sectionPoint, nines, absSum, absAnim, quadVertex, cubicRoots, bisection, signChart];
