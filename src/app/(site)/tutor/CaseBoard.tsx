@@ -73,7 +73,24 @@ export default function CaseBoard({ cases }: { cases: TutorCase[] }) {
                 {c.schedule}
               </p>
             )}
-            {c.need && <p className="text-sm leading-relaxed mb-3 flex-grow" style={{ color: 'var(--muted)' }}>{c.need}</p>}
+            {c.need && (closed ? (
+              <p className="text-sm leading-relaxed mb-3 flex-grow" style={{ color: 'var(--muted)' }}>{c.need}</p>
+            ) : (
+              <a
+                href={lineMsg(`應徵 ${c.code}`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="tutor_case_apply_click"
+                data-cta-location="case_text"
+                data-item-name={c.code}
+                data-item-category="tutor_case"
+                title={`老師點這裡應徵 ${c.code}`}
+                className="block text-sm leading-relaxed mb-3 flex-grow hover:underline underline-offset-4"
+                style={{ color: 'var(--muted)' }}
+              >
+                {c.need}
+              </a>
+            ))}
             {c.budget && <p className="text-sm font-bold mb-4" style={{ color: 'var(--navy)' }}>預算時薪 {c.budget}</p>}
             {closed ? (
               <span className="mt-auto text-center py-2.5 text-sm font-semibold" style={{ background: 'rgba(11,10,63,0.05)', color: 'var(--muted)' }}>已成交</span>
