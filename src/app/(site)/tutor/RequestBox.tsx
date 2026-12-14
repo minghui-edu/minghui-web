@@ -69,6 +69,7 @@ export default function RequestBox() {
           </button>
           <a
             href="https://lin.ee/6uAXvJu"
+                data-line-keyword="家教"
             target="_blank"
             rel="noopener noreferrer"
             data-track="tutor_contact_click"

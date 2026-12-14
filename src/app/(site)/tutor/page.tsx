@@ -205,6 +205,7 @@ export default async function TutorPage() {
               <a href="#tutors" data-track="cta_click" data-cta-location="hero" data-item-name="看精選師資" className="underline underline-offset-4 hover:text-white">先看精選師資</a>
               <a
                 href="https://lin.ee/6uAXvJu"
+                data-line-keyword="家教"
                 target="_blank"
                 rel="noopener noreferrer"
                 data-track="tutor_contact_click"
@@ -379,6 +380,11 @@ export default async function TutorPage() {
               還沒報名？填老師報名表
             </a>
           </div>
+          <p className="text-sm mb-6 p-4 bg-white" style={{ border: '1px dashed var(--border)', color: 'var(--navy)' }}>
+            家長也可以參考下面案件的寫法，
+            <a href={PARENT_FORM} target="_blank" rel="noopener noreferrer" data-track="tutor_request_form_click" data-cta-location="case_list" data-item-name="家長需求表" className="font-semibold underline underline-offset-4" style={{ color: 'var(--accent)' }}>刊登自己的家教需求</a>
+            （免費，約 3 分鐘）。
+          </p>
           <CaseBoard cases={cases} />
         </div>
       </section>
@@ -462,6 +468,7 @@ export default async function TutorPage() {
         </a>
         <a
           href="https://lin.ee/6uAXvJu"
+                data-line-keyword="家教"
           target="_blank"
           rel="noopener noreferrer"
           data-track="tutor_contact_click"

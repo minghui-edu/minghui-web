@@ -200,6 +200,7 @@ export default function TutorGrid({ tutors }: { tutors: SanityTutor[] }) {
                   rel="noopener noreferrer"
                   data-track="tutor_contact_click"
                   data-cta-location="card"
+                  data-line-keyword="找老師"
                   data-item-name={tutor.slug}
                   data-item-category="tutor"
                   data-content-id={tutor.slug}
