@@ -65,6 +65,7 @@ const DOWNLOADS = [
   { name: '數學B作答策略速查表', href: '/press/gsat-math-b-cheatsheet.pdf' },
   { name: '社會作答策略速查表', href: '/press/gsat-social-cheatsheet.pdf' },
   { name: '自然作答策略速查表', href: '/press/gsat-science-cheatsheet.pdf' },
+  { name: '受訪者照片（JPG）', href: '/press/laisenkui-photo.jpg' },
 ];
 
 const TOPICS = [
@@ -275,6 +276,29 @@ export default function PressPage() {
         <div className={`${inner} py-12 grid gap-8 md:grid-cols-2`}>
           <div>
             <SectionTitle eyebrow="受訪者" title="賴森奎｜明慧教育創辦人" />
+            <figure className="mb-5 max-w-[260px]">
+              <Image
+                src="/press/laisenkui-photo.jpg"
+                alt="明慧教育創辦人賴森奎"
+                width={1080}
+                height={1080}
+                className="w-full h-auto rounded-2xl"
+              />
+              <figcaption className="text-xs mt-2" style={{ color: 'var(--muted)' }}>
+                受訪照片，媒體可使用。
+                <TrackedLink
+                  href="/press/laisenkui-photo.jpg"
+                  target="_blank"
+                  rel="noopener"
+                  download
+                  ga={{ event: 'press_download', location: 'press_spokesperson', name: '受訪照片' }}
+                  className="font-semibold ml-1"
+                  style={{ color: 'var(--accent)' }}
+                >
+                  下載原圖
+                </TrackedLink>
+              </figcaption>
+            </figure>
             <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
               國立臺灣大學學士、碩士，北京大學生物醫學博士班。高中家教 12 年，創辦 DELC 科系探索營並舉辦十屆，經營 YouTube 頻道「Go To NTU 奎哥我要上台大」。
             </p>
