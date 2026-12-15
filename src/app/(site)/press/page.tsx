@@ -22,6 +22,14 @@ export const metadata: Metadata = {
   alternates: { canonical: URL },
 };
 
+const PAST_MEDIA = [
+  { outlet: '工商時報', date: '2026/12', kind: '受訪', title: '人機協作新時代 財經新聞更接地氣', href: 'https://www.ctee.com.tw/news/20261202700123-439901' },
+  { outlet: '壹電視 NEXT TV', date: '2021', kind: '受訪', title: '「黃金家教」台大碩士生專題', href: 'https://www.youtube.com/watch?v=5OYc3CdTUEQ' },
+  { outlet: '民視新聞', date: '2021/4', kind: '受訪', title: '擔任家教收13學生 台大碩士生', href: 'https://tw.news.yahoo.com/%E6%93%94%E4%BB%BB%E5%AE%B6%E6%95%99%E6%94%B613%E5%AD%B8%E7%94%9F-%E5%8F%B0%E5%A4%A7%E7%A2%A9%E5%A3%AB%E7%94%9F%E5%B9%B4%E8%96%AA%E9%80%BE%E7%99%BE%E8%90%AC-054224903.html' },
+  { outlet: '1111人力銀行', date: '2021', kind: '受訪', title: '疫情期間遠端家教與線上教育趨勢', href: 'https://www.youtube.com/watch?v=QQ3POug3gwc&t=136' },
+  { outlet: 'ETtoday 財經雲', date: '2021/4', kind: '報導', title: '台大學生兼顧家教與課業', href: 'https://finance.ettoday.net/news/1958005' },
+];
+
 const FINDINGS = [
   {
     title: '數學規律最明顯，並用北模實測驗證',
@@ -308,8 +316,26 @@ export default function PressPage() {
               </figcaption>
             </figure>
             <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
-              國立臺灣大學學士、碩士，北京大學生物醫學博士班。高中家教 12 年，創辦 DELC 科系探索營並舉辦十屆，經營 YouTube 頻道「Go To NTU 奎哥我要上台大」。
+              國立臺灣大學學士、碩士，北京大學生物醫學博士班。高中家教 12 年，創辦 DELC 科系探索營並舉辦十屆，經營 YouTube 頻道「Go To NTU 奎哥我要上台大」。曾接受工商時報、壹電視、民視、1111 人力銀行等媒體採訪。
             </p>
+            <h3 className="font-bold mt-6 mb-3" style={{ color: 'var(--navy)' }}>過去受訪與報導</h3>
+            <ul className="space-y-2 text-sm mb-2" style={{ color: 'var(--muted)' }}>
+              {PAST_MEDIA.map((m) => (
+                <li key={m.href}>
+                  ・{m.outlet}（{m.date}，{m.kind}）
+                  <TrackedLink
+                    href={m.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ga={{ event: 'media_click', location: 'press_past_media', name: m.outlet }}
+                    className="font-semibold ml-1"
+                    style={{ color: 'var(--accent)' }}
+                  >
+                    {m.title}
+                  </TrackedLink>
+                </li>
+              ))}
+            </ul>
             <h3 className="font-bold mt-6 mb-3" style={{ color: 'var(--navy)' }}>可受訪主題</h3>
             <ul className="space-y-2 text-sm" style={{ color: 'var(--muted)' }}>
               {TOPICS.map((t) => (
