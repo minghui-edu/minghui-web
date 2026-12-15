@@ -482,6 +482,17 @@ export default function AboutPage() {
               </TrackedLink>
             ))}
           </div>
+          <p className="text-center text-sm mt-10" style={{ color: 'var(--muted)' }}>
+            記者朋友需要研究數據、圖表或受訪，請見
+            <TrackedLink
+              href="/press"
+              ga={{ event: 'internal_click', location: 'about_media', name: '媒體資料室' }}
+              className="font-semibold ml-1"
+              style={{ color: 'var(--accent)' }}
+            >
+              媒體資料室 →
+            </TrackedLink>
+          </p>
         </div>
       </section>
 
