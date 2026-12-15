@@ -12,6 +12,7 @@ const quickLinks = [
   { href: '/notes', label: '高分筆記商城' },
   { href: '/tools', label: '互動圖解' },
   { href: '/newsletter', label: '免費學習電子報' },
+  { href: '/press', label: '媒體資料室' },
 ];
 
 const socialLinks = [
