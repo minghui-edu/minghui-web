@@ -5,7 +5,8 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ShoppingCart, BookOpen, List, Package, Users, Star, UserRound } from 'lucide-react';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
-import NoteCarousel from '@/components/ui/NoteCarousel';
+import NoteCarousel, { type CarouselEndCard } from '@/components/ui/NoteCarousel';
+import PaymentHelp from '@/components/ui/PaymentHelp';
 import { JsonLd } from '@/components/JsonLd';
 import { bundleForNote, lineMessageUrl } from '@/lib/noteBundles';
 
@@ -111,6 +112,28 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     src: urlFor(img).width(800).height(800).fit('clip').url(),
     alt: `${note.title} 筆記預覽 ${i + 1}`,
   }));
+
+  /* 輪播最後一張：有試讀就導試讀，沒有就導購買 */
+  const endCard: CarouselEndCard | undefined = trialHref
+    ? {
+        title: '想看更多？',
+        sub: `免費領 ${note.trialPages ? `${note.trialPages} 頁` : ''}試讀`,
+        button: trialLabel,
+        href: trialHref,
+        event: 'note_trial_click',
+        itemName: id,
+        lineKeyword: note.trialKeyword,
+      }
+    : note.purchaseUrl
+      ? {
+          title: '想看完整內容？',
+          sub: `${note.pages ? `PDF 電子檔共 ${note.pages} 頁，` : ''}付款後一天內寄出`,
+          button: `購買 ${priceLabel}`,
+          href: note.purchaseUrl,
+          event: 'note_purchase_click',
+          itemName: note.title,
+        }
+      : undefined;
 
   /* Whether new structured description fields are filled */
   const hasNewDesc = !!(note.targetAudience || note.features || note.aboutAuthor);
@@ -270,6 +293,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <br />
                 數位商品寄出後無法退款，建議先看目錄與試讀
               </p>
+              {note.purchaseUrl && <PaymentHelp align="right" location="hero_payment_help" />}
               {note.paperUrl && (
                 <a
                   href={note.paperUrl}
@@ -303,25 +327,6 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   </span>
                 </a>
               )}
-              {bundle && bundleOriginal != null && (
-                <a
-                  href={bundle.url!}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  data-track="note_purchase_click"
-                  data-cta-location="page_hero_bundle"
-                  data-item-name={bundle.id}
-                  className="inline-flex flex-col items-start md:items-end px-5 py-3 text-sm md:text-right"
-                  style={{ border: '1px dashed rgba(255,255,255,0.35)', color: '#FFFFFF' }}
-                >
-                  <span className="font-semibold">
-                    {bundle.name} NT$ {bundle.price.toLocaleString()}
-                  </span>
-                  <span className="text-xs mt-1" style={{ color: 'rgba(255,255,255,0.65)' }}>
-                    分開買 NT$ {bundleOriginal.toLocaleString()}，合購省 {(bundleOriginal - bundle.price).toLocaleString()} 元
-                  </span>
-                </a>
-              )}
             </div>
           </div>
 
@@ -342,9 +347,34 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
               >
                 <h2 className="font-display font-bold text-lg mb-6" style={{ color: 'var(--navy)' }}>筆記預覽</h2>
                 <div className="max-w-xs sm:max-w-sm mx-auto relative">
-                  <NoteCarousel images={carouselImages} />
+                  <NoteCarousel images={carouselImages} endCard={endCard} />
                 </div>
               </div>
+            )}
+
+            {/* 合購（放在預覽正下方） */}
+            {bundle && bundleOriginal != null && (
+              <a
+                href={bundle.url!}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-track="note_purchase_click"
+                data-cta-location="below_preview_bundle"
+                data-item-name={bundle.id}
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-6 transition-shadow hover:shadow-md"
+                style={{ background: 'var(--navy)', color: '#fff', borderLeft: '4px solid var(--accent)' }}
+              >
+                <span>
+                  <span className="block font-bold text-lg">{bundle.name} NT$ {bundle.price.toLocaleString()}</span>
+                  <span className="block text-sm mt-1" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                    分開買 NT$ {bundleOriginal.toLocaleString()}，合購省 {(bundleOriginal - bundle.price).toLocaleString()} 元
+                  </span>
+                </span>
+                <span className="shrink-0 inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold" style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
+                  <ShoppingCart aria-hidden="true" size={16} />
+                  合購
+                </span>
+              </a>
             )}
 
             {/* ② 新版結構化說明（三欄），若都未填則 fallback 顯示舊 description */}
@@ -561,6 +591,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
           <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.55)' }}>
             PDF 電子檔，付款後由官方 LINE 寄送檔案。數位商品寄出後無法退款，建議先看目錄與試讀。
           </p>
+          {note.purchaseUrl && (
+            <div className="mt-4 flex justify-center">
+              <PaymentHelp align="center" location="page_bottom_payment_help" />
+            </div>
+          )}
         </div>
       </section>
 

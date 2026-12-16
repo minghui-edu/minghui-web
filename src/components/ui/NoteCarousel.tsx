@@ -7,10 +7,24 @@ import { track } from '@/lib/analytics';
 
 type CarouselImage = { src: string; alt: string };
 
-type Props = { images: CarouselImage[] };
+/** 輪播最後一張「看更多」卡片：試讀或購買 */
+export type CarouselEndCard = {
+  title: string;
+  sub?: string;
+  button: string;
+  href: string;
+  event: 'note_trial_click' | 'note_purchase_click';
+  itemName: string;
+  lineKeyword?: string;
+};
 
-export default function NoteCarousel({ images }: Props) {
+type Props = { images: CarouselImage[]; endCard?: CarouselEndCard };
+
+export default function NoteCarousel({ images, endCard }: Props) {
   const [current, setCurrent] = useState(0);
+  const total = images.length + (endCard ? 1 : 0);
+  const onEnd = !!endCard && current === images.length;
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [lbVisible, setLbVisible] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -19,19 +33,47 @@ export default function NoteCarousel({ images }: Props) {
   // 翻頁追蹤：每一張第一次被看到時送一次（第 1 張不送）
   useEffect(() => {
     const page = lightbox ?? current;
+    if (page >= images.length) return; // 結尾卡片不算預覽頁
     if (seenPages.current.has(page)) return;
     seenPages.current.add(page);
     track('note_preview_click', { cta_location: 'preview_page', preview_page: page + 1, item_name: images[page]?.alt });
   }, [current, lightbox, images]);
 
   const prev = useCallback(
-    () => setCurrent((c) => (c - 1 + images.length) % images.length),
-    [images.length],
+    () => setCurrent((c) => (c - 1 + total) % total),
+    [total],
   );
   const next = useCallback(
-    () => setCurrent((c) => (c + 1) % images.length),
-    [images.length],
+    () => setCurrent((c) => (c + 1) % total),
+    [total],
   );
+
+  // 手機左右滑動切換
+  const onTouchStart = (e: React.TouchEvent) => {
+    const t = e.touches[0];
+    touchStart.current = { x: t.clientX, y: t.clientY };
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) next();
+    else prev();
+  };
+  const onTouchEndLb = (e: React.TouchEvent) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start) return;
+    const t = e.changedTouches[0];
+    const dx = t.clientX - start.x;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(t.clientY - start.y)) return;
+    if (dx < 0) nextLb();
+    else prevLb();
+  };
   const prevLb = useCallback(
     () => setLightbox((l) => (l !== null ? (l - 1 + images.length) % images.length : null)),
     [images.length],
@@ -75,8 +117,42 @@ export default function NoteCarousel({ images }: Props) {
   return (
     <>
       {/* ── Carousel ───────────────────────────── */}
-      <div className="select-none">
-        {/* Main image */}
+      <div className="select-none" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        {onEnd && endCard ? (
+          <div
+            className="relative w-full flex flex-col items-center justify-center text-center px-6"
+            style={{ aspectRatio: '1/1', background: 'var(--navy)', border: '1px solid var(--border)' }}
+          >
+            <p className="font-display font-bold text-xl mb-2" style={{ color: '#fff' }}>{endCard.title}</p>
+            {endCard.sub && (
+              <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.7)' }}>{endCard.sub}</p>
+            )}
+            {endCard.lineKeyword && (
+              <p className="text-sm leading-relaxed -mt-4 mb-5" style={{ color: 'rgba(255,255,255,0.7)' }}>
+                開 LINE 輸入「<span className="whitespace-nowrap">{endCard.lineKeyword}</span>」就會收到
+              </p>
+            )}
+            <a
+              href={endCard.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track={endCard.event}
+              data-cta-location="preview_end"
+              data-item-name={endCard.itemName}
+              {...(endCard.lineKeyword ? { 'data-line-keyword': endCard.lineKeyword } : {})}
+              className="inline-flex items-center justify-center px-6 py-3 font-semibold text-sm text-white"
+              style={{ background: endCard.event === 'note_trial_click' ? '#06C755' : 'var(--accent)' }}
+            >
+              {endCard.button}
+            </a>
+            <div
+              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 pointer-events-none"
+              style={{ background: 'rgba(255,255,255,0.12)', color: '#fff' }}
+            >
+              {total} / {total}
+            </div>
+          </div>
+        ) : (
         <button
           ref={triggerRef}
           type="button"
@@ -114,13 +190,14 @@ export default function NoteCarousel({ images }: Props) {
               className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 pointer-events-none"
               style={{ background: 'rgba(0,0,0,0.48)', color: '#fff' }}
             >
-              {current + 1} / {images.length}
+              {current + 1} / {total}
             </div>
           )}
         </button>
+        )}
 
         {/* Prev / Next — padded to 44px touch target */}
-        {images.length > 1 && (
+        {total > 1 && (
           <>
             <button
               type="button"
@@ -160,7 +237,7 @@ export default function NoteCarousel({ images }: Props) {
         )}
 
         {/* Thumbnails */}
-        {images.length > 1 && (
+        {total > 1 && (
           <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
             {images.map((img, i) => (
               <button
@@ -185,6 +262,25 @@ export default function NoteCarousel({ images }: Props) {
                 <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="60px" />
               </button>
             ))}
+            {endCard && (
+              <button
+                type="button"
+                onClick={() => setCurrent(images.length)}
+                aria-label="看更多"
+                aria-pressed={onEnd}
+                className="shrink-0 flex items-center justify-center text-[11px] font-semibold leading-tight text-center"
+                style={{
+                  width: '60px',
+                  height: '60px',
+                  background: 'var(--navy)',
+                  color: '#fff',
+                  border: onEnd ? '2px solid var(--accent)' : '2px solid transparent',
+                  opacity: onEnd ? 1 : 0.7,
+                }}
+              >
+                看更多
+              </button>
+            )}
           </div>
         )}
       </div>
@@ -203,6 +299,8 @@ export default function NoteCarousel({ images }: Props) {
             transition: 'opacity 200ms ease',
           }}
           onClick={closeLightbox}
+          onTouchStart={onTouchStart}
+          onTouchEnd={onTouchEndLb}
         >
           {/* Image */}
           <div
