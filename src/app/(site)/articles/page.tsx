@@ -15,6 +15,7 @@ const OFFICIAL_LINKS: { tag: string; name: string; desc: string; url: string; in
   { tag: '學測・分科・英聽', name: '大學入學考試中心', desc: '考試日期、簡章、歷屆試題與參考答案', url: 'https://www.ceec.edu.tw/' },
   { tag: '繁星・個人申請', name: '大學甄選入學委員會', desc: '甄選簡章、校系分則與重要日程', url: 'https://www.cac.edu.tw/' },
   { tag: '分科測驗登記分發', name: '大學分發入學委員會', desc: '分發簡章、採計科目與歷年錄取分數', url: 'https://www.uac.edu.tw/' },
+  { tag: '數學A・免費', name: '明慧數學A聯合模擬考', desc: '仿真卷寫完寄回，拿 PR、參考級分與補強方向報告', url: '/mock-exam', internal: true },
   { tag: '科系探索', name: '明慧 3 分鐘科系測驗', desc: '找出適合的學群，再來台大科系探索營實際體驗', url: '/major-quiz', internal: true },
   { tag: '國中會考', name: '國中教育會考', desc: '會考日程、試務公告與歷屆試題', url: 'https://cap.rcpet.edu.tw/' },
 ];
@@ -65,7 +66,7 @@ export default async function ArticlesPage() {
               日期、簡章與規定以各單位最新公告為準・整理日期 2026/12/06
             </p>
           </div>
-          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {OFFICIAL_LINKS.map((l) => (
               <li key={l.url}>
                 <a
