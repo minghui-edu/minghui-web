@@ -30,9 +30,37 @@ const SPECS = [
 const NEXT_ROUND = [
   { k: '範圍', v: '數學A 四冊全範圍' },
   { k: '難度', v: '比照學測' },
-  { k: '題本釋出', v: '12/27（日）' },
-  { k: '截止寄回', v: '1/3（日）23:59' },
-  { k: '成績公布', v: '1/5（二）寄報告、公布前三名' },
+  { k: '題本釋出', v: '12/23（三）' },
+  { k: '截止寄回', v: '12/27（日）23:59' },
+  { k: '成績公布', v: '12/29（二）寄報告、公布前三名' },
+];
+
+/** 全套 10 回：url 為 null 時不顯示購買按鈕，改成 LINE 開賣通知 */
+const FULL_SET = {
+  price: 499,
+  url: null as string | null,
+  delivery: '付款後到官方 LINE 輸入「已付款」，一天內寄出',
+};
+
+const FULL_SET_ROUNDS = [
+  { k: '分冊卷 4 回', v: '第一、二、三A、四A冊各一回，每回 12 題 60 分鐘，一冊一冊把洞找出來' },
+  { k: '全範圍 6 回', v: '第 3～8 回，題型配分比照學測，100 分鐘；難度從學測水準一路到頂標挑戰' },
+];
+
+const FULL_SET_GETS = [
+  '每回題本 PDF，每題留計算區，可以直接列印作答',
+  '每回完整詳解，寫給中等程度高三生看得懂的步驟',
+  '每回個人分析報告：輸入答案自動計分，看題型、四冊、單元得分率',
+  '補強方向細到概念：多選題逐選項分析，易題、中題失分標成「基本分」排最前面',
+  '跨回趨勢：同一台裝置寫過的每一回都會記錄，看得到哪一冊在進步',
+  '錯題計算過程拍照放進報告，和詳解並排對照，照片不會上傳',
+];
+
+const FULL_SET_DIFF = [
+  { a: '一般題本', b: '對完答案只知道錯幾題' },
+  { a: '明慧模擬卷', b: '知道錯在哪一冊、哪個單元、哪個概念，先補哪三個' },
+  { a: '一般題本', b: '每回難度差不多' },
+  { a: '明慧模擬卷', b: '分冊找洞，再用全範圍從學測難度練到頂標挑戰' },
 ];
 
 const STEPS = [
@@ -127,7 +155,7 @@ export default function MockExamPage() {
           <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>下一回預告</p>
           <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: '#fff' }}>第 2 回聯合模考：難度比照學測</h2>
           <p className="text-sm leading-relaxed mb-8 max-w-2xl" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            第 1 回是熱身卷，第 2 回改成和學測同等難度，用來在考前檢查真實程度。一樣免費，一樣寄個人報告、算 PR、公布前三名。
+            第 1 回公布成績的隔天就開考。第 1 回是熱身卷，第 2 回改成和學測同等難度，用來在考前檢查真實程度。一樣免費，一樣寄個人報告、算 PR、公布前三名。
           </p>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {NEXT_ROUND.map((r) => (
@@ -200,15 +228,89 @@ export default function MockExamPage() {
         </div>
       </section>
 
+      {/* ── 全套 10 回 ── */}
+      <section id="full-set" data-section="mock_full_set" className="py-16" style={{ background: 'var(--navy)' }}>
+        <div className={inner}>
+          <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>考前衝刺</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: '#fff' }}>數學A 全套模擬考 10 回</h2>
+          <p className="text-sm leading-relaxed mb-8 max-w-2xl" style={{ color: 'rgba(255,255,255,0.7)' }}>
+            聯合模考一回只能看一次程度。全套 10 回讓你在學測前，先一冊一冊找出弱點，再用全範圍卷反覆實戰，每寫一回都知道下一步該補什麼。
+          </p>
+          <div className="grid md:grid-cols-2 gap-4 mb-8">
+            {FULL_SET_ROUNDS.map((r) => (
+              <div key={r.k} className="p-5" style={{ background: 'rgba(255,255,255,0.06)', borderTop: '3px solid var(--accent)' }}>
+                <p className="font-bold mb-2" style={{ color: 'var(--accent-light)' }}>{r.k}</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'rgba(255,255,255,0.85)' }}>{r.v}</p>
+              </div>
+            ))}
+          </div>
+          <div className="grid md:grid-cols-2 gap-8 mb-10">
+            <div>
+              <p className="font-bold mb-3" style={{ color: '#fff' }}>每一回你會拿到</p>
+              <ul className="space-y-2">
+                {FULL_SET_GETS.map((g) => (
+                  <li key={g} className="text-sm leading-relaxed flex gap-2" style={{ color: 'rgba(255,255,255,0.8)' }}>
+                    <span style={{ color: 'var(--accent-light)' }}>・</span>{g}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <p className="font-bold mb-3" style={{ color: '#fff' }}>和一般題本差在哪</p>
+              <div className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+                {FULL_SET_DIFF.map((d, i) => (
+                  <div key={i} className="contents">
+                    <span className="font-semibold whitespace-nowrap" style={{ color: d.a === '明慧模擬卷' ? 'var(--accent-light)' : 'rgba(255,255,255,0.5)' }}>{d.a}</span>
+                    <span style={{ color: d.a === '明慧模擬卷' ? '#fff' : 'rgba(255,255,255,0.5)' }}>{d.b}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-5">
+            <span className="font-display font-bold" style={{ color: 'var(--accent-light)', fontSize: '2rem' }}>NT$ {FULL_SET.price}</span>
+            {FULL_SET.url ? (
+              <TrackedLink
+                href={FULL_SET.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                ga={{ event: 'mock_full_set_purchase_click', location: 'full_set', name: 'math_a_full_set_10' }}
+                className="inline-flex items-center justify-center px-7 py-3.5 font-semibold"
+                style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+              >
+                購買全套 10 回
+              </TrackedLink>
+            ) : (
+              <TrackedLink
+                href={LINE_MOCK}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-line-keyword="模擬考"
+                ga={{ event: 'mock_full_set_notify_click', location: 'full_set', name: 'math_a_full_set_10' }}
+                className="inline-flex items-center justify-center px-7 py-3.5 font-semibold text-white"
+                style={{ background: '#06C755' }}
+              >
+                開賣準備中，LINE 輸入「模擬考」等通知
+              </TrackedLink>
+            )}
+          </div>
+          {FULL_SET.url && (
+            <p className="text-xs mt-4 leading-relaxed" style={{ color: 'rgba(255,255,255,0.55)' }}>
+              PDF 電子檔與報告網頁。{FULL_SET.delivery}。付款頁的商店名稱是「我要上台大」，是明慧教育的收款帳戶。數位商品寄出後無法退款。
+            </p>
+          )}
+        </div>
+      </section>
+
       {/* ── 下一步 ── */}
       <section className="py-16" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
           <h2 className="font-display font-bold text-2xl md:text-3xl mb-6" style={{ color: 'var(--navy)' }}>寫完之後</h2>
           <div className="grid md:grid-cols-3 gap-4">
-            <div className="bg-white p-5" style={{ border: '1px solid var(--border)' }}>
-              <p className="font-bold mb-2" style={{ color: 'var(--navy)' }}>分冊模擬卷四回（1 月初推出）</p>
-              <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>第一、二、三A、四A冊各一回，每回附報告、詳解和補強類題。報告指出哪一冊最弱，就從那一冊開始。推出時在 LINE 通知。</p>
-            </div>
+            <a href="#full-set" className="bg-white p-5 block hover:shadow-md transition-shadow" style={{ border: '1px solid var(--border)' }}>
+              <p className="font-bold mb-2" style={{ color: 'var(--navy)' }}>全套模擬考 10 回 →</p>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>分冊 4 回加全範圍 6 回，每回都有個人分析報告。報告指出哪一冊最弱，就從那一冊開始。</p>
+            </a>
             <TrackedInternalLink href="/notes" ga={{ event: 'cta_click', location: 'mock_next', name: 'notes' }} className="bg-white p-5 block hover:shadow-md transition-shadow" style={{ border: '1px solid var(--border)' }}>
               <p className="font-bold mb-2" style={{ color: 'var(--navy)' }}>學測精華筆記 →</p>
               <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>各科依歷屆考題整理的筆記，都有免費試讀。</p>
