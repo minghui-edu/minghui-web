@@ -37,7 +37,7 @@ const NEXT_ROUND = [
 
 /** 全套 10 回：url 為 null 時不顯示購買按鈕，改成 LINE 開賣通知 */
 const FULL_SET = {
-  price: 499,
+  price: 599,
   url: null as string | null,
   delivery: '付款後到官方 LINE 輸入「已付款」，一天內寄出',
 };

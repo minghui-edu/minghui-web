@@ -16,6 +16,7 @@ async function findItem(item: string | undefined): Promise<Item | null> {
   if (!item || !/^[a-z0-9_]{2,40}$/.test(item)) return null;
   const bundle = NOTE_BUNDLES.find((b) => b.id === item);
   if (bundle) return { id: bundle.id, name: bundle.name, price: bundle.price };
+  if (item === 'mock_full_set') return { id: item, name: '數學A 全套模擬考 10 回', price: 599 };
   const note: { title: string; price?: number } | null = await sanityClient.fetch(
     `*[_type == "note" && slug.current == $item && !(_id in path("drafts.**"))][0]{ title, price }`,
     { item },
