@@ -54,6 +54,12 @@ const LINE_ITEMS: LineItem[] = [
 
 const WEB_ITEMS: WebItem[] = [
   {
+    tag: '數學A',
+    title: '數學A 免費聯合模擬考',
+    desc: '題型配分比照學測的仿真卷，寫完寄回拿 PR、參考級分和補強方向報告。',
+    href: '/mock-exam',
+  },
+  {
     tag: '選系',
     title: '科系羅盤免費測驗',
     desc: '回答興趣與能力題目，看 18 個學群裡哪幾個最適合你。',
