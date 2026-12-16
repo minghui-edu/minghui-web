@@ -27,6 +27,14 @@ const SPECS = [
   { k: '難度', v: '熱身卷，比學測簡單，先檢查基本分' },
 ];
 
+const NEXT_ROUND = [
+  { k: '範圍', v: '數學A 四冊全範圍' },
+  { k: '難度', v: '比照學測' },
+  { k: '題本釋出', v: '12/27（日）' },
+  { k: '截止寄回', v: '1/3（日）23:59' },
+  { k: '成績公布', v: '1/5（二）寄報告、公布前三名' },
+];
+
 const STEPS = [
   { t: '領題本', d: '加明慧教育官方 LINE，輸入「模擬考」，會收到題本和報告範例。' },
   { t: '計時寫完', d: '印出來或用平板，計時 100 分鐘，中間不查資料，答案直接寫在題本上。' },
@@ -109,6 +117,28 @@ export default function MockExamPage() {
           </div>
           <p className="text-sm mt-5" style={{ color: 'var(--muted)' }}>
             適合四冊都學過、要考數學A的高三生與重考生。這回拿不到高分，學測時那幾個單元最容易掉分，報告會告訴你先補哪裡。
+          </p>
+        </div>
+      </section>
+
+      {/* ── 下一回預告 ── */}
+      <section data-section="mock_next_round" className="py-14" style={{ background: 'var(--navy)' }}>
+        <div className={inner}>
+          <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>下一回預告</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: '#fff' }}>第 2 回聯合模考：難度比照學測</h2>
+          <p className="text-sm leading-relaxed mb-8 max-w-2xl" style={{ color: 'rgba(255,255,255,0.7)' }}>
+            第 1 回是熱身卷，第 2 回改成和學測同等難度，用來在考前檢查真實程度。一樣免費，一樣寄個人報告、算 PR、公布前三名。
+          </p>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            {NEXT_ROUND.map((r) => (
+              <div key={r.k} className="p-4" style={{ background: 'rgba(255,255,255,0.06)', borderTop: '3px solid var(--accent)' }}>
+                <p className="text-xs font-semibold mb-1.5" style={{ color: 'var(--accent-light)' }}>{r.k}</p>
+                <p className="text-sm font-semibold leading-relaxed" style={{ color: '#fff' }}>{r.v}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.55)' }}>
+            題本釋出時會在明慧官方 LINE 通知，加好友就不會錯過。
           </p>
         </div>
       </section>
