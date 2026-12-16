@@ -36,6 +36,24 @@ const nextConfig: NextConfig = {
       { source: '/%E9%97%9C%E6%96%BC%E6%88%91%E5%80%91/', destination: '/about', permanent: true },
     ];
   },
+  async rewrites() {
+    return [
+      // 模考診斷頁（網址印在題本封面，不能改）：第 3～8 回、分冊 a～d 是 public/mock-diag/ 靜態檔。
+      // 第 1、2 回由 src/app/mock/[id]/route.ts 依聯合模考截止時間開放。
+      // a～d 寫死小寫目的地：路徑比對不分大小寫，有人打 /mock/A 也會拿到 a.html
+      { source: '/mock/:id(3|4|5|6|7|8)', destination: '/mock-diag/:id.html' },
+      { source: '/mock/a', destination: '/mock-diag/a.html' },
+      { source: '/mock/b', destination: '/mock-diag/b.html' },
+      { source: '/mock/c', destination: '/mock-diag/c.html' },
+      { source: '/mock/d', destination: '/mock-diag/d.html' },
+    ];
+  },
+  async headers() {
+    return [
+      { source: '/mock-diag/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+      { source: '/mock/:id', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] },
+    ];
+  },
   images: {
     // Vercel 圖片優化額度用完會回 402（破圖）。Sanity CDN 本身已依 urlFor 的寬高裁切，直接用原網址。
     unoptimized: true,

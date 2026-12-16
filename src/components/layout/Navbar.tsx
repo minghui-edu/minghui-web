@@ -10,7 +10,7 @@ const navItems = [
   { href: '/about', label: '關於我們' },
   { href: '/tutor', label: '專業家教' },
   { href: '/notes', label: '高分筆記' },
-  { href: '/mock-exam', label: '聯合模考' },
+  { href: '/mock-exam', label: '數學模考' },
   { href: '/exploration', label: '科系營隊' },
   { href: '/major-quiz', label: '科系測驗' },
   { href: '/tools', label: '互動圖解' },
