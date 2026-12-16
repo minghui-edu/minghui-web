@@ -28,6 +28,12 @@ type WebItem = { title: string; desc: string; href: string; tag: string };
 const LINE_ITEMS: LineItem[] = [
   {
     tag: '數學',
+    title: '115 學測數學 A／B 真題拆解（整冊免費）',
+    desc: '115 學測數A、數B 各 20 題，每題寫解題路線、一題多解、每個選項逐一看，附大考中心答對率。',
+    keyword: '真題拆解',
+  },
+  {
+    tag: '數學',
     title: '學測數學 A／B 答案分布論文',
     desc: '歷屆學測數學選擇題的答案分布統計，看完知道真的不會時該怎麼選。',
     keyword: '數學論文',
