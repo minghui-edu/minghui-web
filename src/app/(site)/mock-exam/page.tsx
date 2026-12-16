@@ -107,7 +107,8 @@ export default function MockExamPage() {
       {/* ── Hero ── */}
       <section className="relative overflow-hidden py-16 md:py-20" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className={`relative ${inner}`}>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-[1fr_340px] gap-10 lg:gap-12 items-start">
+          <div>
           <p className="text-xs font-semibold tracking-[0.15em] mb-3" style={{ color: 'var(--accent-light)' }}>學測數學A・第 1 回</p>
           <h1 className="font-display font-bold leading-[1.2] mb-4" style={{ color: '#fff', fontSize: 'clamp(1.9rem, 5vw, 3rem)' }}>
             免費聯合模擬考
@@ -129,6 +130,23 @@ export default function MockExamPage() {
               先看報告與詳解範例
             </TrackedLink>
           </div>
+          </div>
+
+          {/* 下一回預告 */}
+          <aside data-section="mock_next_round" className="p-6" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderTop: '3px solid var(--accent)' }}>
+            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>下一回預告</p>
+            <p className="font-display font-bold text-2xl mb-1" style={{ color: '#fff' }}>第 2 回聯合模考</p>
+            <p className="text-sm mb-5" style={{ color: 'rgba(255,255,255,0.7)' }}>第 1 回公布成績的隔天就開考，難度改成比照學測。一樣免費，一樣寄報告、算 PR、公布前三名。</p>
+            <dl className="divide-y" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+              {NEXT_ROUND.map((r) => (
+                <div key={r.k} className="flex justify-between gap-4 py-2.5 text-sm" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
+                  <dt style={{ color: 'rgba(255,255,255,0.55)' }}>{r.k}</dt>
+                  <dd className="font-semibold text-right" style={{ color: '#fff' }}>{r.v}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="text-xs mt-4" style={{ color: 'rgba(255,255,255,0.5)' }}>題本釋出時會在明慧官方 LINE 通知。</p>
+          </aside>
         </div>
       </section>
 
@@ -145,28 +163,6 @@ export default function MockExamPage() {
           </div>
           <p className="text-sm mt-5" style={{ color: 'var(--muted)' }}>
             適合四冊都學過、要考數學A的高三生與重考生。這回拿不到高分，學測時那幾個單元最容易掉分，報告會告訴你先補哪裡。
-          </p>
-        </div>
-      </section>
-
-      {/* ── 下一回預告 ── */}
-      <section data-section="mock_next_round" className="py-14" style={{ background: 'var(--navy)' }}>
-        <div className={inner}>
-          <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>下一回預告</p>
-          <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: '#fff' }}>第 2 回聯合模考：難度比照學測</h2>
-          <p className="text-sm leading-relaxed mb-8 max-w-2xl" style={{ color: 'rgba(255,255,255,0.7)' }}>
-            第 1 回公布成績的隔天就開考。第 1 回是熱身卷，第 2 回改成和學測同等難度，用來在考前檢查真實程度。一樣免費，一樣寄個人報告、算 PR、公布前三名。
-          </p>
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
-            {NEXT_ROUND.map((r) => (
-              <div key={r.k} className="p-4" style={{ background: 'rgba(255,255,255,0.06)', borderTop: '3px solid var(--accent)' }}>
-                <p className="text-xs font-semibold mb-1.5" style={{ color: 'var(--accent-light)' }}>{r.k}</p>
-                <p className="text-sm font-semibold leading-relaxed" style={{ color: '#fff' }}>{r.v}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs mt-5" style={{ color: 'rgba(255,255,255,0.55)' }}>
-            題本釋出時會在明慧官方 LINE 通知，加好友就不會錯過。
           </p>
         </div>
       </section>
