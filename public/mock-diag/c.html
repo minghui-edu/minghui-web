@@ -1,0 +1,986 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>明慧教育　學測數學A 分冊卷 C：第三冊A　診斷</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<style>
+:root{
+  --ink:#1b1b1b; --sub:#5b5b5b; --line:#d9d9d9; --bg:#fbfbfa; --card:#fff;
+  --brand:#14563c; --brand-soft:#e8f1ec; --warn:#8a5a00; --warn-soft:#fdf3e2;
+  --bad:#a33a2a; --ok:#14563c; --mid:#8a5a00;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+header{background:var(--brand);color:#fff;padding:20px 16px}
+header .inner{max-width:760px;margin:0 auto}
+header .brand{font-size:13px;letter-spacing:2px;opacity:.85}
+header h1{font-size:20px;margin:4px 0 2px;font-weight:700}
+header .sub{font-size:13px;opacity:.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+h2{font-size:17px;margin:0 0 6px}
+.note{font-size:13px;color:var(--sub);margin:2px 0 10px}
+.q{border-top:1px solid var(--line);padding:12px 0 10px}
+.q:first-of-type{border-top:0}
+.qh{font-weight:700;margin-bottom:6px}
+.qh .tag{font-weight:400;font-size:12px;color:var(--sub);margin-left:6px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{flex:1 1 56px;position:relative}
+.opt input{position:absolute;opacity:0;width:0;height:0}
+.opt span{display:block;text-align:center;border:1px solid var(--line);border-radius:8px;
+  padding:10px 0;background:#fff;cursor:pointer;font-variant-numeric:tabular-nums}
+.opt input:checked + span{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.opt input:focus-visible + span{outline:2px solid var(--brand);outline-offset:2px}
+.etype .opt span{font-size:13px;padding:8px 2px}
+.blanks{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end}
+.blank{text-align:center}
+.blank label{display:block;font-size:11px;color:var(--sub)}
+.blank input{width:48px;padding:10px 4px;text-align:center;font-size:17px;
+  border:1px solid var(--line);border-radius:8px;background:#fff}
+.minus{border:1px solid var(--line);background:#fff;border-radius:8px;padding:10px;cursor:pointer;
+  font-size:14px;font-family:inherit;white-space:nowrap}
+.rubric label{display:flex;gap:8px;align-items:flex-start;padding:6px 0;font-size:15px}
+.rubric input{margin-top:6px;width:18px;height:18px;flex:0 0 auto}
+.btn{display:block;width:100%;padding:14px;border:0;border-radius:10px;background:var(--brand);
+  color:#fff;font-size:17px;font-weight:700;cursor:pointer;font-family:inherit}
+.btn.ghost{background:#fff;color:var(--brand);border:1px solid var(--brand)}
+.btn.small{display:inline-block;width:auto;padding:8px 14px;font-size:14px}
+.disclaim{font-size:12px;color:var(--sub);line-height:1.6;border:1px solid var(--line);
+  border-radius:8px;padding:10px;background:#fff}
+.hide{display:none}
+.score{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score b{font-size:40px;line-height:1;color:var(--brand)}
+.score .of{font-size:15px;color:var(--sub)}
+.kv{width:100%;border-collapse:collapse;font-size:14px}
+.kv td,.kv th{border-bottom:1px solid var(--line);padding:7px 4px;text-align:left;vertical-align:top}
+.kv th{font-weight:700;color:var(--sub);font-size:13px}
+.kv td.n,.kv th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{height:7px;background:#eee;border-radius:4px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--brand)}
+.bar.low i{background:var(--bad)}
+.bar.mid i{background:var(--mid)}
+.chip{display:inline-block;font-size:12px;padding:1px 7px;border-radius:99px;background:var(--brand-soft);color:var(--brand)}
+.chip.bad{background:#f7e8e4;color:var(--bad)}
+.chip.mid{background:var(--warn-soft);color:var(--warn)}
+.box{border:1px solid var(--line);border-left:3px solid var(--brand);background:#fff;
+  border-radius:0 8px 8px 0;padding:10px 12px;margin:10px 0;font-size:14px}
+.box.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+.pending{border:1px dashed var(--warn);background:var(--warn-soft);color:var(--warn);
+  padding:10px 12px;border-radius:8px;font-size:14px}
+.field label{display:block;font-size:13px;color:var(--sub);margin:8px 0 2px}
+.field input{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;font-size:16px;font-family:inherit}
+footer{font-size:12px;color:var(--sub);text-align:center;padding:10px 16px 36px;max-width:760px;margin:0 auto}
+.err{color:var(--bad);font-size:14px;margin-top:8px}
+a{color:var(--brand)}
+/* 錯題對照：左筆跡、右詳解 */
+.wq{border:1px solid var(--line);border-radius:10px;padding:12px;margin:12px 0;background:#fff;break-inside:avoid}
+.wq .wqh{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-weight:700}
+.wq .wqh span{font-weight:400;font-size:13px;color:var(--sub)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.pane{border:1px solid var(--line);border-radius:8px;padding:8px;min-height:120px;font-size:14px;overflow:auto}
+.pane h3{font-size:13px;color:var(--sub);margin:0 0 6px;font-weight:700}
+.pane img{display:block;width:100%;height:auto;border-radius:4px;margin-bottom:6px}
+.pane ul,.pane ol{padding-left:20px;margin:4px 0}
+.pane p{margin:4px 0}
+.mdtable{border-collapse:collapse;font-size:13px;margin:6px 0}
+.mdtable td,.mdtable th{border:1px solid var(--line);padding:3px 6px}
+.photo-in{font-size:13px;margin:4px 0}
+.trap{font-size:13px;color:var(--warn);background:var(--warn-soft);border-radius:6px;padding:6px 8px;margin:8px 0 0}
+.drill{margin:10px 0 0;border-top:1px dashed var(--line);padding-top:8px}
+.drill h3{font-size:14px;margin:0 0 4px}
+.dq{border:1px solid var(--line);border-radius:8px;padding:8px;margin:6px 0;font-size:14px;break-inside:avoid}
+.dq p{margin:3px 0}.dq ul{padding-left:20px;margin:4px 0}
+.dq .dh{font-weight:700;font-size:13px;color:var(--sub)}
+.dq .dbtn{margin-top:4px;font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+.dq .dans{display:none;margin-top:6px;background:#f6f7f9;border-radius:6px;padding:6px 8px}
+.dq .dans.show{display:block}
+@media (max-width:640px){ .pair{grid-template-columns:1fr} }
+@media print{
+  .dq .dans{display:block} .dq .dbtn{display:none}
+  header{background:#fff;color:#000;border-bottom:2px solid #000}
+  .noprint{display:none !important}
+  body{background:#fff;font-size:11pt}
+  .card{border:1px solid #999}
+  .pair{grid-template-columns:1fr 1fr}
+  .pane{overflow:visible}
+  @page{size:A4;margin:12mm}
+}
+h3.subh{font-size:14px;margin:10px 0 0;color:var(--sub)}
+.scorebox{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.scorebox .donut{width:132px;height:132px;flex:none}
+.scorebox .hb{flex:1;min-width:230px}
+.donut .dn{font-size:30px;font-weight:700;fill:var(--ink)} .donut .ds{font-size:12px;fill:var(--sub)}
+.hb{margin:6px 0 4px}
+.hbr{display:grid;grid-template-columns:minmax(96px,34%) 1fr 64px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid #f0f0ee}
+.hbl{font-size:14px;line-height:1.35} .hbl small{display:block;font-size:12px;color:var(--sub)}
+.hbt{position:relative;height:12px;background:#efefec;border-radius:0 4px 4px 0}
+.hbt i{position:absolute;left:0;top:0;bottom:0;border-radius:0 4px 4px 0;background:var(--brand)}
+.hbt i.mid{background:#c58a12} .hbt i.mono{background:#4a6b8a} .hbt i.bad{background:var(--bad)}
+.hbt .tick{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:var(--ink)}
+.hbv{font-size:13px;text-align:right;font-variant-numeric:tabular-nums}
+.hbleg{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--sub);margin:6px 0 8px}
+.lg:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px;background:var(--brand)}
+.lg.mid:before{background:#c58a12} .lg.bad:before{background:var(--bad)} .lg.na:before{background:#d5d5d2}
+.lg.tk:before{width:2px;height:12px;border-radius:0;background:var(--ink)}
+.qg{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px;margin:6px 0}
+.qc{border-radius:6px;padding:4px 2px;text-align:center;line-height:1.2;border:1px solid transparent}
+.qc .qn2{display:block;font-size:11px;color:var(--sub)} .qc .qi{display:block;font-size:18px;font-weight:700} .qc .qp{display:block;font-size:11px}
+.qc.ok{background:var(--brand-soft);color:var(--brand)} .qc.mid{background:var(--warn-soft);color:var(--warn)}
+.qc.bad{background:#f7e8e4;color:var(--bad)} .qc.na{background:#f1f1ef;color:#888}
+.mg{margin:6px 0}
+.mgr{display:flex;align-items:center;gap:5px;padding:4px 0;flex-wrap:wrap}
+.mgl{width:62px;font-size:13px} .mgp{margin-left:auto;font-size:13px;font-variant-numeric:tabular-nums}
+.mo{width:44px;text-align:center;border-radius:6px;padding:2px 0;font-size:13px;border:1px solid #ddd;background:#fff;line-height:1.2}
+.mo small{display:block;font-size:11px;min-height:13px}
+.mo.ok{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.mo.miss{background:var(--warn-soft);border-color:#c58a12;color:var(--warn);border-style:dashed}
+.mo.bad{background:#f7e8e4;border-color:var(--bad);color:var(--bad)}
+.trend{width:100%;height:auto;margin:4px 0 8px}
+.trend .gl{stroke:#e5e5e2;stroke-width:1} .trend .ax{font-size:11px;fill:var(--sub)} .trend .vl{font-size:12px;fill:var(--ink);font-weight:700}
+.ptop{background:var(--brand-soft);border-radius:8px;padding:10px 14px;margin:8px 0 14px}
+.ptt{font-weight:700;font-size:15px;margin-bottom:2px}
+.ptop ol{margin:0;padding-left:20px} .ptop li{margin:6px 0;line-height:1.5}
+.pmeta{display:block;font-size:12px;color:var(--sub)} .pdo{display:block;font-size:13px}
+.pbook{border:1px solid var(--line);border-radius:8px;margin:10px 0;overflow:hidden}
+.pbh{display:flex;justify-content:space-between;background:#f3f3f0;padding:6px 12px;font-weight:700}
+.pbl{font-weight:400;font-size:13px;color:var(--sub)}
+.punit{padding:8px 12px;border-top:1px solid #eee} .punit:first-of-type{border-top:0}
+.puh{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.punit ul{margin:4px 0;padding-left:18px} .punit li{margin:5px 0;line-height:1.45}
+.pc{font-size:14px} .tagb{font-style:normal;font-size:11px;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:0 6px;margin-left:6px}
+.pgood{font-size:12px;color:var(--sub);margin-top:2px}
+.punit li,.ptop{page-break-inside:avoid} .puh{page-break-after:avoid}
+@media (max-width:420px){.mo{width:36px;font-size:12px}.mgl{width:46px;font-size:12px}.mgr{gap:3px;flex-wrap:nowrap}.hbr{grid-template-columns:minmax(84px,34%) 1fr 56px;gap:8px}}
+@media print{.qc,.mo,.hbt i,.lg:before{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style>
+</head>
+<body>
+
+<header><div class="inner">
+  <div class="brand">明慧教育</div>
+  <h1 id="hTitle"></h1>
+  <div class="sub">輸入作答，立即取得計分、單元得分率、錯題對照與跨回追蹤</div>
+</div></header>
+
+<div class="wrap">
+
+<div class="card noprint" id="intro">
+  <h2>作答前請確認</h2>
+  <div class="note" id="introNote"></div>
+  <div class="disclaim">
+    本試卷與本頁為明慧教育自編之仿真模擬試題與診斷工具，非大學入學考試中心試題。
+    計分方式比照大考中心學測數學A考科的規則。分數只供自我檢視參考，不代表任何正式成績，也不是升學結果的預測。
+  </div>
+</div>
+
+<form id="exam" novalidate>
+  <div class="card"><h2 id="lSingle"></h2><div class="note">每題只有一個答案。沒作答請留空。</div><div id="single"></div></div>
+  <div class="card"><h2 id="lMulti"></h2><div class="note">把你在答題卷上畫到的選項全部勾起來。五個選項獨立判定，答錯一個得 3 分、答錯兩個得 1 分、答錯三個以上或整題未畫以零分計。</div><div id="multi"></div></div>
+  <div class="card"><h2 id="lFill"></h2><div class="note">一格填一個字元，負號請填「−」或按旁邊的按鈕。每題所有格子全對才給分。</div><div id="fill"></div></div>
+  <div class="card"><h2 id="lGroup"></h2><div class="note">題組的第一題是單選。非選題請拿你的作答對照詳解的給分點，勾選確實寫到的部分。</div><div id="group"></div></div>
+  <div class="card noprint">
+    <button class="btn" type="submit">看我的診斷報告</button>
+    <div class="err hide" id="formErr"></div>
+  </div>
+</form>
+
+<div id="report" class="hide"></div>
+
+<div class="card noprint hide" id="submitBox">
+  <h2>把這份作答回填給明慧</h2>
+  <div class="note">回填後我們會把你的弱點單元納入考前複習建議的參考。不回填也可以，報告上面已經算好了。筆跡照片不會回填。</div>
+  <div class="field">
+    <label for="sName">你的稱呼</label><input id="sName" autocomplete="name">
+    <label for="sContact">Email 或 LINE 名稱</label><input id="sContact" autocomplete="email">
+    <label for="sGrade">目前身分（高三、重考、自學等）</label><input id="sGrade">
+  </div>
+  <div class="note" style="margin-top:10px">送出代表你同意明慧教育保存這份作答與聯絡方式，用於寄送複習建議。想刪除隨時告訴我們。</div>
+  <button class="btn" type="button" id="btnSend">送出回填</button>
+  <div class="err hide" id="sendMsg"></div>
+</div>
+
+<div class="card noprint hide" id="ctaBox"></div>
+
+</div>
+
+<footer>© 2026 明慧教育有限公司　本頁為自編仿真模擬試題之診斷工具，非大學入學考試中心試題。</footer>
+
+<script>
+/* ============================================================
+   設定區：上線前要確認的項目
+   ============================================================ */
+var CONFIG = {
+  /* 1. 級分對照表（只有全範圍卷用）。來源：大考中心 115 學年度數學A，級距 5.72333。 */
+  gradeTable: [[80.13,15],[74.40,14],[68.68,13],[62.96,12],[57.23,11],[51.51,10],[45.79,9],
+               [40.06,8],[34.34,7],[28.62,6],[22.89,5],[17.17,4],[11.45,3],[5.72,2],[0,1]],
+  gradeNote: "以 115 年級分標準換算，僅供參考",
+  /* 2. Google 表單回填。留空時「送出回填」區塊不顯示。 */
+  formAction: "",
+  formEntry: { name: "", contact: "", grade: "", total: "", raw: "", units: "", errors: "" },
+  /* 3. 報告底部的導流連結 */
+  cta: { reviewUrl: "", consultUrl: "", handbookUrl: "" },
+  /* 4. 跨回追蹤的存放鍵名。五份卷放在同一個網域下才會互相讀到。 */
+  historyKey: "mh_mathA_history_v1"
+};
+
+/* ============================================================
+   本卷資料：由 原始檔/build_diag.py 依 exam_meta.py 與草稿 md 產生，不要手改
+   ============================================================ */
+var EXAM = {"id": "BC", "title": "學測數學A 分冊卷 C：第三冊A", "short": "分冊 C（第三冊A）", "showGrade": false, "sections": {"single": [1, 2, 3, 4], "multi": [5, 6, 7], "fill": [8, 9, 10], "mc": 11, "open": [12], "label": {"single": "一、單選題（第 1 至 4 題，每題 5 分）", "multi": "二、多選題（第 5 至 7 題，每題 5 分）", "fill": "三、選填題（第 8 至 10 題，每題 5 分）", "group": "四、混合題組（第 11、12 題，共 10 分）"}}, "points": {"1": 5, "2": 5, "3": 5, "4": 5, "5": 5, "6": 5, "7": 5, "8": 5, "9": 5, "10": 5, "11": 4, "12": 6}, "key": {"single": {"1": 3, "2": 5, "3": 1, "4": 2}, "multi": {"5": [1, 2], "6": [1, 3, 4], "7": [1, 4]}, "fill": {"8": ["7", "-", "3"], "9": ["1", "9", "2", "8", "5"], "10": ["2", "3", "3"]}, "mc": 3}, "tags": {"1": ["A3-TRIF"], "2": ["A3-LOG"], "3": ["A3-VEC"], "4": ["A3-TRIF"], "5": ["A3-EXP", "A3-LOG"], "6": ["A3-VEC"], "7": ["A3-TRIF"], "8": ["A3-LOG"], "9": ["A3-VEC"], "10": ["A3-TRIF"], "11": ["A3-VEC", "A3-LOG"], "12": ["A3-EXP", "A3-LOG"]}, "diff": {"1": "易", "2": "易", "6": "易", "11": "易", "3": "中", "4": "中", "5": "中", "8": "中", "9": "中", "7": "難", "10": "難", "12": "難"}, "rubric": {"12": [["(1) 列出 8000＝500·2^(6k) 或由斜率寫出 log N 的直線式", 1], ["(1) 得 k＝2/3", 1], ["(2) 列出 2^(2t/3)＞2000 並取對數", 1], ["(2) 正確寫出 log2000＝3＋log2", 1], ["(2) 算出 t＞16.45（或等價的範圍）", 1], ["(2) 答「17 小時」", 1]]}, "traps": {"8": "真數要大於 0，x＝−5 要捨去。沒先寫定義域就會漏掉這一步。", "10": "x 只在 0 到 π/2 之間，最大最小值要看範圍，不能直接寫 ±2√3。", "12": "問的是「第一次超過」，16.45 要取 17，不能四捨五入。"}, "tagName": {"B1-ALG": "數與式", "B1-EXPLOG": "指數與對數（第一冊）", "B1-POLY": "多項式函數", "B1-CIRC": "直線與圓", "P2-SEQ": "數列與級數", "P2-STAT": "數據分析", "P2-COMB": "排列組合", "P2-PROB": "機率", "P2-TRI": "三角比", "A3-TRIF": "三角函數", "A3-EXP": "指數函數", "A3-LOG": "對數函數", "A3-VEC": "平面向量", "A4-SPACE": "空間向量", "A4-PLANE": "空間中的平面與直線", "A4-CPROB": "條件機率", "A4-MAT": "矩陣"}, "tagBook": {"B1": "第一冊", "P2": "第二冊", "A3": "第三冊A", "A4": "第四冊A"}, "solutions": {"1": {"ans": "(3)", "html": "<ul><li>$y=A\\sin(bx)+k$ 的週期為 $\\dfrac{2\\pi}{|b|}$。這裡 $b=\\dfrac{\\pi}{4}$，週期 $=\\dfrac{2\\pi}{\\pi/4}=8$。<\/li><li>誘答：(4) $8\\pi$ 是把 $b$ 當成 $\\dfrac14$；(2) 是把 $b$ 當成週期。<\/li><\/ul>"}, "2": {"ans": "(5)", "html": "<ul><li><b>先想方法：<\/b>先和 1 比較，找出最小的數，再比較剩下兩個。指數函數 $y=2^x$ 遞增，因此可以利用容易計算的指數值來比較對數的大小。<\/li><li>因為 $2^1&lt;3&lt;2^2$，所以 $1&lt;a=\\log_2 3&lt;2$。由換底公式，$b=\\log_3 2=\\dfrac1{\\log_2 3}=\\dfrac1a$，所以 $0&lt;b&lt;1$；而 $c=\\sqrt2&gt;1$。因此 $b$ 最小。<\/li><li>接著比較 $a$ 與 $c$。選 $\\dfrac32$ 作為中間的比較值，因為 $2^{3/2}=2\\sqrt2$ 容易計算，也容易和 3 比較。<\/li><li>$2\\sqrt2$ 與 3 都是正數，且平方後 $8&lt;9$，所以 $2^{3/2}=2\\sqrt2&lt;3=2^a$。由 $y=2^x$ 遞增，得 $\\dfrac32&lt;a$。<\/li><li>同樣地，$2&lt;\\dfrac94$，所以 $c=\\sqrt2&lt;\\dfrac32$。合起來得到 $b&lt;1&lt;c&lt;\\dfrac32&lt;a$，故 $b&lt;c&lt;a$，選 (5)。<\/li><li><b>常見錯誤與誘答：<\/b>選 (3) 代表把 $a$ 與 $c$ 的大小排反。只有 $1&lt;a&lt;2$、$1&lt;c&lt;2$，還無法判定兩者誰大，必須再作比較。另須注意 $a$、$b$ 互為倒數，且 $a&gt;1$，所以 $b&lt;1$。<\/li><\/ul>"}, "3": {"ans": "(1)", "html": "<ul><li>$|\\vec a+\\vec b|^2=|\\vec a|^2+2\\vec a\\cdot\\vec b+|\\vec b|^2$：$19=9+2\\vec a\\cdot\\vec b+4$，$\\vec a\\cdot\\vec b=3$。<\/li><li>$(2\\vec a-\\vec b)\\cdot(\\vec a+\\vec b)=2|\\vec a|^2+2\\vec a\\cdot\\vec b-\\vec a\\cdot\\vec b-|\\vec b|^2=18+3-4=17$。<\/li><li>誘答：(2) 是 $\\vec a\\cdot\\vec b$ 忘了除以 2（當成 6）；(3) 是中間項變號；(4) 是 $|\\vec b|^2$ 變號；(5) 是 $|\\vec a|^2$ 漏乘 2。<\/li><\/ul>"}, "4": {"ans": "(2)", "html": "<ul><li><b>先想方法：<\/b>要求 $\\sin(\\alpha+\\beta)$，想到和角公式 $\\sin\\alpha\\cos\\beta+\\cos\\alpha\\sin\\beta$。題目已給 $\\sin\\alpha$、$\\cos\\beta$，先求缺少的 $\\cos\\alpha$、$\\sin\\beta$。<\/li><li>由 $\\sin^2\\alpha+\\cos^2\\alpha=1$，得 $\\cos^2\\alpha=1-\\dfrac9{25}=\\dfrac{16}{25}$。因為 $\\alpha$ 為第二象限角，餘弦為負，所以 $\\cos\\alpha=-\\dfrac45$。<\/li><li>同理，$\\sin^2\\beta=1-\\dfrac{25}{169}=\\dfrac{144}{169}$。因為 $\\beta$ 為第四象限角，正弦為負，所以 $\\sin\\beta=-\\dfrac{12}{13}$。<\/li><li>代入和角公式：$\\sin(\\alpha+\\beta)=\\dfrac35\\cdot\\dfrac5{13}+\\left(-\\dfrac45\\right)\\left(-\\dfrac{12}{13}\\right)=\\dfrac{15+48}{65}=\\dfrac{63}{65}$，選 (2)。<\/li><li><b>常見錯誤與誘答：<\/b>由平方關係開根號後，要用象限決定正負。若把 $\\cos\\alpha$ 誤取為 $\\dfrac45$，會算成 $\\dfrac{15-48}{65}=-\\dfrac{33}{65}$，誤選 (3)；把和角公式的加號寫成減號，也會得到 (3)。<\/li><li>選項 (4) 的 $\\dfrac{16}{65}$ 是 $\\cos(\\alpha+\\beta)=\\cos\\alpha\\cos\\beta-\\sin\\alpha\\sin\\beta=\\dfrac{-20+36}{65}$ 的值，使用公式前要先確認題目求的是正弦。<\/li><\/ul>"}, "5": {"ans": "(1)(2)", "html": "<ul><li>(1) 正確。兩者互為反函數，圖形對稱於 $y=x$。<\/li><li>(2) 正確。$\\left(\\dfrac12\\right)^x=2^{-x}$，把 $x$ 換成 $-x$，圖形對稱於 $y$ 軸。<\/li><li>(3) 錯誤。$x=1$ 時真數為 0，沒有定義；圖形通過的是 $(2,0)$。<\/li><li>(4) 錯誤。底數 $\\dfrac12$ 小於 1，$y=\\log_{\\frac12}x$ 遞減。<\/li><li>(5) 錯誤。$\\log_4x^2=\\log_2|x|$，定義域是 $x\\ne0$；$\\log_2x$ 的定義域是 $x&gt;0$。例如 $x=-2$ 時，$\\log_4(-2)^2=1$ 有定義，$\\log_2(-2)$ 沒有定義。<\/li><\/ul>"}, "6": {"ans": "(1)(3)(4)", "html": "<ul><li><b>先想方法：<\/b>分點題可以從「由 $A$ 走到 $B$，再走到 $D$」寫向量；重心題則利用重心把中線分成 $2:1$。<\/li><li>(1) 正確。由 $BD:DC=1:2$，知道 $\\overrightarrow{BD}=\\dfrac13\\overrightarrow{BC}$。又 $\\overrightarrow{BC}=\\overrightarrow{AC}-\\overrightarrow{AB}$，所以 $\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BD}=\\overrightarrow{AB}+\\dfrac13(\\overrightarrow{AC}-\\overrightarrow{AB})=\\dfrac23\\overrightarrow{AB}+\\dfrac13\\overrightarrow{AC}$。<\/li><li>(2) 錯誤。此式把兩個係數交換了。$D$ 在從 $B$ 朝 $C$ 前進全程三分之一的位置，因此 (1) 的推導才符合題目的比例。<\/li><li>(3) 正確。設 $M$ 為 $BC$ 的中點，則 $\\overrightarrow{AM}=\\dfrac12(\\overrightarrow{AB}+\\overrightarrow{AC})$。重心滿足 $AG:GM=2:1$，所以 $\\overrightarrow{AG}=\\dfrac23\\overrightarrow{AM}=\\dfrac13(\\overrightarrow{AB}+\\overrightarrow{AC})$。<\/li><li>(4) 正確。$\\overrightarrow{AB}+\\overrightarrow{BC}=\\overrightarrow{AC}$，再加上 $\\overrightarrow{CA}=-\\overrightarrow{AC}$，合向量為 $\\vec0$。<\/li><li>(5) 錯誤。向量長度滿足 $|\\overrightarrow{AB}+\\overrightarrow{AC}|\\le|\\overrightarrow{AB}|+|\\overrightarrow{AC}|$。本題兩個向量皆非零，只有同方向時才會等號成立；三角形的 $A$、$B$、$C$ 三點不共線，因此本題為嚴格小於。<\/li><li><b>常見錯誤：<\/b>把 $BD:DC=1:2$ 直接當成 $\\overrightarrow{AB}$、$\\overrightarrow{AC}$ 的係數比。忘記分點公式時，從 $\\overrightarrow{AD}=\\overrightarrow{AB}+\\overrightarrow{BD}$ 推起即可。向量和的長度也不能一律拆成兩個長度相加。<\/li><\/ul>"}, "7": {"ans": "(1)(4)", "html": "<ul><li><b>先想方法：<\/b>先寫成 $f(x)=2\\sin\\left[2\\left(x-\\dfrac{\\pi}{6}\\right)\\right]+1$，讀出向右平移量；求函數值與解的個數時，再看正弦內的角度。<\/li><li>(1) 正確。由 $-1\\le\\sin\\theta\\le1$，可得 $-1\\le2\\sin\\theta+1\\le3$。當正弦值為 1 時可取到 3，所以最大值為 3。<\/li><li>(2) 錯誤。若圖形對稱於直線 $x=\\dfrac{\\pi}{6}$，這條直線兩側等距的橫坐標應有相同函數值。取 $x=0$ 與 $x=\\dfrac{\\pi}{3}$，它們到該直線的距離皆為 $\\dfrac{\\pi}{6}$，但 $f(0)=1-\\sqrt3$、$f\\left(\\dfrac{\\pi}{3}\\right)=1+\\sqrt3$，兩者不同，因此沒有此直線對稱性。<\/li><li>(3) 錯誤。$2x-\\dfrac{\\pi}{3}=2\\left(x-\\dfrac{\\pi}{6}\\right)$，所以將 $y=2\\sin2x+1$ 向右平移 $\\dfrac{\\pi}{6}$ 單位，才會得到 $y=f(x)$。平移量要先把 $x$ 的係數提出來再判斷。<\/li><li>(4) 正確。將 $x=\\dfrac{5\\pi}{12}$ 代入，正弦內的角度為 $2\\cdot\\dfrac{5\\pi}{12}-\\dfrac{\\pi}{3}=\\dfrac{\\pi}{2}$，正弦值為 1，所以 $f\\left(\\dfrac{5\\pi}{12}\\right)=3$，確實取到最大值。<\/li><li>(5) 錯誤。$f(x)=1$ 等價於 $\\sin\\left(2x-\\dfrac{\\pi}{3}\\right)=0$。令 $\\theta=2x-\\dfrac{\\pi}{3}$；當 $0\\le x\\le\\pi$ 時，$-\\dfrac{\\pi}{3}\\le\\theta\\le\\dfrac{5\\pi}{3}$。正弦為零的角度是 $\\pi$ 的整數倍，在此區間內只有 $0$、$\\pi$，對應 $x=\\dfrac{\\pi}{6}$、$\\dfrac{2\\pi}{3}$，共 2 個解。<\/li><li><b>常見錯誤：<\/b>直接把正弦內減去的 $\\dfrac{\\pi}{3}$ 當成平移量；或把原來的 $x$ 範圍直接套用在角度 $2x-\\dfrac{\\pi}{3}$ 上。解的個數要依變換後的角度區間逐一檢查。<\/li><\/ul>"}, "8": {"ans": "$x=7$；$x\\le-3$", "html": "<ul><li><b>對數方程先想方法：<\/b>同底數的對數相加，可以合併成乘積的對數；合併前先寫出每個真數的限制。<\/li><li>真數須為正：$x+2&gt;0$ 且 $x-4&gt;0$，所以 $x&gt;4$。<\/li><li>由對數律，$\\log_3[(x+2)(x-4)]=3$，所以 $(x+2)(x-4)=3^3=27$。整理得 $x^2-2x-35=0$，即 $(x-7)(x+5)=0$，因此 $x=7$ 或 $x=-5$。<\/li><li>檢查原來的定義域：$7&gt;4$，可以保留；$-5$ 不滿足 $x&gt;4$，必須捨去。所以方程式的解為 $x=7$。<\/li><li><b>指數不等式先想方法：<\/b>將兩邊都改寫成以 2 為底，便可利用指數函數遞增來比較指數。<\/li><li>$\\left(\\dfrac12\\right)^x=2^{-x}$，且 $8=2^3$，因此 $2^{-x}\\ge2^3$。因為底數 $2&gt;1$，得到 $-x\\ge3$；兩邊乘以 $-1$ 時不等號反向，得 $x\\le-3$。<\/li><li><b>常見錯誤：<\/b>合併後的乘積為正，仍須回頭確認原來的兩個真數各自為正，不能把 $x=-5$ 也列為解。不等式最後一步乘以負數時，須將 $\\ge$ 改成 $\\le$。<\/li><li><b>填答：<\/b>⑧-1 填 7，⑧-2 填負號，⑧-3 填 3。<\/li><\/ul>"}, "9": {"ans": "面積 $\\dfrac{19}{2}$，正射影長 $\\dfrac85$", "html": "<ul><li><b>先想方法：<\/b>面積可用同一起點的兩個邊向量計算；正射影長則用內積，再除以投影所沿方向的向量長。<\/li><li>先以終點坐標減起點坐標：$\\overrightarrow{AB}=(4-1,6-2)=(3,4)$，$\\overrightarrow{AC}=(5-1,1-2)=(4,-1)$。<\/li><li><b>求面積：<\/b>這兩個向量張成的平行四邊形面積為二階行列式的絕對值 $|3\\cdot(-1)-4\\cdot4|=|-19|=19$。三角形面積是它的一半，所以 $\\triangle ABC$ 的面積為 $\\dfrac{19}{2}$。<\/li><li><b>求正射影長：<\/b>題目把 $\\overrightarrow{AC}$ 投影到 $\\overrightarrow{AB}$ 的方向上，因此分母使用 $|\\overrightarrow{AB}|$。設兩向量夾角為 $\\theta$，由內積公式可知 $|\\overrightarrow{AC}|\\,|\\cos\\theta|=\\dfrac{|\\overrightarrow{AC}\\cdot\\overrightarrow{AB}|}{|\\overrightarrow{AB}|}$，這就是正射影長。<\/li><li>本題 $\\overrightarrow{AC}\\cdot\\overrightarrow{AB}=4\\cdot3+(-1)\\cdot4=8$，且 $|\\overrightarrow{AB}|=\\sqrt{3^2+4^2}=5$，故正射影長為 $\\dfrac{|8|}{5}=\\dfrac85$。<\/li><li><b>常見錯誤：<\/b>三角形面積要記得取絕對值並除以 2。求正射影長時，要除以投影所沿方向的向量長 $|\\overrightarrow{AB}|$；若誤除以 $|\\overrightarrow{AB}|^2$，得到的 $\\dfrac8{25}$ 只是正射影向量寫成 $\\dfrac8{25}\\overrightarrow{AB}$ 時的係數。<\/li><li><b>填答：<\/b>⑨-1、⑨-2、⑨-3 依序填 1、9、2；⑨-4、⑨-5 依序填 8、5。<\/li><\/ul>"}, "10": {"ans": "最大值 $2\\sqrt3$，最小值 $\\sqrt3$", "html": "<ul><li><b>先想方法：<\/b>同一個 $x$ 的正弦、餘弦相加，可以利用和角公式合成一個正弦函數；再依題目給的 $x$ 範圍找最大值與最小值。<\/li><li>設 $3\\sin x+\\sqrt3\\cos x=R\\sin(x+\\varphi)$，其中 $R&gt;0$。展開右式為 $R\\cos\\varphi\\sin x+R\\sin\\varphi\\cos x$，比較係數得 $R\\cos\\varphi=3$、$R\\sin\\varphi=\\sqrt3$。<\/li><li>將兩式平方後相加，得 $R^2=9+3=12$，故 $R=2\\sqrt3$。因此 $\\cos\\varphi=\\dfrac{\\sqrt3}{2}$、$\\sin\\varphi=\\dfrac12$，可取 $\\varphi=\\dfrac\\pi6$，得到 $f(x)=2\\sqrt3\\sin\\left(x+\\dfrac\\pi6\\right)$。<\/li><li>令 $\\theta=x+\\dfrac\\pi6$。由 $0\\le x\\le\\dfrac\\pi2$，得到 $\\dfrac\\pi6\\le\\theta\\le\\dfrac{2\\pi}{3}$。<\/li><li><b>最大值：<\/b>此區間包含 $\\theta=\\dfrac\\pi2$，正弦可取到最大值 1，所以 $f$ 的最大值為 $2\\sqrt3$，發生在 $x=\\dfrac\\pi2-\\dfrac\\pi6=\\dfrac\\pi3$。<\/li><li><b>最小值：<\/b>從正弦圖形可知，在 $\\left[\\dfrac\\pi6,\\dfrac\\pi2\\right]$ 上正弦值遞增，在 $\\left[\\dfrac\\pi2,\\dfrac{2\\pi}{3}\\right]$ 上遞減，因此整段的最小值出現在其中一個端點。兩端的正弦值分別為 $\\sin\\dfrac\\pi6=\\dfrac12$、$\\sin\\dfrac{2\\pi}{3}=\\dfrac{\\sqrt3}{2}$，取較小的 $\\dfrac12$，故 $f$ 的最小值為 $2\\sqrt3\\cdot\\dfrac12=\\sqrt3$，發生在 $x=0$。<\/li><li><b>常見錯誤：<\/b>振幅為 $2\\sqrt3$，仍須檢查限制區間能取到哪些正弦值。本題正弦值的範圍為 $\\left[\\dfrac12,1\\right]$，最小值無法取到 $-2\\sqrt3$；最大值位於區間內部，也不能只代入原區間的兩端判斷。<\/li><li><b>填答：<\/b>⑩-1、⑩-2、⑩-3 依序填 2、3、3。<\/li><\/ul>"}, "11": {"ans": "(3)", "html": "<ul><li>$\\overrightarrow{P_0P_6}=(6-0,\\ \\log8000-\\log500)=\\left(6,\\ \\log\\dfrac{8000}{500}\\right)=(6,\\ \\log16)$。<\/li><li>誘答：(1) 是忘了減掉起點 $P_0$ 的坐標；(2) 是把 $\\log a-\\log b$ 當成 $\\log(a-b)$；(5) 是當成 $\\dfrac{\\log a}{\\log b}$。<\/li><\/ul>"}, "12": {"ans": "(1) $k=\\dfrac23$；(2) 17 小時", "html": "<p><b>參考解法<\/b><\/p><ol><li><b>先求模型參數：<\/b>題目已給 $N=500\\cdot2^{kt}$，把 6 小時後有 8000 個代入，得 $8000=500\\cdot2^{6k}$。兩邊除以 500，得 $2^{6k}=16=2^4$。以 2 為底的指數函數遞增，相同函數值對應相同指數，所以 $6k=4$，得 $k=\\dfrac23$。<\/li><li><b>再把條件列成不等式：<\/b>「超過 $10^6$ 個」表示嚴格大於，因此 $500\\cdot2^{\\frac23t}&gt;10^6$。兩邊除以 500，得 $2^{\\frac23t}&gt;2000$。<\/li><li><b>用對數求指數中的時間：<\/b>兩邊均為正數，且常用對數函數遞增，取對數後不等號方向不變：$\\dfrac23t\\log2&gt;\\log2000$。因為 $2000=2\\times10^3$，利用對數的乘法法則，得 $\\log2000=\\log2+\\log10^3=\\log2+3$。<\/li><li>因為 $\\log2&gt;0$，整理時不等號方向維持不變，得 $t&gt;\\dfrac{3(3+\\log2)}{2\\log2}$。代入 $\\log2\\approx0.3010$，臨界時間約為 $\\dfrac{3(3+0.3010)}{2\\times0.3010}=\\dfrac{9.903}{0.602}\\approx16.45$ 小時。<\/li><li>模型中的 $N$ 隨 $t$ 遞增。16 小時尚未達到門檻，17 小時已超過門檻，所以符合條件的最小整數時間為 <b>17 小時<\/b>。代回可確認 $N(16)\\approx8.1\\times10^5&lt;10^6$，$N(17)\\approx1.29\\times10^6&gt;10^6$。<\/li><\/ol><p><b>從圖形理解模型<\/b><\/p><ul><li>圖上的縱坐標是 $\\log N$。直線通過 $(0,\\log500)$，所以截距為 $\\log500$；斜率為 $\\dfrac{\\log8000-\\log500}{6-0}=\\dfrac{\\log16}{6}=\\dfrac23\\log2$。<\/li><li>因此直線方程為 $\\log N=\\log500+\\dfrac23t\\log2$。由對數律，右式可寫成 $\\log\\left(500\\cdot2^{\\frac23t}\\right)$，所以 $N=500\\cdot2^{\\frac23t}$，同樣得到 $k=\\dfrac23$。<\/li><\/ul><p><b>常見錯誤<\/b><\/p><ul><li>$\\log(2\\times1000)=\\log2+\\log1000$；若把兩個對數相乘，後續時間就會算錯。<\/li><li>題目要求「超過」，因此使用 $&gt;$。求整數時間時，要找嚴格大於臨界時間的最小整數；把約 16.45 四捨五入成 16，無法滿足條件。<\/li><\/ul><p><b>評分標準（6 分）<\/b><\/p><table class=\"mdtable\"><tr><th>給分點<\/th><th>分數<\/th><\/tr><tr><td>(1) 列出 $8000=500\\cdot2^{6k}$ 或由斜率寫出 $\\log N$ 的直線式<\/td><td>1<\/td><\/tr><tr><td>(1) 得 $k=\\dfrac23$<\/td><td>1<\/td><\/tr><tr><td>(2) 列出 $2^{\\frac23t}&gt;2000$ 並取對數<\/td><td>1<\/td><\/tr><tr><td>(2) 正確寫出 $\\log2000=3+\\log2$<\/td><td>1<\/td><\/tr><tr><td>(2) 求得 $t&gt;\\dfrac{3\\log2000}{2\\log2}$，臨界值約 16.45（或等價的範圍）<\/td><td>1<\/td><\/tr><tr><td>(2) 答「17 小時」<\/td><td>1<\/td><\/tr><\/table><ul><li>答「16 小時」：是把 16.45 四捨五入，最後 1 分不給。題目問「第一次超過」，要取比 16.45 大的最小整數。<\/li><li>把 $\\log2000$ 寫成 $\\log2\\times\\log1000$，後面也沒有用其他方法證明：(2) 只給列式的 1 分。這是對數律的觀念錯誤。<\/li><li>解法不拘：不取對數也可以。例如由 $N(t)$ 隨 $t$ 遞增，算出 $N(16)&lt;10^6&lt;N(17)$（可用 $2^{32}&lt;2000^3&lt;2^{34}$ 說明），完整說明 17 小時是最少，同樣給滿分。<\/li><\/ul>"}}, "drills": {}, "concepts": {"1": ["正弦函數的週期"], "2": ["換底公式與對數比較大小"], "3": ["由向量和的長度平方求內積"], "4": ["和角公式", "由象限判斷三角比正負"], "5": {"1": "A3-EXP|指數與對數函數互為反函數（對稱 y=x）", "2": "A3-EXP|底數互為倒數的指數圖形（對稱 y 軸）", "3": "對數函數圖形的平移", "4": "底數小於 1 的對數函數遞減", "5": "對數律的定義域限制（log x² ≠ 2log x）"}, "6": {"1": "分點公式（比例對應的係數）", "2": "分點公式（比例對應的係數）", "3": "重心的向量表示", "4": "向量加法（首尾相接）", "5": "向量的三角不等式"}, "7": {"1": "正弦函數的最大值與振幅", "2": "正弦函數圖形的對稱軸", "3": "圖形平移（先提出 x 的係數）", "4": "正弦函數取最大值的位置", "5": "三角方程式在區間內的解數"}, "8": ["對數方程式（真數要大於 0）", "指數不等式（底數小於 1 不等號反向）"], "9": ["向量求三角形面積", "正射影長"], "10": ["疊合（化成 r sin(x+θ)）", "限制區間內的最大最小值"], "11": ["A3-VEC|兩點的位置向量相減", "對數的運算"], "12": ["A3-EXP|指數成長模型求參數", "用對數解指數不等式"]}};
+
+var S = EXAM.sections, KEY = EXAM.key, POINTS = EXAM.points, TAGS = EXAM.tags, DIFF = EXAM.diff;
+var RUBRIC = EXAM.rubric, TAG_NAME = EXAM.tagName;
+var DIFF_TARGET = { "易":0.85, "中":0.55, "難":0.20 };
+var ERR_TYPES = ["計算錯", "觀念不會", "看錯題", "漏檢查條件", "時間不夠"];
+var ERR_ADVICE = {
+  "計算錯": "觀念會但算錯。回去把這幾題重算一次，找出錯在哪一步；下一回留 5 分鐘只做驗算。",
+  "觀念不會": "這是要回課本的題目。先把詳解看懂，再做同單元的兩三題，確認不是只記住這一題。",
+  "看錯題": "題目裡的「不」「至少」「最簡」「範圍」最容易看漏。下一回讀題時把這些字圈起來。",
+  "漏檢查條件": "解出來之後少了回頭檢查：定義域、x 的範圍、題目給的限制。寫完答案前多問一句「這個答案符合所有條件嗎」。",
+  "時間不夠": "時間分配的問題。先把會的題寫完，每題設停損時間，卡住超過三分鐘就先跳過。"
+};
+var ALL_Q = [].concat(S.single, S.multi, S.fill, [S.mc], S.open);
+var FULL = ALL_Q.reduce(function(a, n){ return a + POINTS[n]; }, 0);
+
+/* ============================================================
+   計分：比照大考中心學測數學A規則
+   ============================================================ */
+function scoreSingle(n, pick, key){ return { point: pick === key ? POINTS[n] : 0, answered: !!pick }; }
+
+function scoreMulti(n, marks){
+  var key = KEY.multi[n], k = 0, hit = 0, o;
+  for (o = 1; o <= 5; o++){
+    var m = marks.indexOf(o) >= 0, c = key.indexOf(o) >= 0;
+    if (m !== c) k++;
+    if (m && c) hit++;
+  }
+  var point = marks.length === 0 ? 0 : Math.max(0, POINTS[n] - 2 * k * POINTS[n] / 5);
+  return { point: point, wrong: k, hit: hit, marked: marks.length, need: key.length, answered: marks.length > 0 };
+}
+
+function normBlank(v){ return String(v == null ? "" : v).trim().replace(/[−－—–]/g, "-"); }
+
+function scoreFill(n, vals){
+  var key = KEY.fill[n], i, filled = 0, ok = true;
+  for (i = 0; i < key.length; i++){
+    var v = normBlank(vals[i]);
+    if (v !== "") filled++;
+    if (v !== key[i]) ok = false;
+  }
+  return { point: ok ? POINTS[n] : 0, answered: filled > 0, partial: filled > 0 && filled < key.length };
+}
+
+function gradeOf(total){
+  var t = CONFIG.gradeTable, i;
+  if (!EXAM.showGrade || !t || !t.length) return null;
+  for (i = 0; i < t.length; i++) if (total > t[i][0]) return t[i][1];
+  return 0;
+}
+
+function sumArr(a){ return (a || []).reduce(function(x, y){ return x + y; }, 0); }
+
+function scoreAll(input){
+  var per = {};
+  S.single.forEach(function(n){ per[n] = scoreSingle(n, input.single[n], KEY.single[n]); });
+  S.multi.forEach(function(n){ per[n] = scoreMulti(n, input.multi[n] || []); });
+  S.fill.forEach(function(n){ per[n] = scoreFill(n, input.fill[n] || []); });
+  per[S.mc] = scoreSingle(S.mc, input.mc, KEY.mc);
+  S.open.forEach(function(n){
+    var g = sumArr(input.rubric[n]);
+    per[n] = { point: g, answered: g > 0 };
+  });
+  var total = 0, units = {}, diffs = { "易":{g:0,f:0}, "中":{g:0,f:0}, "難":{g:0,f:0} };
+  ALL_Q.forEach(function(n){
+    total += per[n].point;
+    TAGS[n].forEach(function(t){
+      if (!units[t]) units[t] = { got: 0, full: 0, qs: [] };
+      units[t].got += per[n].point; units[t].full += POINTS[n]; units[t].qs.push(n);
+    });
+    diffs[DIFF[n]].g += per[n].point; diffs[DIFF[n]].f += POINTS[n];
+  });
+  total = Math.round(total * 100) / 100;
+  return { per: per, total: total, grade: gradeOf(total), units: units, diffs: diffs };
+}
+
+/* ============================================================
+   多選與選填的作答習慣
+   ============================================================ */
+function multiReview(res){
+  var marked = 0, hit = 0, need = 0, blankQ = [], zeroQ = [], got = 0, full = 0;
+  S.multi.forEach(function(n){
+    var r = res.per[n];
+    marked += r.marked; hit += r.hit; need += r.need; got += r.point; full += POINTS[n];
+    if (!r.answered) blankQ.push(n); else if (r.point === 0) zeroQ.push(n);
+  });
+  return { got: got, full: full, precision: marked ? hit / marked : null, coverage: need ? hit / need : 0,
+           marked: marked, hit: hit, need: need, blankQ: blankQ, zeroQ: zeroQ };
+}
+
+function multiAdvice(m){
+  var out = [];
+  if (m.blankQ.length)
+    out.push("第 " + m.blankQ.join("、") + " 題整題沒畫。多選整題空白一定是 0 分。考場最後兩分鐘，先把多選的空白補完。");
+  if (m.precision !== null && m.precision < 0.6)
+    out.push("你畫的 " + m.marked + " 個選項裡只有 " + m.hit + " 個是答案，畫太多了。把握超過一半才畫，剛好一半時不要畫。");
+  else if (m.precision !== null && m.precision >= 0.8 && m.coverage < 0.6)
+    out.push("你畫的選項畫對率有 " + Math.round(m.precision * 100) + "%，判斷很準，但該畫的只畫到 " + Math.round(m.coverage * 100) + "%，偏保守。把握超過一半時多畫一個，期望值是正的。");
+  else if (m.precision !== null && m.precision >= 0.8 && m.coverage >= 0.8)
+    out.push("畫對率和覆蓋率都在八成以上，多選題的取捨已經穩定。");
+  if (m.zeroQ.length)
+    out.push("第 " + m.zeroQ.join("、") + " 題答錯三個選項以上，拿到 0 分。這通常是觀念還沒掌握，優先回去補單元。");
+  if (!out.length) out.push("多選題這次沒有明顯的取捨問題。");
+  return out;
+}
+
+function fillAdvice(res){
+  var blank = [], partial = [], out = [];
+  S.fill.forEach(function(n){
+    if (!res.per[n].answered) blank.push(n); else if (res.per[n].partial) partial.push(n);
+  });
+  if (blank.length) out.push("第 " + blank.join("、") + " 題完全空白。選填答錯不倒扣，每一格都該塗滿。");
+  if (partial.length) out.push("第 " + partial.join("、") + " 題只填了部分格子。選填要全部格子對才給分，填一半和空白同分。");
+  return out;
+}
+
+/* ============================================================
+   跨回追蹤：只存在這台裝置的瀏覽器
+   ============================================================ */
+function loadHistory(){
+  try { return JSON.parse(localStorage.getItem(CONFIG.historyKey) || "[]"); } catch (e) { return []; }
+}
+var STORAGE_OK = true;
+function saveHistory(h){ try { localStorage.setItem(CONFIG.historyKey, JSON.stringify(h)); } catch (e) { STORAGE_OK = false; } }
+
+var CURRENT_ID = null;
+function recordAttempt(res){
+  var h = loadHistory(), units = {};
+  Object.keys(res.units).forEach(function(t){ units[t] = [res.units[t].got, res.units[t].full]; });
+  var rec = { id: CURRENT_ID || ("r" + Date.now()), exam: EXAM.id, title: EXAM.short,
+              date: new Date().toISOString().slice(0, 10), got: res.total, full: FULL, units: units, errs: {} };
+  var i = h.findIndex(function(x){ return x.id === rec.id; });
+  if (i >= 0){ rec.errs = h[i].errs || {}; h[i] = rec; } else h.push(rec);
+  CURRENT_ID = rec.id;
+  saveHistory(h);
+}
+function recordErrors(errMap){
+  var h = loadHistory(), i = h.findIndex(function(x){ return x.id === CURRENT_ID; });
+  if (i < 0) return;
+  h[i].errs = errMap; saveHistory(h);
+}
+
+/* ============================================================
+   畫面
+   ============================================================ */
+function el(tag, cls, html){
+  var e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function tagLabel(n){ return TAGS[n].map(function(t){ return TAG_NAME[t]; }).join("、"); }
+function optionRow(type, name, labels){
+  var opts = el("div", "opts"), i;
+  for (i = 1; i <= 5; i++){
+    var lab = el("label", "opt");
+    lab.innerHTML = "<input type='" + type + "' name='" + name + "' value='" + i + "'><span>" +
+                    (labels ? labels[i - 1] : "(" + i + ")") + "</span>";
+    opts.appendChild(lab);
+  }
+  return opts;
+}
+function qHead(n, extra){
+  return el("div", "qh", "第 " + n + " 題" + (extra || "") + "<span class='tag'>" + tagLabel(n) + "｜" + DIFF[n] + "</span>");
+}
+
+function buildForm(){
+  document.getElementById("hTitle").textContent = EXAM.title + "　診斷";
+  document.getElementById("introNote").textContent =
+    "依你在答題卷上的劃記輸入。多選題請把實際畫到的選項全部勾起來，沒畫的留空。第 " + S.open.join("、") +
+    " 題是非選題，請對照詳解的給分點自評。看完報告後，可以把錯題的計算過程拍照放在詳解旁邊對照，照片只留在你的手機或電腦，不會上傳。";
+  document.getElementById("lSingle").textContent = S.label.single;
+  document.getElementById("lMulti").textContent = S.label.multi;
+  document.getElementById("lFill").textContent = S.label.fill;
+  document.getElementById("lGroup").textContent = S.label.group;
+  var h = document.getElementById("single");
+  S.single.forEach(function(n){ var q = el("div", "q"); q.appendChild(qHead(n)); q.appendChild(optionRow("radio", "s" + n)); h.appendChild(q); });
+  h = document.getElementById("multi");
+  S.multi.forEach(function(n){ var q = el("div", "q"); q.appendChild(qHead(n)); q.appendChild(optionRow("checkbox", "m" + n)); h.appendChild(q); });
+  h = document.getElementById("fill");
+  S.fill.forEach(function(n){
+    var cnt = KEY.fill[n].length, q = el("div", "q"), row = el("div", "blanks"), i;
+    q.appendChild(qHead(n, "<span class='tag'>" + cnt + " 格</span>"));
+    for (i = 1; i <= cnt; i++){
+      var b = el("div", "blank");
+      b.innerHTML = "<label>" + n + "-" + i + "</label><input name='f" + n + "_" + i + "' maxlength='1' autocomplete='off'>";
+      row.appendChild(b);
+    }
+    var mb = el("button", "minus", "填入 −"); mb.type = "button";
+    mb.addEventListener("click", function(){
+      var inputs = this.parentNode.querySelectorAll("input"), j;
+      for (j = 0; j < inputs.length; j++) if (inputs[j].value.trim() === ""){ inputs[j].value = "−"; break; }
+    });
+    row.appendChild(mb); q.appendChild(row); h.appendChild(q);
+  });
+  h = document.getElementById("group");
+  var q = el("div", "q");
+  q.appendChild(qHead(S.mc, "（單選，" + POINTS[S.mc] + " 分）"));
+  q.appendChild(optionRow("radio", "s" + S.mc)); h.appendChild(q);
+  S.open.forEach(function(n){
+    var qq = el("div", "q"), box = el("div", "rubric");
+    qq.appendChild(qHead(n, "（非選，" + POINTS[n] + " 分）"));
+    qq.appendChild(el("div", "note", "勾選你在答題卷上確實寫出來的部分。沒寫出過程的不要勾。"));
+    RUBRIC[n].forEach(function(item){
+      var lab = el("label");
+      lab.innerHTML = "<input type='checkbox' name='r" + n + "' value='" + item[1] + "'><span>" + item[0] + "（" + item[1] + " 分）</span>";
+      box.appendChild(lab);
+    });
+    qq.appendChild(box); h.appendChild(qq);
+  });
+}
+
+function readForm(){
+  var f = document.getElementById("exam");
+  var pick = function(name){ var r = f.querySelector("input[name='" + name + "']:checked"); return r ? Number(r.value) : null; };
+  var picks = function(name){ return Array.prototype.map.call(f.querySelectorAll("input[name='" + name + "']:checked"), function(x){ return Number(x.value); }); };
+  var input = { single: {}, multi: {}, fill: {}, rubric: {}, mc: pick("s" + S.mc) };
+  S.single.forEach(function(n){ input.single[n] = pick("s" + n); });
+  S.multi.forEach(function(n){ input.multi[n] = picks("m" + n); });
+  S.fill.forEach(function(n){
+    var vals = [], i;
+    for (i = 1; i <= KEY.fill[n].length; i++){ var inp = f.querySelector("input[name='f" + n + "_" + i + "']"); vals.push(inp ? inp.value : ""); }
+    input.fill[n] = vals;
+  });
+  S.open.forEach(function(n){ input.rubric[n] = picks("r" + n); });
+  return input;
+}
+
+function barClass(r){ return r < 0.4 ? "bar low" : (r < 0.7 ? "bar mid" : "bar"); }
+function chipClass(r){ return r < 0.4 ? "chip bad" : (r < 0.7 ? "chip mid" : "chip"); }
+function pct(x){ return Math.round(x * 100) + "%"; }
+function renderMath(node){
+  if (window.renderMathInElement) renderMathInElement(node, { delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}], throwOnError: false });
+}
+
+/* ---------- 圖表（純 SVG／HTML，不需外部套件，列印 PDF 也會保留） ---------- */
+function esc(s){ return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#39;"); }
+function statusOf(r){ return r >= 0.7 ? "ok" : (r >= 0.4 ? "mid" : "bad"); }
+function donut(got, full){
+  var r = 48, c = 2 * Math.PI * r, f = full ? Math.max(0, Math.min(1, got / full)) : 0;
+  return "<svg class='donut' viewBox='0 0 120 120' role='img' aria-label='得分 " + got + "／" + full + " 分'>" +
+    "<circle cx='60' cy='60' r='" + r + "' fill='none' stroke='#ebebe8' stroke-width='12'/>" +
+    (f > 0 ? "<circle cx='60' cy='60' r='" + r + "' fill='none' stroke='var(--brand)' stroke-width='12' stroke-linecap='round' stroke-dasharray='" +
+      (c * f).toFixed(1) + " " + c.toFixed(1) + "' transform='rotate(-90 60 60)'/>" : "") +
+    "<text x='60' y='60' text-anchor='middle' class='dn'>" + got + "</text>" +
+    "<text x='60' y='80' text-anchor='middle' class='ds'>／" + full + " 分</text></svg>";
+}
+/* 橫條圖：items = [{label, sub, rate(0～1), text, tick(0～1，可省略)}] */
+function hbars(items, legend, mono){
+  var h = "<div class='hb'>";
+  items.forEach(function(it){
+    var st = mono ? "mono" : statusOf(it.rate);
+    h += "<div class='hbr' title='" + esc(it.label + "：" + it.text) + "'>" +
+         "<div class='hbl'>" + it.label + (it.sub ? "<small>" + it.sub + "</small>" : "") + "</div>" +
+         "<div class='hbt'><i class='" + st + "' style='width:" + (Math.max(0, it.rate) * 100).toFixed(1) + "%'></i>" +
+         (it.tick != null ? "<b class='tick' style='left:" + (it.tick * 100).toFixed(1) + "%'></b>" : "") + "</div>" +
+         "<div class='hbv'>" + it.text + "</div></div>";
+  });
+  if (!mono) h += "<div class='hbleg'><span class='lg ok'>70% 以上</span><span class='lg mid'>40～69%</span><span class='lg bad'>40% 以下</span>" +
+       (legend ? "<span class='lg tk'>" + legend + "</span>" : "") + "</div>";
+  return h + "</div>";
+}
+/* 每題作答一覽 */
+function qgrid(res){
+  var h = "<div class='qg'>";
+  ALL_Q.forEach(function(n){
+    var r = res.per[n], p = r.point, f = POINTS[n];
+    var k = p >= f ? "ok" : (p > 0 ? "mid" : (r.answered ? "bad" : "na"));
+    var ic = { ok: "✓", mid: "△", bad: "✗", na: "－" }[k];
+    h += "<div class='qc " + k + "' title='第 " + n + " 題：" + p + "／" + f + " 分'><span class='qn2'>" + n +
+         "</span><span class='qi'>" + ic + "</span><span class='qp'>" + p + "/" + f + "</span></div>";
+  });
+  return h + "</div><div class='hbleg'><span class='lg ok'>✓ 滿分</span><span class='lg mid'>△ 部分得分</span>" +
+         "<span class='lg bad'>✗ 0 分</span><span class='lg na'>－ 未作答</span></div>";
+}
+/* 多選題逐選項圖 */
+function multiGrid(res, input){
+  var h = "<div class='mg'>";
+  S.multi.forEach(function(n){
+    var pick = input.multi[n] || [], key = KEY.multi[n];
+    h += "<div class='mgr'><span class='mgl'>第 " + n + " 題</span>";
+    for (var o = 1; o <= 5; o++){
+      var p = pick.indexOf(o) >= 0, k = key.indexOf(o) >= 0;
+      var cls = p && k ? "ok" : (!p && k ? "miss" : (p && !k ? "bad" : "none"));
+      var t = { ok: "畫對", miss: "漏畫的正確選項", bad: "多畫的錯誤選項", none: "沒畫，正確" }[cls];
+      h += "<span class='mo " + cls + "' title='(" + o + ") " + t + "'>(" + o + ")<small>" + { ok: "✓", miss: "漏", bad: "✗", none: "" }[cls] + "</small></span>";
+    }
+    h += "<span class='mgp'>" + res.per[n].point + "／" + POINTS[n] + "</span></div>";
+  });
+  return h + "</div><div class='hbleg'><span class='lg ok'>✓ 畫對</span><span class='lg mid'>漏　漏畫的正確選項</span>" +
+         "<span class='lg bad'>✗ 多畫的錯誤選項</span></div>";
+}
+/* 跨回得分率趨勢 */
+function trendSvg(h){
+  if (h.length < 2) return "";
+  var W = 600, H = 190, pl = 40, pr = 24, pt = 22, pb = 42, n = h.length;
+  var x = function(i){ return pl + i * (W - pl - pr) / (n - 1); }, y = function(v){ return pt + (1 - v) * (H - pt - pb); };
+  var s = "<svg class='trend' viewBox='0 0 " + W + " " + H + "' role='img' aria-label='每一回的得分率'>";
+  [0, 0.5, 1].forEach(function(g){
+    s += "<line x1='" + pl + "' x2='" + (W - pr) + "' y1='" + y(g) + "' y2='" + y(g) + "' class='gl'/>" +
+         "<text x='" + (pl - 6) + "' y='" + (y(g) + 4) + "' text-anchor='end' class='ax'>" + (g * 100) + "%</text>";
+  });
+  s += "<polyline points='" + h.map(function(r, i){ return x(i) + "," + y(r.got / r.full); }).join(" ") + "' fill='none' stroke='var(--brand)' stroke-width='2'/>";
+  h.forEach(function(r, i){
+    var v = r.got / r.full;
+    s += "<circle cx='" + x(i) + "' cy='" + y(v) + "' r='5' fill='var(--brand)' stroke='#fff' stroke-width='2'><title>" + esc(r.date + "　" + r.title + "：" + pct(v)) + "</title></circle>" +
+         "<text x='" + x(i) + "' y='" + (y(v) - 10) + "' text-anchor='middle' class='vl'>" + pct(v) + "</text>" +
+         "<text x='" + x(i) + "' y='" + (H - pb + 18) + "' text-anchor='middle' class='ax'>" + esc(r.title.replace(/（.*）/, "")) + "</text>" +
+         "<text x='" + x(i) + "' y='" + (H - pb + 33) + "' text-anchor='middle' class='ax'>" + esc(r.date.slice(5)) + "</text>";
+  });
+  return s + "</svg>";
+}
+
+/* ---------- 補強方向：哪一冊、哪個單元、哪些概念 ---------- */
+function conceptStats(res, input){
+  var C = EXAM.concepts || {}, out = {};
+  function add(raw, n, full, lost){
+    var tag = TAGS[n][0], name = raw;
+    if (raw.indexOf("|") > 0){ tag = raw.split("|")[0]; name = raw.split("|")[1]; }
+    var k = tag + "|" + name;
+    if (!out[k]) out[k] = { tag: tag, name: name, full: 0, lost: 0, qs: [], lostQs: [], basic: 0 };
+    var o = out[k];
+    o.full += full; o.lost += lost;
+    if (o.qs.indexOf(n) < 0) o.qs.push(n);
+    if (lost > 0.001 && o.lostQs.indexOf(n) < 0) o.lostQs.push(n);
+    if (lost > 0.001 && DIFF[n] !== "難") o.basic += lost;
+  }
+  ALL_Q.forEach(function(n){
+    var c = C[n]; if (!c) return;
+    var full = POINTS[n], lost = full - res.per[n].point;
+    if (Array.isArray(c)){
+      c.forEach(function(x){ add(x, n, full / c.length, lost / c.length); });
+    } else {
+      var pick = input.multi[n] || [], key = KEY.multi[n], bad = [];
+      for (var o = 1; o <= 5; o++)
+        if (!pick.length || (pick.indexOf(o) >= 0) !== (key.indexOf(o) >= 0)) bad.push(o);
+      for (var o2 = 1; o2 <= 5; o2++)
+        add(c[o2], n, full / 5, bad.indexOf(o2) >= 0 && bad.length ? lost / bad.length : 0);
+    }
+  });
+  return Object.keys(out).map(function(k){ return out[k]; });
+}
+function r1(x){ return Math.round(x * 10) / 10; }
+function renderPlan(res, input, host){
+  if (!EXAM.concepts) return;
+  var list = conceptStats(res, input), weak = list.filter(function(c){ return c.lost > 0.05; });
+  var card = el("div", "card plan");
+  card.appendChild(el("h2", null, "補強方向"));
+  if (!weak.length){
+    card.appendChild(el("div", "box", "這份卷每個概念都拿到分了。下一步可以換另一冊的分冊卷，或直接寫全範圍卷。"));
+    host.appendChild(card); return;
+  }
+  card.appendChild(el("div", "note", "依你每一題（多選題細到每個選項）錯在哪裡，整理出要補的冊、單元和概念。<b>基本分</b>是易、中題失掉的分數，最值得先補。一題同時考兩個概念時，失分平均算到兩個概念上。"));
+  /* 先補這三個 */
+  var top = weak.slice().sort(function(a, b){ return b.basic - a.basic || b.lost - a.lost; }).slice(0, 3);
+  var t = "<div class='ptop'><div class='ptt'>先補這 " + top.length + " 個概念</div><ol>";
+  top.forEach(function(c){
+    t += "<li><b>" + c.name + "</b><span class='pmeta'>" + (EXAM.tagBook[c.tag.slice(0, 2)] || "") + "・" + TAG_NAME[c.tag] +
+         "・失 " + r1(c.lost) + " 分</span><span class='pdo'>" + planAction(c) + "</span></li>";
+  });
+  card.appendChild(el("div", null, t + "</ol></div>"));
+  /* 冊 → 單元 → 概念 */
+  var books = {};
+  list.forEach(function(c){
+    var b = c.tag.slice(0, 2);
+    if (!books[b]) books[b] = { lost: 0, full: 0, units: {} };
+    books[b].lost += c.lost; books[b].full += c.full;
+    if (!books[b].units[c.tag]) books[b].units[c.tag] = { lost: 0, full: 0, cs: [] };
+    var u = books[b].units[c.tag]; u.lost += c.lost; u.full += c.full; u.cs.push(c);
+  });
+  Object.keys(books).sort(function(a, b){ return books[b].lost - books[a].lost; }).forEach(function(b){
+    var bk = books[b], fullUnits = []; if (bk.lost < 0.05) return;
+    var h = "<div class='pbook'><div class='pbh'><span>" + (EXAM.tagBook[b] || b) + "</span><span class='pbl'>失 " + r1(bk.lost) + "／" + r1(bk.full) + " 分</span></div>";
+    Object.keys(bk.units).sort(function(x, y){ return bk.units[y].lost - bk.units[x].lost; }).forEach(function(tg){
+      var u = bk.units[tg];
+      if (u.lost < 0.05){ fullUnits.push(TAG_NAME[tg]); return; }
+      var bad = u.cs.filter(function(c){ return c.lost > 0.05; }).sort(function(x, y){ return y.lost - x.lost; });
+      var good = u.cs.filter(function(c){ return c.lost <= 0.05; });
+      h += "<div class='punit'><div class='puh'>" + TAG_NAME[tg] + "<span class='pbl'>失 " + r1(u.lost) + " 分</span></div><ul>";
+      bad.forEach(function(c){
+        h += "<li><span class='pc'>" + c.name + (c.basic > 0.05 ? "<em class='tagb'>基本分</em>" : "") + "</span>" +
+             "<span class='pmeta'>第 " + c.lostQs.join("、") + " 題・失 " + r1(c.lost) + " 分</span>" +
+             "<span class='pdo'>" + planAction(c) + "</span></li>";
+      });
+      h += "</ul>";
+      if (good.length) h += "<div class='pgood'>已掌握：" + good.map(function(c){ return c.name; }).join("、") + "</div>";
+      h += "</div>";
+    });
+    if (fullUnits.length) h += "<div class='punit pgood'>全對的單元：" + fullUnits.join("、") + "</div>";
+    card.appendChild(el("div", null, h + "</div>"));
+  });
+  var okBooks = Object.keys(books).filter(function(b){ return books[b].lost < 0.05; });
+  if (okBooks.length) card.appendChild(el("div", "note", okBooks.map(function(b){ return EXAM.tagBook[b]; }).join("、") + "這份卷沒有失分。"));
+  host.appendChild(card);
+}
+function planAction(c){
+  var a = "看第 " + c.lostQs.join("、") + " 題詳解", d = c.lostQs.filter(function(n){ return (EXAM.drills || {})[n]; });
+  if (d.length) a += "，再做第 " + d.join("、") + " 題的補強類題";
+  return a + "。";
+}
+
+function renderReport(res, input){
+  var host = document.getElementById("report");
+  host.innerHTML = ""; host.classList.remove("hide");
+
+  /* 總分 */
+  var c1 = el("div", "card");
+  c1.appendChild(el("h2", null, "你的成績"));
+  var sc = el("div", "score");
+  sc.innerHTML = "<b>" + res.total + "</b><span class='of'>／" + FULL + " 分　得分率 " + pct(res.total / FULL) + "　" + EXAM.short + "</span>";
+  c1.appendChild(sc);
+  if (res.grade !== null)
+    c1.appendChild(el("div", "box", "換算級分約 <b>" + res.grade + " 級分</b>　" + CONFIG.gradeNote + "。這份試卷沒有全國考生的數據，只能當練習參考。"));
+  else if (!EXAM.showGrade)
+    c1.appendChild(el("div", "note", "分冊卷只考一冊，不換算級分，看得分率和單元落差就好。"));
+  var parts = [];
+  [["單選題", S.single], ["多選題", S.multi], ["選填題", S.fill], ["混合題組", [S.mc].concat(S.open)]].forEach(function(s){
+    var g = 0, f = 0;
+    s[1].forEach(function(n){ g += res.per[n].point; f += POINTS[n]; });
+    g = Math.round(g * 100) / 100;
+    parts.push({ label: s[0], sub: "第 " + s[1][0] + "–" + s[1][s[1].length - 1] + " 題", rate: f ? g / f : 0, text: g + "／" + f });
+  });
+  var sb = el("div", "scorebox");
+  sb.innerHTML = donut(res.total, FULL) + hbars(parts);
+  c1.appendChild(sb);
+  c1.appendChild(el("div", "note", "計分比照大考中心規則：單選答錯 0 分，多選五個選項獨立判定，選填全對才給分。非選題為你自評的給分點加總。"));
+  host.appendChild(c1);
+
+  /* 每題作答一覽 */
+  var cq = el("div", "card");
+  cq.appendChild(el("h2", null, "每題作答一覽"));
+  cq.appendChild(el("div", "note", "一眼看出哪幾題失分。格子裡是該題得分／滿分。"));
+  var qgd = el("div"); qgd.innerHTML = qgrid(res); cq.appendChild(qgd);
+  host.appendChild(cq);
+
+  /* 單元得分率 */
+  var c2 = el("div", "card");
+  c2.appendChild(el("h2", null, "各單元得分率"));
+  c2.appendChild(el("div", "note", "依出題時的單元標籤計算。跨兩個單元的題目，兩邊都算入。"));
+  var list = Object.keys(res.units).map(function(t){
+    var u = res.units[t];
+    return { tag: t, name: TAG_NAME[t], got: u.got, full: u.full, rate: u.full ? u.got / u.full : 0, qs: u.qs };
+  });
+  list.sort(function(a, b){ return a.rate - b.rate || b.full - a.full; });
+  /* 全範圍卷：先比四冊 */
+  var books = {};
+  Object.keys(res.units).forEach(function(t){
+    var b = t.slice(0, 2); if (!books[b]) books[b] = { got: 0, full: 0 };
+    books[b].got += res.units[t].got; books[b].full += res.units[t].full;
+  });
+  var bk = Object.keys(books).sort();
+  if (bk.length > 1){
+    c2.appendChild(el("h3", "subh", "四冊比較"));
+    var bd = el("div");
+    bd.innerHTML = hbars(bk.map(function(b){ var x = books[b], r = x.full ? x.got / x.full : 0;
+      return { label: EXAM.tagBook[b] || b, rate: r, text: pct(r), tick: res.total / FULL }; }), "你的全卷得分率");
+    c2.appendChild(bd);
+    c2.appendChild(el("h3", "subh", "各單元"));
+  }
+  var ud = el("div");
+  ud.innerHTML = hbars(list.map(function(u){ return { label: u.name, sub: "第 " + u.qs.join("、") + " 題", rate: u.rate,
+    text: u.got + "／" + u.full, tick: res.total / FULL }; }), "你的全卷得分率");
+  c2.appendChild(ud);
+  var weak = list.filter(function(u){ return u.rate < 1; }).slice(0, 3);
+  if (weak.length && !EXAM.concepts)
+    c2.appendChild(el("div", "box", "最該先補：" + weak.map(function(u){ return "<b>" + u.name + "</b>（失 " + (u.full - u.got) + " 分）"; }).join("、") + "。"));
+  host.appendChild(c2);
+  renderPlan(res, input, host);
+
+  /* 難易層次 */
+  var c4 = el("div", "card");
+  c4.appendChild(el("h2", null, "難易層次表現"));
+  c4.appendChild(el("div", "note", "出題時設定的預期得分率是易 85%、中 55%、難 20%。"));
+  var dd4 = el("div");
+  dd4.innerHTML = hbars(["易", "中", "難"].map(function(d){ var dd = res.diffs[d], rate = dd.f ? dd.g / dd.f : 0;
+    return { label: d + "題", sub: dd.g + "／" + dd.f + " 分", rate: rate, text: pct(rate), tick: DIFF_TARGET[d] }; }), "出題設定的預期得分率");
+  c4.appendChild(dd4);
+  var ez = res.diffs["易"], hd = res.diffs["難"];
+  if (ez.f && ez.g / ez.f < 0.85)
+    c4.appendChild(el("div", "box warn", "易題得分率低於基準。先把這一層補滿比追難題划算：易題共 " + ez.f + " 分，難題共 " + hd.f + " 分。"));
+  host.appendChild(c4);
+
+  /* 多選策略 */
+  var m = multiReview(res), c5 = el("div", "card");
+  c5.appendChild(el("h2", null, "多選題策略檢討"));
+  var mgd = el("div"); mgd.innerHTML = multiGrid(res, input); c5.appendChild(mgd);
+  c5.appendChild(el("div", "note", "多選合計 <b>" + m.got + "／" + m.full + "</b> 分。"));
+  var stat = "你一共畫了 " + m.marked + " 個選項，其中 " + m.hit + " 個是正確答案" + (m.precision !== null ? "（畫對率 " + pct(m.precision) + "）" : "") +
+             "。多選共有 " + m.need + " 個正確選項，你畫到 " + m.hit + " 個（覆蓋率 " + pct(m.coverage) + "）。";
+  c5.appendChild(el("div", "note", stat));
+  multiAdvice(m).forEach(function(a){ c5.appendChild(el("div", "box", a)); });
+  fillAdvice(res).forEach(function(a){ c5.appendChild(el("div", "box", a)); });
+  host.appendChild(c5);
+
+  /* 錯題對照 */
+  renderWrong(res, host);
+
+  /* 跨回追蹤 */
+  recordAttempt(res);
+  var c9 = el("div", "card"); c9.id = "historyCard"; host.appendChild(c9);
+  renderHistory();
+
+  /* 列印 */
+  var c8 = el("div", "card noprint"), pb = el("button", "btn ghost", "存成 PDF（含筆跡照片）");
+  pb.type = "button"; pb.addEventListener("click", function(){ window.print(); });
+  c8.appendChild(pb);
+  c8.appendChild(el("div", "note", "筆跡照片不會存在網頁裡，關掉頁面就不見了。想留下來，請在關掉前存成 PDF。手機請用瀏覽器的分享或列印功能，選「存成 PDF」。"));
+  host.appendChild(c8);
+
+  renderCta();
+  document.getElementById("submitBox").classList.toggle("hide", !CONFIG.formAction);
+  window.__lastResult = { res: res, input: input, weak: weak };
+  renderMath(host);
+  host.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+var ERR_PICK = {};
+function renderWrong(res, host){
+  var wrong = ALL_Q.filter(function(n){ return res.per[n].point < POINTS[n]; });
+  var c = el("div", "card");
+  c.appendChild(el("h2", null, "錯題對照與錯誤類型"));
+  if (!wrong.length){
+    c.appendChild(el("div", "box", "這一回全對。可以直接進下一份卷。"));
+    host.appendChild(c); return;
+  }
+  c.appendChild(el("div", "note", "每一題失分的題目，左邊放你的計算過程照片，右邊是詳解。對照完後，替這題選一個最主要的錯誤原因。照片只在這台裝置上處理，不會上傳。"));
+  var sum = el("div", "box"); sum.id = "errSummary"; c.appendChild(sum);
+  wrong.forEach(function(n){
+    var sol = EXAM.solutions[n] || { ans: "", html: "" };
+    var w = el("div", "wq");
+    w.appendChild(el("div", "wqh", "第 " + n + " 題　得 " + res.per[n].point + "／" + POINTS[n] + " 分<span>" + tagLabel(n) + "｜" + DIFF[n] + "</span>"));
+    if (EXAM.traps[n]) w.appendChild(el("div", "trap", "出題提醒：" + EXAM.traps[n]));
+    var pair = el("div", "pair");
+    var left = el("div", "pane"), right = el("div", "pane");
+    left.innerHTML = "<h3>我的筆跡</h3>";
+    var imgs = el("div"); left.appendChild(imgs);
+    var fin = el("input", "photo-in noprint"); fin.type = "file"; fin.accept = "image/*"; fin.multiple = true;
+    fin.addEventListener("change", function(){ addPhotos(this.files, imgs); this.value = ""; });
+    left.appendChild(fin);
+    left.appendChild(el("div", "note noprint", "可以拍答題卷或計算紙，一題可放多張。"));
+    right.innerHTML = "<h3>詳解　答案 " + sol.ans + "</h3>" + sol.html;
+    pair.appendChild(left); pair.appendChild(right); w.appendChild(pair);
+    var dr = (EXAM.drills || {})[n];
+    if (dr && dr.length){
+      var dv = el("div", "drill");
+      dv.appendChild(el("h3", null, "補強類題（同考點、換數字，先自己算再看答案）"));
+      dr.forEach(function(d, k){
+        var q = el("div", "dq");
+        q.innerHTML = "<div class='dh'>類題 " + (k + 1) + "</div>" + d.q;
+        var ans = el("div", "dans");
+        ans.innerHTML = "<b>答案：" + d.ans + "</b>" + d.html;
+        var bt = el("button", "dbtn noprint", "看答案"); bt.type = "button";
+        bt.addEventListener("click", function(){
+          var on = ans.classList.toggle("show");
+          bt.textContent = on ? "收起答案" : "看答案";
+        });
+        q.appendChild(bt); q.appendChild(ans); dv.appendChild(q);
+      });
+      w.appendChild(dv);
+    }
+    w.appendChild(el("div", "note", "這題主要錯在："));
+    var et = el("div", "opts etype"), i;
+    for (i = 0; i < ERR_TYPES.length; i++){
+      var lab = el("label", "opt");
+      lab.innerHTML = "<input type='radio' name='e" + n + "' value='" + ERR_TYPES[i] + "'><span>" + ERR_TYPES[i] + "</span>";
+      et.appendChild(lab);
+    }
+    et.addEventListener("change", function(ev){ ERR_PICK[n] = ev.target.value; updateErrSummary(wrong); });
+    w.appendChild(et);
+    c.appendChild(w);
+  });
+  host.appendChild(c);
+  updateErrSummary(wrong);
+}
+
+function addPhotos(files, host){
+  Array.prototype.forEach.call(files, function(file){
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function(){
+      /* 縮到長邊 1400px 再顯示，列印 PDF 才不會太大；圖片只在本機處理 */
+      var s = Math.min(1, 1400 / Math.max(img.width, img.height));
+      var cv = document.createElement("canvas");
+      cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+      cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+      var out = new Image(); out.src = cv.toDataURL("image/jpeg", 0.85); out.alt = "我的筆跡";
+      host.appendChild(out);
+      URL.revokeObjectURL(url);
+    };
+    img.src = url;
+  });
+}
+
+function updateErrSummary(wrong){
+  var box = document.getElementById("errSummary"), cnt = {}, picked = 0;
+  ERR_TYPES.forEach(function(t){ cnt[t] = 0; });
+  wrong.forEach(function(n){ if (ERR_PICK[n]){ cnt[ERR_PICK[n]]++; picked++; } });
+  if (!picked){
+    box.innerHTML = "共 " + wrong.length + " 題失分。每題選好錯誤類型後，這裡會整理出你最常犯的錯，並記進跨回追蹤。";
+    return;
+  }
+  var mx = Math.max.apply(null, ERR_TYPES.map(function(t){ return cnt[t]; }));
+  var tops = ERR_TYPES.filter(function(t){ return cnt[t] === mx; });
+  box.innerHTML = hbars(ERR_TYPES.filter(function(t){ return cnt[t]; }).map(function(t){
+      return { label: t, rate: cnt[t] / picked, text: cnt[t] + " 題" }; }), null, true) +
+    "已標記 " + picked + "／" + wrong.length + " 題：" +
+    ERR_TYPES.filter(function(t){ return cnt[t]; }).map(function(t){ return t + " " + cnt[t] + " 題"; }).join("、") + "。" +
+    tops.map(function(t){ return "<br><b>" + (tops.length > 1 ? "並列最多" : "最多的是") + "「" + t + "」</b>　" + ERR_ADVICE[t]; }).join("");
+  recordErrors(cnt);
+  renderHistory();
+}
+
+function renderHistory(){
+  var c = document.getElementById("historyCard");
+  if (!c) return;
+  var h = loadHistory();
+  c.innerHTML = "<h2>跨回追蹤</h2>";
+  if (!STORAGE_OK || !h.length){
+    c.appendChild(el("div", "pending", "這個瀏覽器沒有讓本頁儲存紀錄（可能是無痕模式或檔案預覽），這次的成績不會記進跨回追蹤。用一般瀏覽器開正式網址就會記錄。"));
+    return;
+  }
+  c.appendChild(el("div", "note", "你在這台裝置寫過的每一份卷都記在這裡（只存在你的瀏覽器）。分冊卷各考一冊，全範圍卷會更新所有單元。"));
+  if (h.length > 1){ var tr = el("div"); tr.innerHTML = trendSvg(h); c.appendChild(tr); }
+  var rows = "<tr><th>日期</th><th>卷別</th><th class='n'>得分</th><th class='n'>得分率</th></tr>";
+  h.forEach(function(r){
+    rows += "<tr><td>" + r.date + "</td><td>" + r.title + (r.id === CURRENT_ID ? "（本次）" : "") + "</td><td class='n'>" + r.got + "／" + r.full + "</td><td class='n'>" + pct(r.got / r.full) + "</td></tr>";
+  });
+  c.appendChild(el("table", "kv", rows));
+  /* 單元：最近一次與前一次 */
+  var seen = {};
+  h.forEach(function(r){
+    Object.keys(r.units).forEach(function(t){
+      var u = r.units[t];
+      if (!seen[t]) seen[t] = [];
+      seen[t].push(u[1] ? u[0] / u[1] : 0);
+    });
+  });
+  var tags = Object.keys(seen).sort();
+  if (tags.length){
+    var rows2 = "<tr><th>單元</th><th class='n'>前一次</th><th class='n'>最近一次</th></tr>";
+    tags.forEach(function(t){
+      var a = seen[t], last = a[a.length - 1], prev = a.length > 1 ? a[a.length - 2] : null;
+      var arrow = prev === null ? "" : (last > prev + 0.001 ? " ▲" : (last < prev - 0.001 ? " ▼" : ""));
+      rows2 += "<tr><td>" + (EXAM.tagBook[t.slice(0, 2)] || "") + "　" + TAG_NAME[t] + "</td><td class='n'>" + (prev === null ? "—" : pct(prev)) +
+               "</td><td class='n'><span class='" + chipClass(last) + "'>" + pct(last) + arrow + "</span></td></tr>";
+    });
+    c.appendChild(el("table", "kv", rows2));
+  }
+  /* 錯誤類型累計 */
+  var tot = {}, any = 0;
+  ERR_TYPES.forEach(function(t){ tot[t] = 0; });
+  h.forEach(function(r){ Object.keys(r.errs || {}).forEach(function(t){ tot[t] = (tot[t] || 0) + r.errs[t]; any += r.errs[t]; }); });
+  if (any){
+    var mx = Math.max.apply(null, ERR_TYPES.map(function(t){ return tot[t]; }));
+    var tops = ERR_TYPES.filter(function(t){ return tot[t] === mx; });
+    c.appendChild(el("div", "box", "累計錯誤類型：" + ERR_TYPES.filter(function(t){ return tot[t]; }).map(function(t){ return t + " " + tot[t]; }).join("、") +
+      "。到目前為止最常見的是<b>「" + tops.join("」「") + "」</b>" + (tops.length > 1 ? "（並列）" : "") + "。"));
+  }
+  var clr = el("button", "btn ghost small noprint", "清除這台裝置的紀錄"); clr.type = "button";
+  clr.addEventListener("click", function(){
+    if (confirm("確定要清除所有作答紀錄嗎？清除後無法復原。")){ saveHistory([]); CURRENT_ID = null; renderHistory(); }
+  });
+  c.appendChild(clr);
+}
+
+function renderCta(){
+  var box = document.getElementById("ctaBox"), links = [];
+  if (CONFIG.cta.reviewUrl) links.push("<a href='" + CONFIG.cta.reviewUrl + "'>看考前複習建議</a>");
+  if (CONFIG.cta.handbookUrl) links.push("<a href='" + CONFIG.cta.handbookUrl + "'>了解作答策略手冊</a>");
+  if (CONFIG.cta.consultUrl) links.push("<a href='" + CONFIG.cta.consultUrl + "'>預約一對一諮詢</a>");
+  box.innerHTML = "<h2>接下來</h2><div class='note'>這份報告看得出單元落差和錯誤類型。想把弱點拆得更細，可以參考下面的資源。</div>" +
+    (links.length ? "<div>" + links.join("　·　") + "</div>" : "<div class='pending'>導流連結待補：設定區 cta 的三個網址還沒填。</div>");
+  box.classList.remove("hide");
+}
+
+function sendBack(){
+  var msg = document.getElementById("sendMsg");
+  if (!CONFIG.formAction){ msg.textContent = "表單設定未完成，暫時無法回填。"; msg.classList.remove("hide"); return; }
+  var r = window.__lastResult; if (!r) return;
+  var fd = new FormData(), e = CONFIG.formEntry;
+  var put = function(k, v){ if (e[k]) fd.append(e[k], v); };
+  put("name", document.getElementById("sName").value);
+  put("contact", document.getElementById("sContact").value);
+  put("grade", document.getElementById("sGrade").value);
+  put("total", EXAM.id + " " + r.res.total + "/" + FULL);
+  put("raw", JSON.stringify(r.input));
+  put("units", r.weak.map(function(u){ return u.tag; }).join(","));
+  put("errors", JSON.stringify(ERR_PICK));
+  fetch(CONFIG.formAction, { method: "POST", mode: "no-cors", body: fd })
+    .then(function(){ msg.textContent = "已收到你的回填，謝謝。"; msg.style.color = "var(--ok)"; msg.classList.remove("hide"); })
+    .catch(function(){ msg.textContent = "回填沒有成功，可以稍後再試，或直接在 LINE 上把分數告訴我們。"; msg.classList.remove("hide"); });
+}
+
+/* ============================================================
+   自我測試：在主控台執行 __selfTest()
+   依本卷答案自動組出 8 種作答情境，對照逐項算出的預期分數
+   ============================================================ */
+function __selfTest(){
+  var cp = function(o){ return JSON.parse(JSON.stringify(o)); };
+  var full = { single: cp(KEY.single), multi: cp(KEY.multi), fill: cp(KEY.fill), mc: KEY.mc, rubric: {} };
+  S.open.forEach(function(n){ full.rubric[n] = RUBRIC[n].map(function(x){ return x[1]; }); });
+  var empty = { single: {}, multi: {}, fill: {}, mc: null, rubric: {} };
+  var P = function(arr){ return arr.reduce(function(a, n){ return a + POINTS[n]; }, 0); };
+  var openPts = P(S.open), cases = [];
+  cases.push(["全對", cp(full), FULL]);
+  cases.push(["全空白", cp(empty), 0]);
+  var c = cp(full); S.single.forEach(function(n){ c.single[n] = KEY.single[n] % 5 + 1; }); c.mc = KEY.mc % 5 + 1;
+  cases.push(["單選與題組單選全錯", c, FULL - P(S.single) - POINTS[S.mc]]);
+  c = cp(full); var lose = 0;
+  S.multi.forEach(function(n){ if (KEY.multi[n].length > 1){ c.multi[n] = KEY.multi[n].slice(1); lose += 2 * POINTS[n] / 5; } });
+  cases.push(["多選各少畫一個", c, FULL - lose]);
+  c = cp(full); S.multi.forEach(function(n){ c.multi[n] = []; });
+  cases.push(["多選整題空白", c, FULL - P(S.multi)]);
+  c = cp(full); S.multi.forEach(function(n){
+    var wrongs = [1, 2, 3, 4, 5].filter(function(o){ return KEY.multi[n].indexOf(o) < 0; });
+    c.multi[n] = KEY.multi[n].slice(1).concat(wrongs.slice(0, 2)); });
+  cases.push(["多選各錯三個選項", c, FULL - P(S.multi)]);
+  c = cp(full); S.fill.forEach(function(n){ var a = c.fill[n]; a[a.length - 1] = a[a.length - 1] === "9" ? "8" : "9"; });
+  cases.push(["選填各錯最後一格", c, FULL - P(S.fill)]);
+  c = cp(full); S.fill.forEach(function(n){ c.fill[n] = c.fill[n].map(function(v){ return v === "-" ? "−" : v; }); }); c.rubric = {};
+  cases.push(["負號用全形、非選零分", c, FULL - openPts]);
+  var pass = 0, out = [];
+  cases.forEach(function(k){
+    var got = scoreAll(k[1]).total, ok = Math.abs(got - k[2]) < 1e-9;
+    if (ok) pass++;
+    out.push((ok ? "OK  " : "FAIL") + "　" + k[0] + "　程式 " + got + "／預期 " + k[2]);
+  });
+  out.push(EXAM.short + " 通過 " + pass + "／" + cases.length);
+  console.log(out.join("\n"));
+  return { pass: pass, total: cases.length, lines: out };
+}
+window.__selfTest = __selfTest;
+
+/* 啟動 */
+buildForm();
+document.getElementById("exam").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var input = readForm(), answered = 0;
+  S.single.forEach(function(n){ if (input.single[n]) answered++; });
+  S.multi.forEach(function(n){ if ((input.multi[n] || []).length) answered++; });
+  S.fill.forEach(function(n){ if ((input.fill[n] || []).join("").trim() !== "") answered++; });
+  if (input.mc) answered++;
+  S.open.forEach(function(n){ if ((input.rubric[n] || []).length) answered++; });
+  var err = document.getElementById("formErr");
+  if (!answered){ err.textContent = "還沒有任何作答，至少填一題再看報告。"; err.classList.remove("hide"); return; }
+  err.classList.add("hide");
+  renderReport(scoreAll(input), input);
+});
+document.getElementById("btnSend").addEventListener("click", sendBack);
+</script>
+</body>
+</html>

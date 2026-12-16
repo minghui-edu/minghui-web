@@ -61,8 +61,8 @@ const LINE_ITEMS: LineItem[] = [
 const WEB_ITEMS: WebItem[] = [
   {
     tag: '數學A',
-    title: '數學A 免費聯合模擬考',
-    desc: '題型配分比照學測的仿真卷，寫完寄回拿 PR、參考級分和補強方向報告。',
+    title: '數學A 免費模擬考 4 份',
+    desc: '全範圍第 1、2 回加第一、二冊分冊卷，寫完輸入答案就拿到得分率和補強方向報告。',
     href: '/mock-exam',
   },
   {
