@@ -40,7 +40,7 @@ const PAID: Paper[] = [
 /** 付費全套：url 為 null 時不顯示購買按鈕，改成 LINE */
 const FULL_SET = {
   price: 799,
-  url: null as string | null,
+  url: 'https://p.ecpay.com.tw/5E8895E' as string | null,
   delivery: '付款後到官方 LINE 輸入「已付款」，一天內寄出全套的雲端資料夾連結',
 };
 
