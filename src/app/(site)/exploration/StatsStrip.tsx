@@ -8,7 +8,7 @@ export type Stat = {
   value: string;
   unit: string;
   label: string;
-  /** 有名單的格子：滑鼠經過（手機點一下）展開學校名單 */
+  /** 有名單的格子：點「看名單」展開學校名單 */
   list?: { key: string; title: string; names: string[] };
 };
 
@@ -22,7 +22,7 @@ export default function StatsStrip({ stats }: { stats: Stat[] }) {
   };
 
   return (
-    <div onMouseLeave={() => setActive(null)}>
+    <div>
       <div
         className="mt-16 pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px"
         style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
@@ -40,27 +40,21 @@ export default function StatsStrip({ stats }: { stats: Stat[] }) {
               <div className="text-xs sm:text-sm tracking-wide" style={{ color: 'rgba(255,255,255,0.6)' }}>
                 {label}
                 {list && (
-                  <span className="ml-1 underline underline-offset-4 whitespace-nowrap" style={{ color: 'var(--accent-light)' }}>
-                    看名單
-                  </span>
+                  <button
+                    type="button"
+                    onClick={() => (active === list.key ? setActive(null) : open(list.key))}
+                    aria-expanded={active === list.key}
+                    className="ml-1 underline underline-offset-4 whitespace-nowrap cursor-pointer"
+                    style={{ color: 'var(--accent-light)' }}
+                  >
+                    {active === list.key ? '收起名單' : '看名單'}
+                  </button>
                 )}
               </div>
             </>
           );
-          return list ? (
-            <button
-              key={label}
-              type="button"
-              onMouseEnter={() => open(list.key)}
-              onFocus={() => open(list.key)}
-              onClick={() => (active === list.key ? setActive(null) : open(list.key))}
-              aria-expanded={active === list.key}
-              className="py-6 pr-4 sm:pr-8 text-left cursor-pointer"
-            >
-              {inner}
-            </button>
-          ) : (
-            <div key={label} className="py-6 pr-4 sm:pr-8" onMouseEnter={() => setActive(null)}>
+          return (
+            <div key={label} className="py-6 pr-4 sm:pr-8">
               {inner}
             </div>
           );
