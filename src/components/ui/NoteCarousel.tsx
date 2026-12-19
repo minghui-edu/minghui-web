@@ -97,6 +97,18 @@ export default function NoteCarousel({ images, endCard }: Props) {
     }, 200);
   }, []);
 
+  // 頁面其他地方（封面圖）可以叫出預覽：window.dispatchEvent(new CustomEvent('note-preview', { detail: { index: 0, zoom: true } }))
+  useEffect(() => {
+    const onOpen = (e: Event) => {
+      const { index = 0, zoom = false } = (e as CustomEvent<{ index?: number; zoom?: boolean }>).detail ?? {};
+      const i = Math.min(Math.max(index, 0), images.length - 1);
+      setCurrent(i);
+      if (zoom) openLightbox(i);
+    };
+    window.addEventListener('note-preview', onOpen);
+    return () => window.removeEventListener('note-preview', onOpen);
+  }, [images.length, openLightbox]);
+
   useEffect(() => {
     if (lightbox === null) return;
     document.body.style.overflow = 'hidden';
@@ -145,12 +157,15 @@ export default function NoteCarousel({ images, endCard }: Props) {
             >
               {endCard.button}
             </a>
-            <div
-              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 pointer-events-none"
+            <button
+              type="button"
+              onClick={next}
+              aria-label="回到第 1 張"
+              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1"
               style={{ background: 'rgba(255,255,255,0.12)', color: '#fff' }}
             >
               {total} / {total}
-            </div>
+            </button>
           </div>
         ) : (
         <button
@@ -186,12 +201,14 @@ export default function NoteCarousel({ images, endCard }: Props) {
             點擊放大
           </div>
           {images.length > 1 && (
-            <div
-              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 pointer-events-none"
+            <span
+              aria-hidden="true"
+              onClick={(e) => { e.stopPropagation(); next(); }}
+              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 cursor-pointer"
               style={{ background: 'rgba(0,0,0,0.48)', color: '#fff' }}
             >
-              {current + 1} / {total}
-            </div>
+              {current + 1} / {total} ›
+            </span>
           )}
         </button>
         )}
@@ -324,12 +341,15 @@ export default function NoteCarousel({ images, endCard }: Props) {
 
           {/* Counter */}
           {images.length > 1 && (
-            <p
+            <button
+              type="button"
+              onClick={(e) => { e.stopPropagation(); nextLb(); }}
+              aria-label="下一張"
               className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium px-3 py-1"
               style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)' }}
             >
-              {lightbox + 1} / {images.length}
-            </p>
+              {lightbox + 1} / {images.length} ›
+            </button>
           )}
 
           {/* Close — 48px target */}

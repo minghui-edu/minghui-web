@@ -5,6 +5,7 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, ShoppingCart, BookOpen, List, Package, Users, Star, UserRound } from 'lucide-react';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
+import { CoverZoom, TocList } from './NoteClickables';
 import NoteCarousel, { type CarouselEndCard } from '@/components/ui/NoteCarousel';
 import PaymentHelp from '@/components/ui/PaymentHelp';
 import { JsonLd } from '@/components/JsonLd';
@@ -47,6 +48,7 @@ type SanityNote = {
   excerpt?: { _key: string; title?: string; body?: string }[];
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   previewImages?: any[];
+  category?: string;
 };
 
 /* ─── Static params ─────────────────────────── */
@@ -92,7 +94,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
     `*[_type == "note" && slug.current == $slug][0]{
       _id, title, slug, cover, subject, tagline, trialKeyword, trialPages, level, author, pages,
       price, description, targetAudience, features, aboutAuthor,
-      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, excerpt, previewImages
+      contents, includes, tags, purchaseUrl, paperUrl, paperPrice, paperNote, shopeeUrl, shopeeSold, shopeeRating, excerpt, previewImages, category
     }`,
     { slug: id }
   );
@@ -134,6 +136,18 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
           itemName: note.title,
         }
       : undefined;
+
+  /* 標籤連到商城的分類區 */
+  const catHref = note.category ? `/notes#cat-${note.category}` : '/notes';
+  /* 目錄、摘錄結尾用的試讀（沒有試讀就導購買） */
+  const moreCta = trialHref
+    ? { href: trialHref, label: trialLabel, event: 'note_trial_click' as const, itemName: id, lineKeyword: note.trialKeyword }
+    : note.purchaseUrl
+      ? { href: note.purchaseUrl, label: `購買 ${priceLabel}`, event: 'note_purchase_click' as const, itemName: note.title }
+      : null;
+  const tocHint = trialHref
+    ? `這章在完整版，先${trialLabel}看看寫法`
+    : '這章在完整版';
 
   /* Whether new structured description fields are filled */
   const hasNewDesc = !!(note.targetAudience || note.features || note.aboutAuthor);
@@ -187,7 +201,16 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 className="relative shrink-0 overflow-hidden w-28 h-28 md:w-56 md:h-56"
                 style={{ border: '2px solid rgba(232,144,39,0.4)' }}
               >
-                {note.cover ? (
+                {note.cover && carouselImages.length > 0 ? (
+                  <CoverZoom itemName={note.title}>
+                    <Image
+                      src={urlFor(note.cover).width(480).height(480).fit('crop').url()}
+                      alt={note.title}
+                      fill
+                      className="object-cover"
+                    />
+                  </CoverZoom>
+                ) : note.cover ? (
                   <Image
                     src={urlFor(note.cover).width(480).height(480).fit('crop').url()}
                     alt={note.title}
@@ -206,20 +229,28 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
               <div className="min-w-0">
                 <div className="flex flex-wrap gap-2 mb-3">
                   {note.subject && (
-                    <span
-                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1"
+                    <Link
+                      href={catHref}
+                      data-track="filter_click"
+                      data-filter-value={note.subject}
+                      data-cta-location="note_tag"
+                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1 hover:brightness-125"
                       style={{ background: 'rgba(232,144,39,0.15)', color: 'var(--accent-light)', border: '1px solid rgba(232,144,39,0.3)' }}
                     >
                       {note.subject}
-                    </span>
+                    </Link>
                   )}
                   {note.level && (
-                    <span
-                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1"
+                    <Link
+                      href={catHref}
+                      data-track="filter_click"
+                      data-filter-value={note.level}
+                      data-cta-location="note_tag"
+                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1 hover:brightness-125"
                       style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.12)' }}
                     >
                       {note.level}
-                    </span>
+                    </Link>
                   )}
                 </div>
                 <h1
@@ -239,13 +270,17 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 {note.tags && note.tags.length > 0 && (
                   <div className="flex flex-wrap gap-1.5">
                     {note.tags.map((tag) => (
-                      <span
+                      <Link
                         key={tag}
-                        className="text-[10px] px-2 py-0.5 font-medium"
+                        href={catHref}
+                        data-track="filter_click"
+                        data-filter-value={tag}
+                        data-cta-location="note_tag"
+                        className="text-[10px] px-2 py-0.5 font-medium hover:brightness-150"
                         style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.1)' }}
                       >
                         {tag}
-                      </span>
+                      </Link>
                     ))}
                   </div>
                 )}
@@ -477,6 +512,24 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                     );
                   })}
                 </div>
+                {moreCta && (
+                  <div className="mt-8 flex flex-wrap items-center gap-3">
+                    <span className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>想看更多？</span>
+                    <a
+                      href={moreCta.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-track={moreCta.event}
+                      data-cta-location="excerpt_end"
+                      data-item-name={moreCta.itemName}
+                      {...(moreCta.lineKeyword ? { 'data-line-keyword': moreCta.lineKeyword } : {})}
+                      className="inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white"
+                      style={{ background: moreCta.event === 'note_trial_click' ? '#06C755' : 'var(--accent)' }}
+                    >
+                      {moreCta.label}
+                    </a>
+                  </div>
+                )}
               </div>
             )}
 
@@ -492,16 +545,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   </div>
                   <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>內容目錄</h2>
                 </div>
-                <ol className="space-y-2">
-                  {note.contents.map((item, idx) => (
-                    <li key={idx} className="flex items-start gap-3 text-sm" style={{ color: 'var(--muted)' }}>
-                      <span className="shrink-0 font-bold text-xs mt-0.5 w-5 text-right" style={{ color: '#0F5132', opacity: 0.7 }}>
-                        {String(idx + 1).padStart(2, '0')}
-                      </span>
-                      {item}
-                    </li>
-                  ))}
-                </ol>
+                <TocList items={note.contents} cta={moreCta} hint={tocHint} />
               </div>
             )}
 
@@ -521,7 +565,23 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   {note.includes.map((item) => (
                     <li key={item} className="flex items-center gap-3 text-sm" style={{ color: 'var(--muted)' }}>
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#1E56A0' }} aria-hidden="true" />
-                      {item}
+                      {trialHref && item.includes('試讀') ? (
+                        <a
+                          href={trialHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          data-track="note_trial_click"
+                          data-cta-location="includes"
+                          data-item-name={id}
+                          data-line-keyword={note.trialKeyword}
+                          className="underline underline-offset-4 font-semibold"
+                          style={{ color: '#06A54A' }}
+                        >
+                          {item}
+                        </a>
+                      ) : (
+                        item
+                      )}
                     </li>
                   ))}
                 </ul>
