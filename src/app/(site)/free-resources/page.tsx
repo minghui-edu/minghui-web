@@ -58,6 +58,36 @@ const LINE_ITEMS: LineItem[] = [
   },
 ];
 
+type PdfItem = { title: string; desc: string; href: string; tag: string; keyword: string; service: string };
+
+/** 學測後升學服務的免費鉤子（Drive 公開檢視），一對一協助走 LINE 關鍵字 */
+const AFTER_GSAT_ITEMS: PdfItem[] = [
+  {
+    tag: '個人申請',
+    title: '個申 6 個志願選填檢查表',
+    desc: '6 個志願逐項檢查採計科目、檢定、篩選倍率、二階日期與審查資料，附 116 申請入學重要日期。',
+    href: 'https://drive.google.com/file/d/1S7y6IhdYMd4LQk6wiLWi0vIQXoGxwsE0/view',
+    keyword: '選系諮詢',
+    service: '選系諮詢',
+  },
+  {
+    tag: '備審資料',
+    title: '備審自評檢核表',
+    desc: '照審查資料五大類逐項勾，附每一類的弱例子和好例子對照。',
+    href: 'https://drive.google.com/file/d/1X_CPDqw4dhTjzXgQQQsvLJ1UtSy78f9I/view',
+    keyword: '備審',
+    service: '備審健檢',
+  },
+  {
+    tag: '二階面試',
+    title: '二階面試十類必準備題',
+    desc: '從 860 個校系的面試題整理出十類題型，依出現比例排序，每類附一題例題。',
+    href: 'https://drive.google.com/file/d/1zmNp3_zDUenBtnqt8xWxHKwSCcpOlQWG/view',
+    keyword: '面試',
+    service: '面試練習',
+  },
+];
+
 const WEB_ITEMS: WebItem[] = [
   {
     tag: '數學A',
@@ -161,6 +191,46 @@ export default function FreeResourcesPage() {
       </section>
 
       <section style={{ background: 'var(--surface)' }}>
+        <div className={`${inner} py-12`}>
+          <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>學測後升學準備（免費下載）</h2>
+          <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>
+            成績公布後就用得到，點按鈕直接開 PDF。想要一對一協助，可以在 LINE 傳關鍵字登記候補。
+          </p>
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {AFTER_GSAT_ITEMS.map((it) => (
+              <li key={it.href} className="flex flex-col rounded-2xl bg-white p-6 border" style={{ borderColor: 'var(--border)' }}>
+                <span className="text-xs font-semibold mb-1" style={{ color: 'var(--accent)' }}>{it.tag}</span>
+                <span className="font-bold text-lg mb-2" style={{ color: 'var(--navy)' }}>{it.title}</span>
+                <span className="text-sm leading-relaxed mb-4 flex-1" style={{ color: 'var(--muted)' }}>{it.desc}</span>
+                <div className="flex items-center gap-3 flex-wrap">
+                  <TrackedLink
+                    href={it.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ga={{ event: 'free_resource_click', location: 'free_resources', name: it.title }}
+                    className="px-4 py-2 text-sm font-semibold text-white"
+                    style={{ background: 'var(--navy)' }}
+                  >
+                    免費下載 PDF
+                  </TrackedLink>
+                  <TrackedLink
+                    href={lineMsg(it.keyword)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    ga={{ event: 'line_click', location: 'free_resources', name: it.keyword }}
+                    className="text-sm font-semibold underline underline-offset-4"
+                    style={{ color: '#06A94D' }}
+                  >
+                    {it.service}：LINE 傳「{it.keyword}」
+                  </TrackedLink>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section style={{ background: 'var(--cream)' }}>
         <div className={`${inner} py-12`}>
           <h2 className="font-display font-bold text-2xl mb-6" style={{ color: 'var(--navy)' }}>直接在官網使用</h2>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
