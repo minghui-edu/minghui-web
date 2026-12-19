@@ -3,18 +3,20 @@
 import { useState } from 'react';
 import { CountUp } from '@/components/ui/CountUp';
 import { track } from '@/lib/analytics';
+import type { SchoolGroup } from '@/lib/delcSchools';
 
 export type Stat = {
   value: string;
   unit: string;
   label: string;
   /** 有名單的格子：點「看名單」展開學校名單 */
-  list?: { key: string; title: string; names: string[] };
+  list?: { key: string; title: string; groups: SchoolGroup[] };
 };
 
 export default function StatsStrip({ stats }: { stats: Stat[] }) {
   const [active, setActive] = useState<string | null>(null);
   const current = stats.find((s) => s.list?.key === active)?.list;
+  const total = current?.groups.reduce((n, g) => n + g.counties.reduce((m, c) => m + c.names.length, 0), 0) ?? 0;
 
   const open = (key: string) => {
     if (active !== key) track('stat_list_open', { cta_location: 'exploration_stats', item_name: key });
@@ -68,7 +70,7 @@ export default function StatsStrip({ stats }: { stats: Stat[] }) {
         >
           <div className="flex items-baseline justify-between gap-4 mb-3">
             <p className="text-sm font-semibold" style={{ color: 'var(--accent-light)' }}>
-              {current.title}（{current.names.length} 所）
+              {current.title}（{total} 所）
             </p>
             <button
               type="button"
@@ -79,12 +81,35 @@ export default function StatsStrip({ stats }: { stats: Stat[] }) {
               收起
             </button>
           </div>
-          <p
-            className="text-xs sm:text-[13px] leading-loose max-h-56 overflow-y-auto"
-            style={{ color: 'rgba(255,255,255,0.75)' }}
+          <div
+            className={
+              total > 30
+                ? 'max-h-72 overflow-y-auto pr-1 space-y-4'
+                : 'grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4'
+            }
           >
-            {current.names.join('・')}
-          </p>
+            {current.groups.map((g) => {
+              const n = g.counties.reduce((m, c) => m + c.names.length, 0);
+              return (
+                <div key={g.region}>
+                  <p className="text-[13px] font-semibold mb-1.5" style={{ color: '#FFFFFF' }}>
+                    {g.region}
+                    <span className="ml-1.5 font-normal" style={{ color: 'rgba(255,255,255,0.5)' }}>{n} 所</span>
+                  </p>
+                  <div className="space-y-1">
+                    {g.counties.map((c) => (
+                      <p key={c.county || g.region} className="text-xs sm:text-[13px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.75)' }}>
+                        {c.county && (
+                          <span className="mr-2" style={{ color: 'var(--accent-light)' }}>{c.county}</span>
+                        )}
+                        {c.names.join('・')}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       )}
     </div>

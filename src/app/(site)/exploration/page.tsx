@@ -48,8 +48,8 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
 const stats: Stat[] = [
   { value: '12',     unit: '年', label: '補教教育經驗' },
   { value: '10,000', unit: '+', label: '活動受益學生' },
-  { value: '194',    unit: '+', label: '報名者來源學校', list: { key: 'source_schools', title: '歷屆報名者來源學校', names: DELC_SOURCE_SCHOOLS } },
-  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', names: DELC_PUBLISHED_SCHOOLS } },
+  { value: '194',    unit: '+', label: '報名者來源學校', list: { key: 'source_schools', title: '歷屆報名者來源學校', groups: DELC_SOURCE_SCHOOLS } },
+  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', groups: DELC_PUBLISHED_SCHOOLS } },
   { value: '93',     unit: '%', label: '學員釐清科系選擇' },
 ];
 
