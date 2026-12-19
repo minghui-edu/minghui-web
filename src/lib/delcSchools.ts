@@ -349,6 +349,12 @@ export const DELC_PUBLISHED_SCHOOLS: SchoolGroup[] = [
         ]
       },
       {
+        "county": "新北市",
+        "names": [
+          "新店高中"
+        ]
+      },
+      {
         "county": "基隆市",
         "names": [
           "基隆高中"
@@ -357,7 +363,21 @@ export const DELC_PUBLISHED_SCHOOLS: SchoolGroup[] = [
       {
         "county": "桃園市",
         "names": [
-          "平鎮高中"
+          "平鎮高中",
+          "中央大學附屬中壢高中"
+        ]
+      },
+      {
+        "county": "新竹市",
+        "names": [
+          "新竹女中",
+          "新竹科學園區實驗高中"
+        ]
+      },
+      {
+        "county": "新竹縣",
+        "names": [
+          "六家高中"
         ]
       }
     ]

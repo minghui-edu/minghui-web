@@ -49,7 +49,7 @@ const stats: Stat[] = [
   { value: '12',     unit: '年', label: '補教教育經驗' },
   { value: '10,000', unit: '+', label: '活動受益學生' },
   { value: '194',    unit: '+', label: '報名者來源學校', list: { key: 'source_schools', title: '歷屆報名者來源學校', groups: DELC_SOURCE_SCHOOLS } },
-  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', groups: DELC_PUBLISHED_SCHOOLS } },
+  { value: '19',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', groups: DELC_PUBLISHED_SCHOOLS } },
   { value: '93',     unit: '%', label: '學員釐清科系選擇' },
 ];
 
@@ -202,7 +202,7 @@ export default async function ExplorationPage() {
           <FadeIn delay={0.35}>
             <StatsStrip stats={stats} />
             <p className="mt-2 text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              來源學校依第三至第十屆報名表填答計算，校網刊載指學校官網曾公告或轉知營隊資訊，統計至 2026 年 12 月，均不代表學校合作或背書。
+              來源學校依第三至第十屆報名表填答計算，校網刊載依學校官網公告或學校回信確認，統計至 2026 年 12 月，均不代表學校合作或背書。
             </p>
           </FadeIn>
         </div>
