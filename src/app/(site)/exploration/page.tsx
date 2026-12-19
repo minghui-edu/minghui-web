@@ -46,9 +46,10 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
 
 const stats = [
   { value: '12',     unit: '年', label: '補教教育經驗' },
-  { value: '20',     unit: '+', label: '營隊舉辦梯次' },
   { value: '10,000', unit: '+', label: '活動受益學生' },
-  { value: '93',    unit: '%', label: '學員釐清科系選擇' },
+  { value: '194',    unit: '+', label: '報名者來源學校' },
+  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊' },
+  { value: '93',     unit: '%', label: '學員釐清科系選擇' },
 ];
 
 const modes = [
@@ -198,7 +199,7 @@ export default async function ExplorationPage() {
           </FadeIn>
           {/* Stats strip */}
           <FadeIn delay={0.35}>
-            <div className="mt-16 pt-8 grid grid-cols-2 sm:grid-cols-4 gap-px" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="mt-16 pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
               {stats.map(({ value, unit, label }) => (
                 <div key={label} className="py-6 pr-4 sm:pr-8">
                   <div className="font-display font-bold leading-none mb-1" style={{ color: '#FFFFFF', fontSize: '2.25rem' }}>
@@ -208,6 +209,9 @@ export default async function ExplorationPage() {
                 </div>
               ))}
             </div>
+            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              來源學校依第三至第十屆報名表填答計算，校網刊載指學校官網曾公告或轉知營隊資訊，統計至 2026 年 12 月，均不代表學校合作或背書。
+            </p>
           </FadeIn>
         </div>
       </section>
