@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useState } from 'react';
+import { POPULAR_ORDER, POPULAR_TOP, popularRank } from '@/lib/tools/popular';
 
 export type ToolCard = { slug: string; title: string; short: string; chapter: string; track: string; subject: string; book: string };
 
@@ -59,9 +60,30 @@ export function ToolsGrid({ tools }: { tools: ToolCard[] }) {
     return SUBJECTS.indexOf(s as (typeof SUBJECTS)[number]) * 10 + Math.max(0, (BOOKS[s] ?? []).indexOf(b));
   };
   const groups = Array.from(new Set(shown.map(groupKey))).sort((a, b) => order(a) - order(b));
+  const popular = POPULAR_ORDER.map((s) => tools.find((t) => t.slug === s)).filter((t): t is ToolCard => !!t).slice(0, POPULAR_TOP);
 
   return (
     <>
+      {popular.length > 0 && (
+        <section data-section="popular_tools" aria-labelledby="popular-tools-heading">
+          <h2 id="popular-tools-heading" className="font-display font-bold text-2xl mb-1" style={{ color: 'var(--navy)' }}>熱門互動圖解</h2>
+          <p className="text-sm mb-4" style={{ color: 'var(--muted)' }}>大家玩最久的 {popular.length} 支，每月更新</p>
+          <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {popular.map((t, i) => (
+              <li key={t.slug}>
+                <Link href={`/tools/${t.slug}`} data-item-name={t.slug} className="flex h-full gap-4 rounded-2xl bg-white p-5 border-2 hover:shadow-md transition-shadow" style={{ borderColor: 'var(--accent)' }}>
+                  <span className="font-display font-bold text-3xl leading-none" style={{ color: 'var(--accent)' }} aria-hidden="true">{i + 1}</span>
+                  <span className="flex flex-col">
+                    <span className="text-xs font-semibold mb-1" style={{ color: 'var(--muted)' }}>{t.subject}・{t.book}・{t.chapter}</span>
+                    <span className="font-bold text-lg mb-2" style={{ color: 'var(--navy)' }}>{t.title}</span>
+                    <span className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{t.short}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
       <div className={`flex flex-wrap gap-2 ${BOOKS[subject] ? 'mb-4' : 'mb-2'}`} role="group" aria-label="依科目篩選互動圖解">
         <Pill active={subject === 'all'} label={`全部（${tools.length}）`} value="all" location="tools_subject" onClick={() => choose('all', 'all')} />
         {SUBJECTS.filter((s) => count(s) > 0).map((s) => (
@@ -79,7 +101,7 @@ export function ToolsGrid({ tools }: { tools: ToolCard[] }) {
       )}
       {groups.map((g) => {
         const [s, b] = g.split('|');
-        const items = shown.filter((t) => groupKey(t) === g).sort((x, y) => chapterRank(x.chapter) - chapterRank(y.chapter));
+        const items = shown.filter((t) => groupKey(t) === g).sort((x, y) => popularRank(x.slug) - popularRank(y.slug) || chapterRank(x.chapter) - chapterRank(y.chapter));
         return (
           <div key={g}>
             <h2 className="font-display font-bold text-2xl mb-4" style={{ color: 'var(--navy)' }}>{s === '數學' ? `數學・${b}` : `${s}・${b}`}</h2>
