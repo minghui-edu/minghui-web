@@ -27,9 +27,9 @@ type WebItem = { title: string; desc: string; href: string; tag: string };
 
 const LINE_ITEMS: LineItem[] = [
   {
-    tag: '數學',
-    title: '115 學測數學 A／B 真題拆解（整冊免費）',
-    desc: '115 學測數A、數B 各 20 題，每題寫解題路線、一題多解、每個選項逐一看，附大考中心答對率。',
+    tag: '數學・物理・化學',
+    title: '115 學測數學 A／B、物理、化學真題拆解（整冊免費）',
+    desc: '115 學測數A、數B、物理、化學逐題拆解，每題寫解題路線、每個選項逐一看，附大考中心答對率。',
     keyword: '真題拆解',
   },
   {
