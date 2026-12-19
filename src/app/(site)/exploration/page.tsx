@@ -9,7 +9,8 @@ import TestimonialsCarousel, { type Testimonial } from '@/components/home/Testim
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
-import { CountUp } from '@/components/ui/CountUp';
+import StatsStrip, { type Stat } from './StatsStrip';
+import { DELC_SOURCE_SCHOOLS, DELC_PUBLISHED_SCHOOLS } from '@/lib/delcSchools';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { JsonLd } from '@/components/JsonLd';
@@ -44,11 +45,11 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
 
 /* ─── Data ──────────────────────────────────── */
 
-const stats = [
+const stats: Stat[] = [
   { value: '12',     unit: '年', label: '補教教育經驗' },
   { value: '10,000', unit: '+', label: '活動受益學生' },
-  { value: '194',    unit: '+', label: '報名者來源學校' },
-  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊' },
+  { value: '194',    unit: '+', label: '報名者來源學校', list: { key: 'source_schools', title: '歷屆報名者來源學校', names: DELC_SOURCE_SCHOOLS } },
+  { value: '14',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', names: DELC_PUBLISHED_SCHOOLS } },
   { value: '93',     unit: '%', label: '學員釐清科系選擇' },
 ];
 
@@ -199,16 +200,7 @@ export default async function ExplorationPage() {
           </FadeIn>
           {/* Stats strip */}
           <FadeIn delay={0.35}>
-            <div className="mt-16 pt-8 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px" style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
-              {stats.map(({ value, unit, label }) => (
-                <div key={label} className="py-6 pr-4 sm:pr-8">
-                  <div className="font-display font-bold leading-none mb-1" style={{ color: '#FFFFFF', fontSize: '2.25rem' }}>
-                    <CountUp value={value} /><span style={{ color: 'var(--accent)', fontSize: '1.25rem' }}>{unit}</span>
-                  </div>
-                  <div className="text-xs tracking-wide" style={{ color: 'rgba(255,255,255,0.45)' }}>{label}</div>
-                </div>
-              ))}
-            </div>
+            <StatsStrip stats={stats} />
             <p className="mt-2 text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.4)' }}>
               來源學校依第三至第十屆報名表填答計算，校網刊載指學校官網曾公告或轉知營隊資訊，統計至 2026 年 12 月，均不代表學校合作或背書。
             </p>
