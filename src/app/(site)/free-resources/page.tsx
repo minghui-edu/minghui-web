@@ -194,7 +194,11 @@ export default function FreeResourcesPage() {
         <div className={`${inner} py-12`}>
           <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>學測後升學準備（免費下載）</h2>
           <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>
-            成績公布後就用得到，點按鈕直接開 PDF。想要一對一協助，可以在 LINE 傳關鍵字登記候補。
+            成績公布後就用得到，點按鈕直接開 PDF。想要一對一協助，可以在 LINE 傳關鍵字登記候補，或先看{' '}
+            <TrackedInternalLink href="/after-gsat" ga={{ event: 'free_resource_click', location: 'free_resources', name: '學測後升學服務' }} className="underline underline-offset-4" style={{ color: 'var(--navy)' }}>
+              學測後升學服務
+            </TrackedInternalLink>
+            。
           </p>
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {AFTER_GSAT_ITEMS.map((it) => (

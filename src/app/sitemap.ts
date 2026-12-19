@@ -23,6 +23,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/tools`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/gsat-answers`, changeFrequency: 'daily', priority: 0.8 },
     { url: `${BASE_URL}/free-resources`, changeFrequency: 'weekly', priority: 0.7 },
+    { url: `${BASE_URL}/after-gsat`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/mock-exam`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/press`, changeFrequency: 'weekly', priority: 0.6 },
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.2 },

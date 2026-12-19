@@ -2,11 +2,10 @@ import type { Metadata } from 'next';
 import { TrackedInternalLink, TrackedLink } from '@/components/ui/TrackedLink';
 
 /**
- * 學測後升學服務頁（草稿，2026-12-19）
+ * 學測後升學服務頁（2026-12-19 上線）
  * 依 明慧教育/01_產品/學測後升學服務/00_服務總覽_價格準備與宣傳.md。
  * 學測前不推價格（總覽第五節規則 1），所以頁面不寫價格，只收候補。
- * 免費檢查表三份還沒經 Timy 確認，先只放已上線的科系測驗；檢查表確認後再加卡片。
- * 上線前：拿掉 robots noindex、加進 sitemap 與導覽。
+ * 三份免費 PDF 與 /free-resources 同一組 Drive 連結；日期依甄選會 116 申請入學日程。
  */
 
 const inner = 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -19,7 +18,6 @@ export const metadata: Metadata = {
   title: '學測後升學服務｜選系諮詢、備審健檢、二階面試練習',
   description:
     '學測成績公布後，明慧教育提供選系諮詢、備審健檢與二階面試練習。現在可以先在官方 LINE 登記候補，開放時優先通知。',
-  robots: { index: false, follow: false },
   alternates: { canonical: 'https://www.minghuiedu.com/after-gsat' },
 };
 
@@ -47,11 +45,33 @@ const SERVICES = [
   },
 ];
 
+const FREE_PDFS = [
+  {
+    tag: '選系',
+    title: '個申 6 個志願選填檢查表',
+    desc: '6 個志願逐項檢查採計科目、檢定、篩選倍率、二階日期與審查資料，附 116 申請入學重要日期。',
+    href: 'https://drive.google.com/file/d/1S7y6IhdYMd4LQk6wiLWi0vIQXoGxwsE0/view',
+  },
+  {
+    tag: '備審',
+    title: '備審自評檢核表',
+    desc: '照審查資料五大類逐項勾，附每一類的弱例子和好例子對照。',
+    href: 'https://drive.google.com/file/d/1X_CPDqw4dhTjzXgQQQsvLJ1UtSy78f9I/view',
+  },
+  {
+    tag: '面試',
+    title: '二階面試十類必準備題',
+    desc: '從 860 個校系的面試題整理出十類題型，依出現比例排序，每類附一題例題。',
+    href: 'https://drive.google.com/file/d/1zmNp3_zDUenBtnqt8xWxHKwSCcpOlQWG/view',
+  },
+];
+
 const TIMELINE = [
   { when: '1/22 起', what: '學測' },
-  { when: '約 2/26', what: '成績公布，選系諮詢開放' },
-  { when: '3 月上旬', what: '個人申請報名、交備審，備審健檢開放' },
-  { when: '約 3/30', what: '一階放榜，面試練習開放' },
+  { when: '2/25', what: '成績公布，選系諮詢開放' },
+  { when: '3/23～3/24', what: '個人申請報名，備審健檢開放' },
+  { when: '3/30', what: '第一階段篩選結果，面試練習開放' },
+  { when: '4/29 起', what: '各校系陸續截止上傳審查資料（日期由各大學自訂）' },
   { when: '約 5 月中～5 月底', what: '各校二階面試' },
 ];
 
@@ -114,7 +134,26 @@ export default function AfterGsatPage() {
       <section style={{ background: 'var(--surface)' }}>
         <div className={`${inner} py-12`}>
           <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>先免費試試</h2>
-          <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>還沒想好要選什麼科系，可以先做科系測驗。</p>
+          <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>三份檢查表點了直接開 PDF；還沒想好要選什麼科系，可以先做科系測驗。</p>
+          <ul className="grid gap-4 md:grid-cols-3 mb-4">
+            {FREE_PDFS.map((it) => (
+              <li key={it.href}>
+                <TrackedLink
+                  href={it.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  ga={{ event: 'free_resource_click', location: 'after_gsat', name: it.title }}
+                  className="flex h-full flex-col bg-white p-5 border hover:shadow-md transition-shadow"
+                  style={{ borderColor: 'var(--border)' }}
+                >
+                  <span className="text-xs font-semibold mb-1" style={{ color: 'var(--accent)' }}>免費 PDF・{it.tag}</span>
+                  <span className="font-bold text-lg mb-2" style={{ color: 'var(--navy)' }}>{it.title}</span>
+                  <span className="text-sm leading-relaxed mb-3 flex-1" style={{ color: 'var(--muted)' }}>{it.desc}</span>
+                  <span className="text-sm font-semibold" style={{ color: 'var(--navy)' }}>免費下載 PDF →</span>
+                </TrackedLink>
+              </li>
+            ))}
+          </ul>
           <TrackedInternalLink
             href="/major-quiz"
             ga={{ event: 'free_resource_click', location: 'after_gsat', name: '科系羅盤免費測驗' }}
@@ -131,7 +170,7 @@ export default function AfterGsatPage() {
       <section style={{ background: 'var(--cream)' }}>
         <div className={`${inner} py-12`}>
           <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>時間表</h2>
-          <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>依 116 學年度暫定日期，正式日期以大考中心與甄選會公告為準。</p>
+          <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>依甄選會 116 學年度申請入學日程，二階日期為各校系概估，正式日期以大考中心與甄選會公告為準。</p>
           <ol className="space-y-3">
             {TIMELINE.map((t) => (
               <li key={t.when} className="flex gap-4 bg-white p-4 border" style={{ borderColor: 'var(--border)' }}>
