@@ -201,9 +201,6 @@ export default async function ExplorationPage() {
           {/* Stats strip */}
           <FadeIn delay={0.35}>
             <StatsStrip stats={stats} />
-            <p className="mt-2 text-[11px] leading-relaxed" style={{ color: 'rgba(255,255,255,0.4)' }}>
-              來源學校依第三至第十屆報名表填答計算，校網刊載依學校官網公告或學校回信確認，統計至 2026 年 12 月，均不代表學校合作或背書。
-            </p>
           </FadeIn>
         </div>
       </section>
