@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getArticles } from '@/lib/articles';
 import ArticlesGrid from './ArticlesGrid';
+import { TrackedInternalLink } from '@/components/ui/TrackedLink';
 import type { ShortVideo } from './ShortsGrid';
 import { sanityClient } from '@/lib/sanity/client';
 
@@ -43,7 +44,8 @@ export default async function ArticlesPage() {
     <div>
       <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
-        <div className={`relative ${inner}`}>
+        <div className={`relative ${inner} grid gap-10 lg:grid-cols-[1fr_380px] lg:items-center`}>
+          <div>
           <p className="text-xs font-semibold tracking-[0.15em] mb-3 flex items-center gap-2" style={{ color: 'var(--accent-light)' }}>
             <span className="w-5 h-px shrink-0" style={{ background: 'currentColor' }} aria-hidden="true" />
             升學資源
@@ -54,6 +56,30 @@ export default async function ArticlesPage() {
           <p className="text-lg leading-relaxed max-w-2xl" style={{ color: 'rgba(255,255,255,0.62)' }}>
             讀書方法、短影片、科系探索與家教費用，寫給高中生和家長。
           </p>
+          </div>
+          <div className="rounded-2xl p-6 backdrop-blur-sm" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)' }}>
+            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>免費資源</p>
+            <p className="font-display font-bold text-2xl leading-snug mb-2" style={{ color: '#fff' }}>學測免費資源一次看</p>
+            <p className="text-sm leading-relaxed mb-5" style={{ color: 'rgba(255,255,255,0.62)' }}>
+              真題拆解、筆記試讀、答案分布研究、志願檢查表與面試題，全部免費。
+            </p>
+            <TrackedInternalLink
+              href="/free-resources"
+              ga={{ event: 'free_resource_click', location: 'articles_hero', name: '免費資源' }}
+              className="block text-center px-5 py-3 font-semibold"
+              style={{ background: 'var(--accent)', color: 'var(--navy)' }}
+            >
+              看全部免費資源 →
+            </TrackedInternalLink>
+            <TrackedInternalLink
+              href="/after-gsat"
+              ga={{ event: 'free_resource_click', location: 'articles_hero', name: '學測後升學服務' }}
+              className="block text-center mt-3 text-sm underline underline-offset-4"
+              style={{ color: 'rgba(255,255,255,0.8)' }}
+            >
+              學測後的選系、備審、面試 →
+            </TrackedInternalLink>
+          </div>
         </div>
       </section>
       <section style={{ background: 'var(--cream)' }} aria-labelledby="official-links-heading">
