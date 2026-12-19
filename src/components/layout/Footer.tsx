@@ -18,7 +18,7 @@ const quickLinks = [
 const socialLinks = [
   { href: 'https://www.facebook.com/delc2022', label: 'Facebook', icon: Facebook },
   { href: 'https://www.instagram.com/delc_2022', label: 'Instagram', icon: Instagram },
-  { href: 'https://lin.ee/6uAXvJu', label: 'LINE', icon: MessageCircle },
+  { href: 'https://lin.ee/OPD3JbH', label: 'LINE', icon: MessageCircle },
   { href: 'https://www.youtube.com/@gotontu4507', label: 'YouTube', icon: Youtube },
 ];
 

@@ -169,7 +169,7 @@ export default async function NotesPage() {
               看全部筆記
             </a>
             <TrackedLink
-              href="https://lin.ee/6uAXvJu"
+              href="https://lin.ee/OPD3JbH"
               ga={{ event: 'line_click', location: 'notes_hero', name: '免費試讀' }}
               target="_blank"
               rel="noopener noreferrer"

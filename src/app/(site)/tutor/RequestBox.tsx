@@ -68,7 +68,7 @@ export default function RequestBox() {
             複製需求格式
           </button>
           <a
-            href="https://lin.ee/6uAXvJu"
+            href="https://lin.ee/OPD3JbH"
                 data-line-keyword="家教"
             target="_blank"
             rel="noopener noreferrer"

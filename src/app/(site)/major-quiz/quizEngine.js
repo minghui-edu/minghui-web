@@ -1816,7 +1816,7 @@ function followRows(){
   return follow.ans.map((a,k)=>{const q=FOLLOW[follow.g][k];return `<tr><td class="mono">+${k+1}</td><td>追加題</td><td>${q.t}</td><td>${q.o[a][0]}</td></tr>`;}).join("");
 }
 /* ---------- 下一步：事件記錄、服務推薦、分享 ---------- */
-const SITE="", LINE_URL="https://lin.ee/6uAXvJu";
+const SITE="", LINE_URL="https://lin.ee/OPD3JbH";
 /* 只記錄匿名的動作與推薦學群，不送出作答內容與成績 */
 function track(action,label,item){
   try{ if(typeof window.gtag==="function") window.gtag("event",action,Object.assign({category:"quiz",label:String(label||"")},item?{item_name:item,item_category:"camp"}:{})); }catch(e){}

@@ -251,7 +251,7 @@ export default async function OverseasPage() {
             每梯次嚴格控管人數，確保每位學員都能充分互動。加入 LINE 官方帳號，立即諮詢報名細節。
           </p>
           <TrackedLink
-            href="https://lin.ee/6uAXvJu"
+            href="https://lin.ee/OPD3JbH"
             ga={{ event: 'line_click', location: 'page_bottom', name: '海外遊學 LINE 諮詢' }}
             target="_blank"
             rel="noopener noreferrer"

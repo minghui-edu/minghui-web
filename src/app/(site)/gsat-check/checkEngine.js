@@ -1217,7 +1217,7 @@ let scores=null;
 
 
 /* ---------- 落點快查畫面 ---------- */
-const LINE_URL="https://lin.ee/6uAXvJu";
+const LINE_URL="https://lin.ee/OPD3JbH";
 function track(action,label){
   try{ if(typeof window.gtag==="function") window.gtag("event",action,{category:"gsat_check",label:String(label||"")}); }catch(e){}
 }

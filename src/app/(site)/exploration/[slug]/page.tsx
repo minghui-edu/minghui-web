@@ -405,7 +405,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
                 )}
                 <p className="text-center text-xs mt-3" style={{ color: 'var(--muted)' }}>
                   有疑問？
-                  <a href="https://lin.ee/6uAXvJu" target="_blank" rel="noopener noreferrer" data-cta-location="card" data-item-name={slug} className="font-semibold" style={{ color: 'var(--accent)' }}> 加入 LINE 諮詢</a>
+                  <a href="https://lin.ee/OPD3JbH" target="_blank" rel="noopener noreferrer" data-cta-location="card" data-item-name={slug} className="font-semibold" style={{ color: 'var(--accent)' }}> 加入 LINE 諮詢</a>
                 </p>
               </div>
             </div>
@@ -534,7 +534,7 @@ export default async function ActivityDetailPage({ params }: { params: Promise<{
               </a>
             )}
             <a
-              href="https://lin.ee/6uAXvJu"
+              href="https://lin.ee/OPD3JbH"
               target="_blank"
               rel="noopener noreferrer"
               data-cta-location="page_bottom"

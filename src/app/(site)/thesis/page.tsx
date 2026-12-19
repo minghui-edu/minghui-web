@@ -361,7 +361,7 @@ export default function ThesisPage() {
             費用依需求客製，加入 LINE 說明你的研究方向與目前遇到的困難，顧問將為你規劃最合適的方案。
           </p>
           <a
-            href="https://lin.ee/6uAXvJu"
+            href="https://lin.ee/OPD3JbH"
             target="_blank"
             rel="noopener noreferrer"
             data-cta-location="page_bottom"

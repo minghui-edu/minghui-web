@@ -194,8 +194,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           ? { href: `/notes/${firstNote.slug}`, item: firstNote.slug, eyebrow: '這一科的重點筆記', title: firstNote.title, desc: '依近五年學測考題整理，可以先看試讀。', button: '看內容與試讀' }
           : { href: '/notes', item: 'notes', eyebrow: '學霸筆記', title: '學測高分筆記', desc: '依歷屆考題整理重點，先看目錄和試讀。', button: '看學霸筆記' }
         : article.category === 'tutor'
-          ? { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '家教諮詢', title: '想找適合的家教老師？', desc: '加入明慧教育官方 LINE，輸入「家教」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '家教' }
-          : { href: 'https://lin.ee/6uAXvJu', item: 'line', eyebrow: '海外遊學諮詢', title: '想帶孩子走進海外名校？', desc: '加入明慧教育官方 LINE，輸入「海外遊學」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '海外遊學' };
+          ? { href: 'https://lin.ee/OPD3JbH', item: 'line', eyebrow: '家教諮詢', title: '想找適合的家教老師？', desc: '加入明慧教育官方 LINE，輸入「家教」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '家教' }
+          : { href: 'https://lin.ee/OPD3JbH', item: 'line', eyebrow: '海外遊學諮詢', title: '想帶孩子走進海外名校？', desc: '加入明慧教育官方 LINE，輸入「海外遊學」就能免費諮詢。', button: '加 LINE 諮詢', lineKeyword: '海外遊學' };
   // 自然、社會筆記有 LINE 試讀關鍵字時，文章前段改成先領試讀（2026-12-12 方案）
   const trialNote =
     article.category === 'study' && firstNote?.trialKeyword && TRIAL_FIRST_NOTES.includes(firstNote.slug) ? firstNote : null;
@@ -461,8 +461,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           : article.category === 'study'
             ? { href: '/notes', item: 'notes', label: '看學霸筆記', sub: '依歷屆考題整理，先看試讀' }
             : article.category === 'tutor'
-              ? { href: 'https://lin.ee/6uAXvJu', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「家教」', lineKeyword: '家教' }
-              : { href: 'https://lin.ee/6uAXvJu', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「海外遊學」', lineKeyword: '海外遊學' })}
+              ? { href: 'https://lin.ee/OPD3JbH', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「家教」', lineKeyword: '家教' }
+              : { href: 'https://lin.ee/OPD3JbH', item: 'line', label: '加 LINE 免費諮詢', sub: '加入後輸入「海外遊學」', lineKeyword: '海外遊學' })}
       />
 
       {related.length > 0 && (

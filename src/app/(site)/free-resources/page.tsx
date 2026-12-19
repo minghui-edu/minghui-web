@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { TrackedInternalLink, TrackedLink } from '@/components/ui/TrackedLink';
 
 const inner = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
-const LINE_ADD = 'https://lin.ee/6uAXvJu';
+const LINE_ADD = 'https://lin.ee/OPD3JbH';
 
 /** 開 LINE 並預填關鍵字（關鍵字只用 LINE 關鍵字總表上的詞） */
 function lineMsg(keyword: string) {

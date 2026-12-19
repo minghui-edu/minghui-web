@@ -123,7 +123,7 @@ export async function GET() {
   }
 
   L.push('## 聯絡', '');
-  L.push('- 官方 LINE：@minghuiedu（https://lin.ee/6uAXvJu）');
+  L.push('- 官方 LINE：@minghuiedu（https://lin.ee/OPD3JbH）');
   L.push('- Email：timy@minghuiedu.com');
   L.push(`- 官網：${BASE}`);
   L.push('- Instagram：https://www.instagram.com/delc_2022', '- Facebook：https://www.facebook.com/delc2022', '');

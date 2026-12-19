@@ -185,7 +185,7 @@ const organizationSchema = {
     'https://www.instagram.com/minghuiedu',
     'https://www.threads.com/@minghuiedu',
     'https://www.youtube.com/@gotontu4507',
-    'https://lin.ee/6uAXvJu',
+    'https://lin.ee/OPD3JbH',
     SHOPEE_SHOP_URL,
   ],
   brand: {
@@ -207,7 +207,7 @@ const organizationSchema = {
     },
     {
       '@type': 'ContactPoint',
-      url: 'https://lin.ee/6uAXvJu',
+      url: 'https://lin.ee/OPD3JbH',
       contactType: 'customer service',
       contactOption: 'LINE 官方帳號',
       availableLanguage: 'Chinese',
