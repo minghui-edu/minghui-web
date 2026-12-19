@@ -199,6 +199,22 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   // 自然、社會筆記有 LINE 試讀關鍵字時，文章前段改成先領試讀（2026-12-12 方案）
   const trialNote =
     article.category === 'study' && firstNote?.trialKeyword && TRIAL_FIRST_NOTES.includes(firstNote.slug) ? firstNote : null;
+  // 2026-12-19 Timy：每篇升學文章都要有免費鉤子。讀書類文章沒有試讀關鍵字時，前段依科目放免費資源
+  type FreeHook = { title: string; desc: string; button: string; item: string; keyword?: string; href?: string };
+  const freeHook: FreeHook | null =
+    article.category !== 'study' || trialNote
+      ? null
+      : article.subject === 'math'
+        ? { item: 'free_gsat_solution', title: '115 學測數學 A／B 真題拆解（整冊免費）', desc: '每題寫解題路線、每個選項逐一看，附大考中心答對率。開 LINE 輸入「真題拆解」就會收到。', button: '免費領真題拆解（加 LINE）', keyword: '真題拆解' }
+        : article.subject === 'science'
+          ? { item: 'free_gsat_solution', title: '115 學測物理、化學真題拆解（整冊免費）', desc: '逐題寫解題路線和每個選項的判斷。開 LINE 輸入「真題拆解」就會收到。', button: '免費領真題拆解（加 LINE）', keyword: '真題拆解' }
+          : article.subject === 'english' && /essay|writing/.test(slug)
+            ? { item: 'free_writing_trial', title: '英文作文筆記試閱 13 頁', desc: '題型整理與範文拆解。開 LINE 輸入「英作」就會收到。', button: '免費領英作試閱（加 LINE）', keyword: '英作' }
+          : article.subject === 'english'
+            ? { item: 'free_vocab_trial', title: '近五年學測高頻單字筆記試讀', desc: '依五年考卷出現次數整理，試讀版 11 頁。開 LINE 輸入「單字」就會收到。', button: '免費領單字試讀（加 LINE）', keyword: '單字' }
+            : article.subject === 'chinese'
+              ? { item: 'free_writing_trial', title: '國寫筆記試閱 12 頁', desc: '題型整理與範文拆解。開 LINE 輸入「國寫」就會收到。', button: '免費領國寫試閱（加 LINE）', keyword: '國寫' }
+              : { item: 'free_resources', title: '學測免費資源一次看', desc: '真題拆解、筆記試讀、免費模考、科系測驗、互動圖解，全部整理在同一頁。', button: '看免費資源', href: '/free-resources' };
   const topCtaProps = {
     'data-track': 'article_cta_click',
     'data-cta-location': 'article_top',
@@ -345,6 +361,59 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
                 style={{ color: 'var(--muted)' }}
               >
                 直接看筆記 →
+              </Link>
+            </span>
+          </div>
+        ) : freeHook ? (
+          <div
+            className="not-prose my-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6"
+            style={{ background: 'var(--cream)', border: '1px solid var(--border)', borderLeft: `4px solid ${freeHook.keyword ? '#06C755' : 'var(--accent)'}` }}
+          >
+            <span className="block min-w-0">
+              <span className="block text-xs font-semibold mb-1" style={{ color: freeHook.keyword ? '#06A045' : 'var(--accent)' }}>免費資源</span>
+              <span className="block font-bold text-lg leading-snug mb-1" style={{ color: 'var(--navy)' }}>{freeHook.title}</span>
+              <span className="block text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{freeHook.desc}</span>
+            </span>
+            <span className="flex flex-col items-start sm:items-end gap-2 shrink-0">
+              {freeHook.keyword ? (
+                <a
+                  href={lineMessageUrl(freeHook.keyword)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="article_cta_click"
+                  data-cta-location="article_free_hook"
+                  data-item-name={freeHook.item}
+                  data-content-id={slug}
+                  data-line-keyword={freeHook.keyword}
+                  className="inline-flex items-center gap-1 px-5 py-2.5 text-sm font-semibold"
+                  style={{ background: '#06C755', color: '#fff', textDecoration: 'none' }}
+                >
+                  {freeHook.button}
+                  <ChevronRight aria-hidden="true" size={15} />
+                </a>
+              ) : (
+                <Link
+                  href={freeHook.href!}
+                  data-track="article_cta_click"
+                  data-cta-location="article_free_hook"
+                  data-item-name={freeHook.item}
+                  data-content-id={slug}
+                  className="hero-cta-primary inline-flex items-center gap-1 px-5 py-2.5 text-sm font-semibold"
+                >
+                  {freeHook.button}
+                  <ChevronRight aria-hidden="true" size={15} />
+                </Link>
+              )}
+              <Link
+                href={topCta.href}
+                data-track="article_cta_click"
+                data-cta-location="article_top"
+                data-item-name={topCta.item}
+                data-content-id={slug}
+                className="text-xs hover:underline"
+                style={{ color: 'var(--muted)' }}
+              >
+                {topCta.button} →
               </Link>
             </span>
           </div>
