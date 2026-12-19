@@ -49,6 +49,7 @@ def main() -> None:
         for word in BANNED:
             if word in html:
                 problems.append(f'{name} 含「{word}」')
+        html = html.replace('貼到申請表就能做跨回總分析報告', '傳給明慧就能做跨回總分析報告')
         if 'name="robots"' not in html:
             html = html.replace('<head>', '<head>\n' + NOINDEX, 1)
         if key in GATED:

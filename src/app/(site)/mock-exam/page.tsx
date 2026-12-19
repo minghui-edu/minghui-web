@@ -277,7 +277,7 @@ export default function MockExamPage() {
             <div className="p-5" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)' }}>
               <p className="font-bold mb-2" style={{ color: 'var(--accent-light)' }}>跨回總分析報告</p>
               <p className="text-sm leading-relaxed mb-3" style={{ color: 'rgba(255,255,255,0.75)' }}>
-                8 份都寫完、在報告網頁輸入過答案後，依報告網頁的說明申請，3 天內寄出一份 PDF：
+                不用填表。8 份都寫完、在報告網頁輸入過答案後，把八組作答碼傳給明慧（明慧 LINE 或購買時留的聯絡方式），報告由明慧寄出一份 PDF：
               </p>
               <ul className="space-y-1.5">
                 {TOTAL_REPORT.map((t) => (

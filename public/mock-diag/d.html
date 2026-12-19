@@ -739,11 +739,11 @@ function renderReport(res, input){
   var c9 = el("div", "card"); c9.id = "historyCard"; host.appendChild(c9);
   renderHistory();
 
-  /* 作答碼：付費全套寫完 8 份，貼到申請表就能做跨回總分析報告 */
+  /* 作答碼：付費全套寫完 8 份，傳給明慧就能做跨回總分析報告 */
   var code = answerCode(res, input);
   var c9 = el("div", "card noprint");
   c9.appendChild(el("h2", "", "這一回的作答碼"));
-  c9.appendChild(el("div", "note", "作答碼記錄你這一回的作答與得分，不含姓名。買了全套的同學，八份都寫完後，把八組作答碼一起貼到總分析報告申請表，我們會寄一份跨回總分析報告給你。"));
+  c9.appendChild(el("div", "note", "作答碼記錄你這一回的作答與得分，不含姓名。買了全套的同學，每寫完一份就把作答碼存下來，八份都寫完後，把八組作答碼一起傳給明慧（明慧 LINE 或購買時留的聯絡方式），我們會寄一份跨回總分析報告給你。"));
   var ta = document.createElement("textarea"); ta.readOnly = true; ta.value = code; ta.rows = 3;
   ta.style.cssText = "width:100%;font-family:monospace;font-size:12px;margin-top:8px;word-break:break-all";
   c9.appendChild(ta);
