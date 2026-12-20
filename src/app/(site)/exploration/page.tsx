@@ -97,11 +97,11 @@ const reviewItems = [
   { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。',
     services: [{ label: '專業家教', href: '/tutor' }, { label: '高分筆記', href: '/notes' }, { label: '數學模考', href: '/mock-exam' }] },
   { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。',
-    services: [{ label: '報告與作文家教', href: '/tutor' }, { label: '互動圖解', href: '/tools' }] },
+    services: [{ label: '課程學習成果挑選健檢', href: '/portfolio-review#course-results' }, { label: '專題成果陪跑', href: '/portfolio-review#project-coaching' }] },
   { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。', highlight: true,
     services: [{ label: '科系營隊與講座', href: '#camp-activities' }, { label: '海外遊學', href: '/overseas' }] },
   { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。',
-    services: [{ label: '科系測驗', href: '/major-quiz' }, { label: '備審健檢（候補中）', href: '/after-gsat' }, { label: '備審自評檢核表', href: '/free-resources' }] },
+    services: [{ label: '備審健檢', href: '/portfolio-review#review-check' }, { label: '學習歷程自述陪寫', href: '/portfolio-review#statement-coaching' }, { label: '科系測驗', href: '/major-quiz' }] },
 ];
 
 const reviewUses = [
