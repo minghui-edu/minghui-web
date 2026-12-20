@@ -11,6 +11,7 @@ import { ParallaxBg } from '@/components/ui/ParallaxBg';
 import { FadeIn } from '@/components/ui/FadeIn';
 import { RevealOnScroll } from '@/components/ui/RevealOnScroll';
 import StatsStrip, { type Stat } from './StatsStrip';
+import HeroFeaturedCard, { pickFeaturedActivity } from './HeroFeaturedCard';
 import { DELC_SOURCE_SCHOOLS, DELC_PUBLISHED_SCHOOLS } from '@/lib/delcSchools';
 import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
@@ -167,6 +168,8 @@ export default async function ExplorationPage() {
     ).catch(() => []),
   ]);
 
+  const featuredAct = pickFeaturedActivity(activities);
+
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
@@ -201,6 +204,8 @@ export default async function ExplorationPage() {
           <div className="absolute top-0 right-0" style={{ width: '50vw', height: '100%', background: 'radial-gradient(ellipse at 80% 30%, rgba(232,144,39,0.06) 0%, transparent 65%)' }} />
         </ParallaxBg>
         <div className={`relative ${inner}`}>
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
+          <div>
           <FadeIn delay={0}><SectionLabel light>科系探索營隊</SectionLabel></FadeIn>
           <FadeIn delay={0.1}>
             <h1 className="font-display font-bold leading-[1.1] mb-6" style={{ color: '#FFFFFF', fontSize: 'clamp(2.4rem, 5.5vw, 4rem)' }}>
@@ -215,6 +220,15 @@ export default async function ExplorationPage() {
               明慧教育 DELC 台大科系探索領袖營，透過科系實作、大學參訪與跨領域挑戰，讓你釐清各科系學習內容，確認自身興趣與未來方向，讓學習歷程有真正說得出口的經驗。
             </p>
           </FadeIn>
+          </div>
+          {featuredAct && (
+            <FadeIn delay={0.3}>
+              <div className="max-w-sm lg:max-w-none">
+                <HeroFeaturedCard act={featuredAct} />
+              </div>
+            </FadeIn>
+          )}
+          </div>
           {/* Stats strip */}
           <FadeIn delay={0.35}>
             <StatsStrip stats={stats} />
