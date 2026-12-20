@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Lightbulb, Award, ChevronRight, Zap, Puzzle, FlaskConical, Bot, CheckCircle, Image as ImageIcon } from 'lucide-react';
-import { TrackedLink } from '@/components/ui/TrackedLink';
+import { TrackedLink, TrackedInternalLink } from '@/components/ui/TrackedLink';
 import { ActivitiesGrid, type SanityActivity } from './ActivitiesGrid';
 import { campProjects } from './campProjects';
 import FaqSection from '@/components/ui/FaqSection';
@@ -92,11 +92,16 @@ const highlights = [
 
 // 2026-12-20 Claude 依 Timy 指示新增：備審資料說明 + 歷年優秀學員作品
 // 件數依 116 學年度大學個人申請規定整理
+// 2026-12-21 依 Timy 指示：每一項附上明慧對應的服務或產品
 const reviewItems = [
-  { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。' },
-  { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。' },
-  { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。', highlight: true },
-  { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。' },
+  { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。',
+    services: [{ label: '專業家教', href: '/tutor' }, { label: '高分筆記', href: '/notes' }, { label: '數學模考', href: '/mock-exam' }] },
+  { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。',
+    services: [{ label: '報告與作文家教', href: '/tutor' }, { label: '互動圖解', href: '/tools' }] },
+  { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。', highlight: true,
+    services: [{ label: '科系營隊與講座', href: '#camp-activities' }, { label: '海外遊學', href: '/overseas' }] },
+  { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。',
+    services: [{ label: '科系測驗', href: '/major-quiz' }, { label: '備審健檢（候補中）', href: '/after-gsat' }, { label: '備審自評檢核表', href: '/free-resources' }] },
 ];
 
 const reviewUses = [
@@ -249,10 +254,10 @@ export default async function ExplorationPage() {
             </p>
           </RevealOnScroll>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-            {reviewItems.map(({ no, title, desc, highlight }) => (
+            {reviewItems.map(({ no, title, desc, highlight, services }) => (
               <div
                 key={no}
-                className="relative p-6"
+                className="relative p-6 flex flex-col"
                 style={{
                   background: highlight ? 'var(--navy)' : '#fff',
                   border: `1px solid ${highlight ? 'var(--navy)' : 'var(--border)'}`,
@@ -266,6 +271,26 @@ export default async function ExplorationPage() {
                 <p className="text-xs font-bold tracking-widest" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)' }}>{no}</p>
                 <h3 className="font-bold text-lg mt-1.5 mb-2" style={{ color: highlight ? '#fff' : 'var(--navy)' }}>{title}</h3>
                 <p className="text-sm leading-relaxed" style={{ color: highlight ? 'rgba(255,255,255,0.72)' : 'var(--muted)' }}>{desc}</p>
+                <div className="mt-auto pt-5">
+                  <p className="text-[11px] font-semibold tracking-wider mb-2 pt-4" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)', borderTop: `1px solid ${highlight ? 'rgba(255,255,255,0.14)' : 'var(--border)'}` }}>
+                    明慧可以幫你
+                  </p>
+                  <ul className="space-y-1.5 md:min-h-[84px]">
+                    {services.map((sv) => (
+                      <li key={sv.label}>
+                        <TrackedInternalLink
+                          href={sv.href}
+                          ga={{ event: 'cta_click', location: 'exploration_review_card', name: `${no}_${sv.label}` }}
+                          className="inline-flex items-center gap-1 text-sm font-medium hover:underline underline-offset-4"
+                          style={{ color: highlight ? '#fff' : 'var(--navy)' }}
+                        >
+                          {sv.label}
+                          <ChevronRight aria-hidden="true" size={14} style={{ color: 'var(--accent)' }} />
+                        </TrackedInternalLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             ))}
           </div>
@@ -285,7 +310,7 @@ export default async function ExplorationPage() {
       </section>
 
       {/* ── 歷屆活動（主打活動已移到開頭大圖右側） ───────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
+      <section id="camp-activities" className="py-20 scroll-mt-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="text-center mb-14">
             <SectionLabel>活動紀錄</SectionLabel>
