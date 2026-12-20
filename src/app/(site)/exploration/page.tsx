@@ -239,7 +239,7 @@ export default async function ExplorationPage() {
             className="inline-flex items-center gap-1.5 mt-6 text-sm font-semibold hover:underline underline-offset-4"
             style={{ color: 'var(--accent)' }}
           >
-            看備審四大項與升學服務
+            看學習歷程服務
             <ChevronRight aria-hidden="true" size={15} />
           </TrackedInternalLink>
         </div>
