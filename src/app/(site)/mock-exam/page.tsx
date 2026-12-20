@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Image from 'next/image';
 import { TrackedInternalLink, TrackedLink } from '@/components/ui/TrackedLink';
 import DeadlineStatus from './DeadlineStatus';
+import PaperStatus from './PaperStatus';
 
 const inner = 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8';
 const LINE_MOCK = `https://line.me/R/oaMessage/%40minghuiedu/?${encodeURIComponent('模擬考')}`;
@@ -20,13 +21,16 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://www.minghuiedu.com/mock-exam' },
 };
 
-type Paper = { tag: string; name: string; spec: string; note: string; url: string };
+type Paper = {
+  tag: string; name: string; spec: string; note: string; url: string;
+  level?: string; date?: string; start?: string; end?: string; always?: string;
+};
 
 const FREE: Paper[] = [
-  { tag: '全範圍', name: '第 1 回', spec: '20 題・100 分鐘', note: '熱身卷，比學測簡單。聯合模考已結束，寫完可到報告網頁對答案', url: 'minghuiedu.com/mock/1' },
-  { tag: '全範圍', name: '第 2 回', spec: '20 題・100 分鐘', note: '難度比照學測。12/23 釋出，聯合模考截止後 12/28 起開放報告網頁', url: 'minghuiedu.com/mock/2' },
-  { tag: '分冊卷', name: '分冊 A　第一冊', spec: '12 題・60 分鐘', note: '數與式、指數與對數、多項式函數、直線與圓', url: 'minghuiedu.com/mock/a' },
-  { tag: '分冊卷', name: '分冊 B　第二冊', spec: '12 題・60 分鐘', note: '數列與級數、數據分析、排列組合與機率、三角比', url: 'minghuiedu.com/mock/b' },
+  { tag: '全範圍', name: '第 1 回', spec: '20 題・100 分鐘', level: '比學測簡單（熱身卷）', date: '聯合模考 12/20（日）截止，12/22 公布前三名', start: '2026-12-15T00:00:00+08:00', end: '2026-12-20T23:59:59+08:00', note: '現在可以自己寫，寫完到報告網頁對答案', url: 'minghuiedu.com/mock/1' },
+  { tag: '全範圍', name: '第 2 回', spec: '20 題・100 分鐘', level: '比照學測', date: '12/23（三）發題本，12/27（日）23:59 截止寄回，12/29（二）寄報告', start: '2026-12-23T00:00:00+08:00', end: '2026-12-27T23:59:59+08:00', note: '截止後 12/28 起開放報告網頁', url: 'minghuiedu.com/mock/2' },
+  { tag: '分冊卷', name: '分冊 A　第一冊', spec: '12 題・60 分鐘', level: '比照學測', date: '已釋出', always: '隨時可寫', note: '數與式、指數與對數、多項式函數、直線與圓', url: 'minghuiedu.com/mock/a' },
+  { tag: '分冊卷', name: '分冊 B　第二冊', spec: '12 題・60 分鐘', level: '比照學測', date: '已釋出', always: '隨時可寫', note: '數列與級數、數據分析、排列組合與機率、三角比', url: 'minghuiedu.com/mock/b' },
 ];
 
 const PAID: Paper[] = [
@@ -117,9 +121,18 @@ function PaperCard({ p, dark }: { p: Paper; dark?: boolean }) {
         ? { background: 'rgba(255,255,255,0.06)', borderTop: '3px solid var(--accent)' }
         : { background: '#fff', border: '1px solid var(--border)', borderTop: '3px solid var(--accent)' }}
     >
-      <p className="text-xs font-semibold mb-1" style={{ color: dark ? 'var(--accent-light)' : 'var(--accent)' }}>{p.tag}</p>
+      <div className="flex items-center justify-between gap-2 mb-1">
+        <p className="text-xs font-semibold" style={{ color: dark ? 'var(--accent-light)' : 'var(--accent)' }}>{p.tag}</p>
+        {(p.always || p.start) && <PaperStatus start={p.start} end={p.end} always={p.always} />}
+      </div>
       <p className="font-bold text-lg mb-1" style={{ color: dark ? '#fff' : 'var(--navy)' }}>{p.name}</p>
       <p className="text-sm font-semibold mb-2" style={{ color: dark ? 'rgba(255,255,255,0.8)' : 'var(--navy)' }}>{p.spec}</p>
+      {p.level && (
+        <dl className="text-sm mb-2 space-y-1" style={{ color: 'var(--navy)' }}>
+          <div className="flex gap-2"><dt className="font-semibold shrink-0 w-10">難度</dt><dd>{p.level}</dd></div>
+          <div className="flex gap-2"><dt className="font-semibold shrink-0 w-10">日期</dt><dd>{p.date}</dd></div>
+        </dl>
+      )}
       <p className="text-sm leading-relaxed flex-1" style={{ color: dark ? 'rgba(255,255,255,0.65)' : 'var(--muted)' }}>{p.note}</p>
       <p className="text-xs mt-3" style={{ color: dark ? 'rgba(255,255,255,0.45)' : 'var(--muted)' }}>報告網頁 {p.url}</p>
     </div>
