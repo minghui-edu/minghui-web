@@ -90,26 +90,6 @@ const highlights = [
   { icon: Bot,          title: '大學模擬面試',  desc: '具有豐富面試經驗的學長姐擔任面試官，給予最直接的回饋，學習如何有效自我行銷。',    color: '#0F5132'      },
 ];
 
-// 2026-12-20 Claude 依 Timy 指示新增：備審資料說明 + 歷年優秀學員作品
-// 件數依 116 學年度大學個人申請規定整理
-// 2026-12-21 依 Timy 指示：每一項附上明慧對應的服務或產品
-const reviewItems = [
-  { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。',
-    services: [{ label: '專業家教', href: '/tutor' }, { label: '高分筆記', href: '/notes' }, { label: '數學模考', href: '/mock-exam' }] },
-  { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。',
-    services: [{ label: '課程學習成果挑選健檢', href: '/portfolio-review#course-results' }, { label: '專題成果陪跑', href: '/portfolio-review#project-coaching' }] },
-  { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。', highlight: true,
-    services: [{ label: '科系營隊與講座', href: '#camp-activities' }, { label: '海外遊學', href: '/overseas' }] },
-  { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。',
-    services: [{ label: '備審健檢', href: '/portfolio-review#review-check' }, { label: '學習歷程自述陪寫', href: '/portfolio-review#statement-coaching' }, { label: '科系測驗', href: '/major-quiz' }] },
-];
-
-const reviewUses = [
-  { title: '1. 上傳成多元表現', desc: '把小隊專題簡報整理成 PDF，搭配營隊證書，放進多元表現。' },
-  { title: '2. 寫進綜整心得', desc: '說明你在專題裡負責什麼、遇到什麼困難、怎麼解決，讓教授看到你的能力。' },
-  { title: '3. 寫進就讀動機', desc: '營隊讓你實際接觸科系內容，這段經驗可以說明你為什麼確定想讀這個系。' },
-];
-
 const ACTIVITIES_QUERY = `*[_type == "activity"] | order(featured desc, date desc) {
   title,
   "slug": slug.current,
@@ -242,7 +222,7 @@ export default async function ExplorationPage() {
       </section>
 
       {/* ── 備審資料怎麼用 ─────────────────────── */}
-      <section id="review-guide" className="py-20 scroll-mt-20" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
+      <section id="review-guide" className="py-16 scroll-mt-20" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
         <div className={inner}>
           <RevealOnScroll>
             <SectionLabel>備審資料怎麼用</SectionLabel>
@@ -253,59 +233,15 @@ export default async function ExplorationPage() {
               大學個人申請第二階段，校系教授會書面審查每位考生的「學習歷程檔案」，也就是大家常說的備審資料。備審資料分成四大項，營隊專題最適合放在第三項「多元表現」。
             </p>
           </RevealOnScroll>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-            {reviewItems.map(({ no, title, desc, highlight, services }) => (
-              <div
-                key={no}
-                className="relative p-6 flex flex-col"
-                style={{
-                  background: highlight ? 'var(--navy)' : '#fff',
-                  border: `1px solid ${highlight ? 'var(--navy)' : 'var(--border)'}`,
-                }}
-              >
-                {highlight && (
-                  <span className="absolute -top-3 right-4 text-xs font-semibold px-3 py-1" style={{ background: 'var(--accent)', color: '#fff' }}>
-                    營隊專題放這裡
-                  </span>
-                )}
-                <p className="text-xs font-bold tracking-widest" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)' }}>{no}</p>
-                <h3 className="font-bold text-lg mt-1.5 mb-2" style={{ color: highlight ? '#fff' : 'var(--navy)' }}>{title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: highlight ? 'rgba(255,255,255,0.72)' : 'var(--muted)' }}>{desc}</p>
-                <div className="mt-auto pt-5">
-                  <p className="text-[11px] font-semibold tracking-wider mb-2 pt-4" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)', borderTop: `1px solid ${highlight ? 'rgba(255,255,255,0.14)' : 'var(--border)'}` }}>
-                    明慧可以幫你
-                  </p>
-                  <ul className="space-y-1.5 md:min-h-[84px]">
-                    {services.map((sv) => (
-                      <li key={sv.label}>
-                        <TrackedInternalLink
-                          href={sv.href}
-                          ga={{ event: 'cta_click', location: 'exploration_review_card', name: `${no}_${sv.label}` }}
-                          className="inline-flex items-center gap-1 text-sm font-medium hover:underline underline-offset-4"
-                          style={{ color: highlight ? '#fff' : 'var(--navy)' }}
-                        >
-                          {sv.label}
-                          <ChevronRight aria-hidden="true" size={14} style={{ color: 'var(--accent)' }} />
-                        </TrackedInternalLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-            ))}
-          </div>
-          <h3 className="font-bold text-lg mt-12 mb-5" style={{ color: 'var(--navy)' }}>營隊專題在備審裡的三種用法</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {reviewUses.map(({ title, desc }) => (
-              <div key={title} className="pl-4 py-1" style={{ borderLeft: '3px solid var(--accent)' }}>
-                <p className="font-bold mb-1" style={{ color: 'var(--navy)' }}>{title}</p>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs mt-8" style={{ color: 'var(--muted)' }}>
-            件數依 116 學年度大學個人申請規定整理，各校系要求不同，請以該校系簡章分則為準。
-          </p>
+          <TrackedInternalLink
+            href="/portfolio-review"
+            ga={{ event: 'cta_click', location: 'exploration_review_guide', name: 'portfolio_review' }}
+            className="inline-flex items-center gap-1.5 mt-6 text-sm font-semibold hover:underline underline-offset-4"
+            style={{ color: 'var(--accent)' }}
+          >
+            看備審四大項與升學服務
+            <ChevronRight aria-hidden="true" size={15} />
+          </TrackedInternalLink>
         </div>
       </section>
 

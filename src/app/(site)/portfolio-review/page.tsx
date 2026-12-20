@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { TrackedLink } from '@/components/ui/TrackedLink';
+import { ChevronRight } from 'lucide-react';
+import { TrackedLink, TrackedInternalLink } from '@/components/ui/TrackedLink';
 
 /**
  * 備審與學習歷程服務頁（2026-12-21 Timy 指示直接上架、價格與綠界都設好）
@@ -80,6 +81,18 @@ const PRODUCTS: Product[] = [
   },
 ];
 
+// 備審四大項（2026-12-21 由營隊頁搬來；件數依 116 學年度大學個人申請規定）
+const REVIEW_ITEMS = [
+  { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。',
+    services: [{ label: '專業家教', href: '/tutor' }, { label: '高分筆記', href: '/notes' }, { label: '數學模考', href: '/mock-exam' }] },
+  { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。',
+    services: [{ label: '課程學習成果挑選健檢', href: '#course-results' }, { label: '專題成果陪跑', href: '#project-coaching' }] },
+  { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。',
+    services: [{ label: '科系營隊與講座', href: '/exploration' }, { label: '海外遊學', href: '/overseas' }] },
+  { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。',
+    services: [{ label: '備審健檢', href: '#review-check' }, { label: '學習歷程自述陪寫', href: '#statement-coaching' }, { label: '科系測驗', href: '/major-quiz' }] },
+];
+
 const STEPS = [
   { no: '1', title: '線上付款', desc: '點方案按鈕，用信用卡或超商條碼付款。' },
   { no: '2', title: 'LINE 傳後五碼', desc: '到明慧官方 LINE 傳「已付款」、付款後五碼與購買項目。' },
@@ -114,6 +127,45 @@ export default function PortfolioReviewPage() {
               </a>
             ))}
           </nav>
+        </div>
+      </section>
+
+      <section style={{ background: 'var(--surface)' }}>
+        <div className={`${inner} py-12`}>
+          <h2 className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>備審資料的四大項</h2>
+          <p className="text-sm leading-relaxed mb-6 max-w-3xl" style={{ color: 'var(--muted)' }}>
+            大學個人申請第二階段，校系教授會書面審查每位考生的學習歷程檔案。每一項明慧都有對應的服務。
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {REVIEW_ITEMS.map(({ no, title, desc, services }) => (
+              <div key={no} className="flex flex-col bg-white p-5 border" style={{ borderColor: 'var(--border)' }}>
+                <p className="text-xs font-bold tracking-widest" style={{ color: 'var(--accent)' }}>{no}</p>
+                <h3 className="font-bold text-lg mt-1 mb-2" style={{ color: 'var(--navy)' }}>{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
+                <div className="mt-auto pt-4">
+                  <p className="text-[11px] font-semibold tracking-wider mb-2 pt-3" style={{ color: 'var(--accent)', borderTop: '1px solid var(--border)' }}>
+                    明慧可以幫你
+                  </p>
+                  <ul className="space-y-1.5 lg:min-h-[84px]">
+                    {services.map((sv) => (
+                      <li key={sv.label}>
+                        <TrackedInternalLink
+                          href={sv.href}
+                          ga={{ event: 'cta_click', location: 'portfolio_review_items', name: `${no}_${sv.label}` }}
+                          className="inline-flex items-center gap-1 text-sm font-medium hover:underline underline-offset-4"
+                          style={{ color: 'var(--navy)' }}
+                        >
+                          {sv.label}
+                          <ChevronRight aria-hidden="true" size={14} style={{ color: 'var(--accent)' }} />
+                        </TrackedInternalLink>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-6" style={{ color: 'var(--muted)' }}>件數依 116 學年度大學個人申請規定整理，各校系要求不同，請以該校系簡章分則為準。</p>
         </div>
       </section>
 

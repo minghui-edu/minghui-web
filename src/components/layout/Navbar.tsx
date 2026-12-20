@@ -9,6 +9,7 @@ import Image from 'next/image';
 const navItems = [
   { href: '/about', label: '關於我們' },
   { href: '/tutor', label: '專業家教' },
+  { href: '/portfolio-review', label: '升學服務' },
   { href: '/notes', label: '高分筆記' },
   { href: '/mock-exam', label: '數學模考' },
   { href: '/exploration', label: '科系營隊' },
@@ -80,7 +81,7 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
           </Link>
 
           {/* 桌面版選單 */}
-          <div className="hidden lg:flex items-center">
+          <div className="hidden xl:flex items-center">
             {items.map((item, idx) => {
               const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
@@ -114,7 +115,7 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
           {/* 手機版漢堡按鈕 */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
+            className="xl:hidden p-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)]"
             aria-label={mobileMenuOpen ? '關閉選單' : '開啟選單'}
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
@@ -135,7 +136,7 @@ export default function Navbar({ showArticles = false }: { showArticles?: boolea
       {mobileMenuOpen && (
         <div
           id="mobile-menu"
-          className="lg:hidden bg-white border-t"
+          className="xl:hidden bg-white border-t"
           style={{ borderColor: 'var(--border)' }}
         >
           {items.map((item) => {
