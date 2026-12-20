@@ -223,6 +223,54 @@ export default async function ExplorationPage() {
         </div>
       </section>
 
+      {/* ── 備審資料怎麼用 ─────────────────────── */}
+      <section className="py-20" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
+        <div className={inner}>
+          <RevealOnScroll>
+            <SectionLabel>備審資料怎麼用</SectionLabel>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-5" style={{ color: 'var(--navy)' }}>
+              營隊專題，可以直接放進備審資料
+            </h2>
+            <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
+              大學個人申請第二階段，校系教授會書面審查每位考生的「學習歷程檔案」，也就是大家常說的備審資料。備審資料分成四大項，營隊專題最適合放在第三項「多元表現」。
+            </p>
+          </RevealOnScroll>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+            {reviewItems.map(({ no, title, desc, highlight }) => (
+              <div
+                key={no}
+                className="relative p-6"
+                style={{
+                  background: highlight ? 'var(--navy)' : '#fff',
+                  border: `1px solid ${highlight ? 'var(--navy)' : 'var(--border)'}`,
+                }}
+              >
+                {highlight && (
+                  <span className="absolute -top-3 right-4 text-xs font-semibold px-3 py-1" style={{ background: 'var(--accent)', color: '#fff' }}>
+                    營隊專題放這裡
+                  </span>
+                )}
+                <p className="text-xs font-bold tracking-widest" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)' }}>{no}</p>
+                <h3 className="font-bold text-lg mt-1.5 mb-2" style={{ color: highlight ? '#fff' : 'var(--navy)' }}>{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: highlight ? 'rgba(255,255,255,0.72)' : 'var(--muted)' }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="font-bold text-lg mt-12 mb-5" style={{ color: 'var(--navy)' }}>營隊專題在備審裡的三種用法</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {reviewUses.map(({ title, desc }) => (
+              <div key={title} className="pl-4 py-1" style={{ borderLeft: '3px solid var(--accent)' }}>
+                <p className="font-bold mb-1" style={{ color: 'var(--navy)' }}>{title}</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-8" style={{ color: 'var(--muted)' }}>
+            件數依 116 學年度大學個人申請規定整理，各校系要求不同，請以該校系簡章分則為準。
+          </p>
+        </div>
+      </section>
+
       {/* ── 最新梯次 ───────────────────────────── */}
       <section className="py-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
@@ -340,54 +388,6 @@ export default async function ExplorationPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── 備審資料怎麼用 ─────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)' }}>
-        <div className={inner}>
-          <RevealOnScroll>
-            <SectionLabel>備審資料怎麼用</SectionLabel>
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-5" style={{ color: 'var(--navy)' }}>
-              營隊專題，可以直接放進備審資料
-            </h2>
-            <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
-              大學個人申請第二階段，校系教授會書面審查每位考生的「學習歷程檔案」，也就是大家常說的備審資料。備審資料分成四大項，營隊專題最適合放在第三項「多元表現」。
-            </p>
-          </RevealOnScroll>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
-            {reviewItems.map(({ no, title, desc, highlight }) => (
-              <div
-                key={no}
-                className="relative p-6"
-                style={{
-                  background: highlight ? 'var(--navy)' : '#fff',
-                  border: `1px solid ${highlight ? 'var(--navy)' : 'var(--border)'}`,
-                }}
-              >
-                {highlight && (
-                  <span className="absolute -top-3 right-4 text-xs font-semibold px-3 py-1" style={{ background: 'var(--accent)', color: '#fff' }}>
-                    營隊專題放這裡
-                  </span>
-                )}
-                <p className="text-xs font-bold tracking-widest" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)' }}>{no}</p>
-                <h3 className="font-bold text-lg mt-1.5 mb-2" style={{ color: highlight ? '#fff' : 'var(--navy)' }}>{title}</h3>
-                <p className="text-sm leading-relaxed" style={{ color: highlight ? 'rgba(255,255,255,0.72)' : 'var(--muted)' }}>{desc}</p>
-              </div>
-            ))}
-          </div>
-          <h3 className="font-bold text-lg mt-12 mb-5" style={{ color: 'var(--navy)' }}>營隊專題在備審裡的三種用法</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-            {reviewUses.map(({ title, desc }) => (
-              <div key={title} className="pl-4 py-1" style={{ borderLeft: '3px solid var(--accent)' }}>
-                <p className="font-bold mb-1" style={{ color: 'var(--navy)' }}>{title}</p>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
-              </div>
-            ))}
-          </div>
-          <p className="text-xs mt-8" style={{ color: 'var(--muted)' }}>
-            件數依 116 學年度大學個人申請規定整理，各校系要求不同，請以該校系簡章分則為準。
-          </p>
         </div>
       </section>
 
