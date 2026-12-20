@@ -13,6 +13,13 @@ const inner = 'max-w-5xl mx-auto px-4 sm:px-6 lg:px-8';
 const LINE_PAID = 'https://line.me/R/oaMessage/%40minghuiedu/?' + encodeURIComponent('已付款');
 
 type Plan = { label: string; price: number; href: string };
+
+/** 綠界連結還沒建好的方案（href 以 PAY_ 開頭），先導到官方 LINE 帶入購買訊息 */
+function payHref(title: string, pl: Plan) {
+  if (!pl.href.startsWith('PAY_')) return pl.href;
+  const msg = `購買 ${title}（${pl.label}）NT$${pl.price}`;
+  return 'https://line.me/R/oaMessage/%40minghuiedu/?' + encodeURIComponent(msg);
+}
 type Product = {
   id: string;
   item: string;
@@ -94,7 +101,7 @@ const REVIEW_ITEMS = [
 ];
 
 const STEPS = [
-  { no: '1', title: '線上付款', desc: '點方案按鈕，用信用卡或超商條碼付款。' },
+  { no: '1', title: '選方案下單', desc: '點方案按鈕，線上付款或到官方 LINE 下單。' },
   { no: '2', title: 'LINE 傳後五碼', desc: '到明慧官方 LINE 傳「已付款」、付款後五碼與購買項目。' },
   { no: '3', title: '上傳資料', desc: '24 小時內收到上傳表單與預約連結，照表單交資料。' },
   { no: '4', title: '開始服務', desc: '依各方案的時程交付報告或上課。' },
@@ -202,7 +209,7 @@ export default function PortfolioReviewPage() {
                 {p.plans.map((pl) => (
                   <TrackedLink
                     key={pl.label}
-                    href={pl.href}
+                    href={payHref(p.title, pl)}
                     target="_blank"
                     rel="noopener noreferrer"
                     ga={{ event: 'purchase_click', location: 'portfolio_review', name: `${p.id}_${pl.price}` }}
