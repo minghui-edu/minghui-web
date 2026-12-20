@@ -53,6 +53,8 @@ const stats: Stat[] = [
   { value: '194',    unit: '+', label: '報名者來源學校', list: { key: 'source_schools', title: '歷屆報名者來源學校', groups: DELC_SOURCE_SCHOOLS } },
   { value: '19',     unit: '+', label: '學校官網刊載營隊資訊', list: { key: 'published_schools', title: '官網曾公告或轉知營隊資訊的學校', groups: DELC_PUBLISHED_SCHOOLS } },
   { value: '93',     unit: '%', label: '學員釐清科系選擇' },
+  { value: String(campProjects.length), unit: '件', label: '學員專題作品',
+    gallery: { key: 'camp_projects', title: '歷年優秀學員作品', items: campProjects.map(({ slug, title, dept }) => ({ slug, title, dept })) } },
 ];
 
 const modes = [
