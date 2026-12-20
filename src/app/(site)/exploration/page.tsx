@@ -4,6 +4,8 @@ import Image from 'next/image';
 import { Lightbulb, Award, ChevronRight, Zap, Puzzle, FlaskConical, Bot, CheckCircle, Image as ImageIcon } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { ActivitiesGrid, type SanityActivity } from './ActivitiesGrid';
+import ProjectsShowcase from './ProjectsShowcase';
+import { campProjects, projectFields } from './campProjects';
 import FaqSection from '@/components/ui/FaqSection';
 import TestimonialsCarousel, { type Testimonial } from '@/components/home/TestimonialsCarousel';
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
@@ -85,6 +87,21 @@ const highlights = [
   { icon: Puzzle,       title: '校園實境解謎', desc: '獨家設計的台大校園解謎關卡 APP ，寓教於樂，留下對大學最深刻的印象。',   color: '#1E56A0'      },
   { icon: FlaskConical, title: '科系專題實作',     desc: '在專業人員帶領下完成實作成品，提前感受關於心儀科系的核心學習內容。',           color: '#7B4F12'      },
   { icon: Bot,          title: '大學模擬面試',  desc: '具有豐富面試經驗的學長姐擔任面試官，給予最直接的回饋，學習如何有效自我行銷。',    color: '#0F5132'      },
+];
+
+// 2026-12-20 Claude 依 Timy 指示新增：備審資料說明 + 歷年優秀學員作品
+// 件數依 116 學年度大學個人申請規定整理
+const reviewItems = [
+  { no: '01', title: '修課紀錄', desc: '高中三年各科成績，由高中學校統一上傳。' },
+  { no: '02', title: '課程學習成果', desc: '課堂上完成的作業、報告與實作，每個校系最多看 3 件。' },
+  { no: '03', title: '多元表現', desc: '社團、幹部、競賽、營隊、自主學習等課堂以外的經歷。每個校系最多看 10 件，另附 800 字綜整心得。', highlight: true },
+  { no: '04', title: '學習歷程自述', desc: '包含學習歷程反思、就讀動機、未來學習計畫與生涯規劃。' },
+];
+
+const reviewUses = [
+  { title: '1. 上傳成多元表現', desc: '把小隊專題簡報整理成 PDF，搭配營隊證書，放進多元表現。' },
+  { title: '2. 寫進綜整心得', desc: '說明你在專題裡負責什麼、遇到什麼困難、怎麼解決，讓教授看到你的能力。' },
+  { title: '3. 寫進就讀動機', desc: '營隊讓你實際接觸科系內容，這段經驗可以說明你為什麼確定想讀這個系。' },
 ];
 
 const ACTIVITIES_QUERY = `*[_type == "activity"] | order(featured desc, date desc) {
@@ -322,6 +339,84 @@ export default async function ExplorationPage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ── 備審資料怎麼用 ─────────────────────── */}
+      <section className="py-20" style={{ background: 'var(--surface)' }}>
+        <div className={inner}>
+          <RevealOnScroll>
+            <SectionLabel>備審資料怎麼用</SectionLabel>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-5" style={{ color: 'var(--navy)' }}>
+              營隊專題，可以直接放進備審資料
+            </h2>
+            <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
+              大學個人申請第二階段，校系教授會書面審查每位考生的「學習歷程檔案」，也就是大家常說的備審資料。備審資料分成四大項，營隊專題最適合放在第三項「多元表現」。
+            </p>
+          </RevealOnScroll>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mt-10">
+            {reviewItems.map(({ no, title, desc, highlight }) => (
+              <div
+                key={no}
+                className="relative p-6"
+                style={{
+                  background: highlight ? 'var(--navy)' : '#fff',
+                  border: `1px solid ${highlight ? 'var(--navy)' : 'var(--border)'}`,
+                }}
+              >
+                {highlight && (
+                  <span className="absolute -top-3 right-4 text-xs font-semibold px-3 py-1" style={{ background: 'var(--accent)', color: '#fff' }}>
+                    營隊專題放這裡
+                  </span>
+                )}
+                <p className="text-xs font-bold tracking-widest" style={{ color: highlight ? 'var(--accent-light)' : 'var(--accent)' }}>{no}</p>
+                <h3 className="font-bold text-lg mt-1.5 mb-2" style={{ color: highlight ? '#fff' : 'var(--navy)' }}>{title}</h3>
+                <p className="text-sm leading-relaxed" style={{ color: highlight ? 'rgba(255,255,255,0.72)' : 'var(--muted)' }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+          <h3 className="font-bold text-lg mt-12 mb-5" style={{ color: 'var(--navy)' }}>營隊專題在備審裡的三種用法</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            {reviewUses.map(({ title, desc }) => (
+              <div key={title} className="pl-4 py-1" style={{ borderLeft: '3px solid var(--accent)' }}>
+                <p className="font-bold mb-1" style={{ color: 'var(--navy)' }}>{title}</p>
+                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
+              </div>
+            ))}
+          </div>
+          <p className="text-xs mt-8" style={{ color: 'var(--muted)' }}>
+            件數依 116 學年度大學個人申請規定整理，各校系要求不同，請以該校系簡章分則為準。
+          </p>
+        </div>
+      </section>
+
+      {/* ── 歷年優秀學員作品 ───────────────────── */}
+      <section id="student-projects" className="py-20" style={{ background: 'var(--cream)' }}>
+        <div className={inner}>
+          <RevealOnScroll>
+            <SectionLabel>歷年優秀學員作品</SectionLabel>
+            <h2 className="font-display font-bold text-3xl md:text-4xl mb-5" style={{ color: 'var(--navy)' }}>
+              兩天營隊，他們做出了這些作品
+            </h2>
+            <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
+              每一件專題都由小隊從零開始：找問題、想解法、做簡報，最後上台發表。題目橫跨電機、資管、法律、永續與音樂，正好對應他們想探索的科系。
+            </p>
+            <div className="flex gap-10 mt-8 mb-12">
+              <div>
+                <p className="font-display font-bold text-4xl leading-none" style={{ color: 'var(--navy)' }}>
+                  {campProjects.length}<span className="text-lg ml-0.5" style={{ color: 'var(--accent)' }}>件</span>
+                </p>
+                <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>小隊專題作品</p>
+              </div>
+              <div>
+                <p className="font-display font-bold text-4xl leading-none" style={{ color: 'var(--navy)' }}>
+                  {Object.keys(projectFields).length}<span className="text-lg ml-0.5" style={{ color: 'var(--accent)' }}>個</span>
+                </p>
+                <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>對應科系領域</p>
+              </div>
+            </div>
+          </RevealOnScroll>
+          <ProjectsShowcase />
         </div>
       </section>
 
