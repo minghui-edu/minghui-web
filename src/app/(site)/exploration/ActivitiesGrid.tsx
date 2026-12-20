@@ -161,7 +161,8 @@ function ActivityCard({ act, large = false }: { act: SanityActivity; large?: boo
   );
 }
 
-export function ActivitiesGrid({ activities }: { activities: SanityActivity[] }) {
+/** hideFeatured：主打活動已放在開頭大圖右側時，這裡不再重複顯示 */
+export function ActivitiesGrid({ activities, hideFeatured = false }: { activities: SanityActivity[]; hideFeatured?: boolean }) {
 
   if (activities.length === 0) {
     return (
@@ -178,7 +179,7 @@ export function ActivitiesGrid({ activities }: { activities: SanityActivity[] })
 
   return (
     <div className="flex flex-col gap-6">
-      {featuredAct && <ActivityCard act={featuredAct} large />}
+      {featuredAct && !hideFeatured && <ActivityCard act={featuredAct} large />}
 
       {visibleRest.length > 0 && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

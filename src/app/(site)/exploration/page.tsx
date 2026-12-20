@@ -204,7 +204,7 @@ export default async function ExplorationPage() {
           <div className="absolute top-0 right-0" style={{ width: '50vw', height: '100%', background: 'radial-gradient(ellipse at 80% 30%, rgba(232,144,39,0.06) 0%, transparent 65%)' }} />
         </ParallaxBg>
         <div className={`relative ${inner}`}>
-          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:items-center">
           <div>
           <FadeIn delay={0}><SectionLabel light>科系探索營隊</SectionLabel></FadeIn>
           <FadeIn delay={0.1}>
@@ -284,16 +284,16 @@ export default async function ExplorationPage() {
         </div>
       </section>
 
-      {/* ── 最新梯次 ───────────────────────────── */}
+      {/* ── 歷屆活動（主打活動已移到開頭大圖右側） ───────────────────────────── */}
       <section className="py-20" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
           <div className="text-center mb-14">
-            <SectionLabel>梯次資訊</SectionLabel>
+            <SectionLabel>活動紀錄</SectionLabel>
             <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              {activities.some((a) => a.status === '報名中') ? '熱烈報名中' : '最新特色活動'}
+              {featuredAct ? '更多營隊與講座' : '最新特色活動'}
             </h2>
           </div>
-          <ActivitiesGrid activities={activities} />
+          <ActivitiesGrid activities={activities} hideFeatured={!!featuredAct} />
         </div>
       </section>
 
