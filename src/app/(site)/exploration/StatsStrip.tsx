@@ -89,12 +89,12 @@ export default function StatsStrip({ stats }: { stats: Stat[] }) {
             </p>
             <div className="flex items-baseline gap-4 shrink-0">
               <a
-                href="#student-projects"
+                href="#review-guide"
                 onClick={() => track('stat_gallery_more', { cta_location: 'exploration_stats', item_name: gallery.key })}
                 className="text-xs underline underline-offset-4"
                 style={{ color: 'rgba(255,255,255,0.75)' }}
               >
-                看作品介紹與備審用法
+                怎麼放進備審資料
               </a>
               <button
                 type="button"

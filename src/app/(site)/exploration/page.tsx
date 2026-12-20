@@ -4,8 +4,7 @@ import Image from 'next/image';
 import { Lightbulb, Award, ChevronRight, Zap, Puzzle, FlaskConical, Bot, CheckCircle, Image as ImageIcon } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { ActivitiesGrid, type SanityActivity } from './ActivitiesGrid';
-import ProjectsShowcase from './ProjectsShowcase';
-import { campProjects, projectFields } from './campProjects';
+import { campProjects } from './campProjects';
 import FaqSection from '@/components/ui/FaqSection';
 import TestimonialsCarousel, { type Testimonial } from '@/components/home/TestimonialsCarousel';
 import { ParallaxBg } from '@/components/ui/ParallaxBg';
@@ -224,7 +223,7 @@ export default async function ExplorationPage() {
       </section>
 
       {/* ── 備審資料怎麼用 ─────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
+      <section id="review-guide" className="py-20 scroll-mt-20" style={{ background: 'var(--surface)', borderBottom: '1px solid var(--border)' }}>
         <div className={inner}>
           <RevealOnScroll>
             <SectionLabel>備審資料怎麼用</SectionLabel>
@@ -388,36 +387,6 @@ export default async function ExplorationPage() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      {/* ── 歷年優秀學員作品 ───────────────────── */}
-      <section id="student-projects" className="py-20" style={{ background: 'var(--cream)' }}>
-        <div className={inner}>
-          <RevealOnScroll>
-            <SectionLabel>歷年優秀學員作品</SectionLabel>
-            <h2 className="font-display font-bold text-3xl md:text-4xl mb-5" style={{ color: 'var(--navy)' }}>
-              兩天營隊，他們做出了這些作品
-            </h2>
-            <p className="text-base leading-relaxed max-w-3xl" style={{ color: 'var(--muted)' }}>
-              每一件專題都由小隊從零開始：找問題、想解法、做簡報，最後上台發表。題目橫跨電機、資管、法律、永續與音樂，正好對應他們想探索的科系。
-            </p>
-            <div className="flex gap-10 mt-8 mb-12">
-              <div>
-                <p className="font-display font-bold text-4xl leading-none" style={{ color: 'var(--navy)' }}>
-                  {campProjects.length}<span className="text-lg ml-0.5" style={{ color: 'var(--accent)' }}>件</span>
-                </p>
-                <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>小隊專題作品</p>
-              </div>
-              <div>
-                <p className="font-display font-bold text-4xl leading-none" style={{ color: 'var(--navy)' }}>
-                  {Object.keys(projectFields).length}<span className="text-lg ml-0.5" style={{ color: 'var(--accent)' }}>個</span>
-                </p>
-                <p className="text-xs mt-2" style={{ color: 'var(--muted)' }}>對應科系領域</p>
-              </div>
-            </div>
-          </RevealOnScroll>
-          <ProjectsShowcase />
         </div>
       </section>
 
