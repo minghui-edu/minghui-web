@@ -81,6 +81,7 @@ const REPORT = [
 const JOINT = [
   { k: '第 1 回', v: '已結束，前三名：CC、威碩、小吳' },
   { k: '第 2 回', v: '12/23（三）釋出，12/27（日）23:59 截止寄回，12/29（二）寄報告、公布前三名' },
+  { k: '考前衝刺卷', v: '1/3（日）發題本，1/10（日）23:59 截止寄回，1/13（三）寄報告' },
 ];
 
 const TOP3 = [{ name: 'CC' }, { name: '威碩' }, { name: '小吳' }];
@@ -361,7 +362,7 @@ export default function MockExamPage() {
             <LineButton location="top3_challenge" label="LINE 輸入「模擬考」領第 1 回題本" />
           </div>
           <p className="text-base font-bold" style={{ color: 'var(--navy)' }}>
-            第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣送筆記。
+            第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣送筆記。學測前最後一次是考前衝刺卷（難度高於學測）：1/3 發題本、1/10 截止。
             <a href="#joint" className="underline underline-offset-4 ml-2" style={{ color: 'var(--accent)' }}>怎麼參加</a>
           </p>
         </div>
