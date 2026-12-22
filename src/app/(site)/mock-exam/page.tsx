@@ -197,7 +197,7 @@ export default function MockExamPage() {
           <aside data-section="mock_joint" className="p-6" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderTop: '3px solid var(--accent)' }}>
             <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>想知道自己的位置</p>
             <p className="font-display font-bold text-2xl mb-1" style={{ color: '#fff' }}>第 1、2 回聯合模考</p>
-            <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>截止前寄回，收到個人報告和詳解，前三名送筆記。</p>
+            <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>截止前寄回，收到個人報告和詳解，前三名在明慧 IG、Threads 公布。</p>
             <DeadlineStatus />
             <dl className="divide-y mt-4" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
               {JOINT.map((r) => (
@@ -389,17 +389,9 @@ export default function MockExamPage() {
           <p className="text-sm p-4 mb-10" style={{ background: 'var(--cream)', color: 'var(--navy)' }}>
             圈選圈清楚、改過的擦乾淨，選填數字一格一個，非選題字跡工整；照片正面、整頁、不反光。看不清楚的地方只能以未作答計分。
           </p>
-          <h3 className="font-bold text-lg mb-4" style={{ color: 'var(--navy)' }}>第 2 回前三名送筆記</h3>
-          <div className="grid md:grid-cols-3 gap-4 mb-4">
-            {PRIZES.map((p) => (
-              <div key={p.rank} className="p-5" style={{ border: '1px solid var(--accent)' }}>
-                <p className="font-bold mb-2" style={{ color: 'var(--accent)' }}>{p.rank}</p>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--navy)' }}>{p.gift}</p>
-              </div>
-            ))}
-          </div>
+          <h3 className="font-bold text-lg mb-4" style={{ color: 'var(--navy)' }}>第 2 回前三名</h3>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
-            筆記從官網商城任選（電子檔）。排名限高三、重考生，準時寄回、用時 100 分鐘內、寫前沒看過答案。同分先比非選題，再比寄出時間。前三名用封面寫的稱呼公布。
+            前三名限高三、重考生，準時寄回、用時 100 分鐘內、寫前沒看過答案。同分先比非選題，再比寄出時間。前三名用封面寫的稱呼公布。
           </p>
         </div>
       </section>
