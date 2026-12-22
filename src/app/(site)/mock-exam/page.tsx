@@ -362,7 +362,7 @@ export default function MockExamPage() {
             <LineButton location="top3_challenge" label="LINE 輸入「模擬考」免費領題本" />
           </div>
           <p className="text-base font-bold" style={{ color: 'var(--navy)' }}>
-            第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣送筆記。學測前最後一次是考前衝刺卷（難度高於學測）：1/3 發題本、1/10 截止。
+            第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣在明慧 IG、Threads 公布。學測前最後一次是考前衝刺卷（難度高於學測）：1/3 發題本、1/10 截止。
             <a href="#joint" className="underline underline-offset-4 ml-2" style={{ color: 'var(--accent)' }}>怎麼參加</a>
           </p>
         </div>
