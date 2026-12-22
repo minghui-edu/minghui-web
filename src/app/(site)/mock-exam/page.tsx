@@ -355,11 +355,11 @@ export default function MockExamPage() {
 
           <div className="p-6 md:p-8 mb-6" style={{ background: 'var(--navy)' }}>
             <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>挑戰看看</p>
-            <p className="font-display font-bold text-xl md:text-2xl mb-3" style={{ color: '#fff' }}>第 1 回最多人失分：第 3 題分貝、第 17 題平面向量</p>
+            <p className="font-display font-bold text-xl md:text-2xl mb-3" style={{ color: '#fff' }}>第 1 回得分率最低：第 3 題分貝、第 17 題平面向量</p>
             <p className="text-sm leading-relaxed mb-5 max-w-2xl" style={{ color: 'rgba(255,255,255,0.75)' }}>
               這兩題全體大約只有六成拿到分。第 1 回題本可以免費領，自己計時寫，寫完到報告網頁輸入答案，馬上看到得分和要補的概念。
             </p>
-            <LineButton location="top3_challenge" label="LINE 輸入「模擬考」領第 1 回題本" />
+            <LineButton location="top3_challenge" label="LINE 輸入「模擬考」免費領題本" />
           </div>
           <p className="text-base font-bold" style={{ color: 'var(--navy)' }}>
             第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣送筆記。學測前最後一次是考前衝刺卷（難度高於學測）：1/3 發題本、1/10 截止。
