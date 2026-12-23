@@ -36,7 +36,7 @@ a.btn{display:inline-block;margin:.5rem;padding:.8rem 1.4rem;font-weight:600;col
 <body><main>
 <h1>${title}報告網頁 ${opensLabel} 開放</h1>
 <p>${title}是明慧免費聯合模考，截止寄回前不公布答案。${opensLabel}起，回到這個網址輸入答案，就能拿到計分與分析報告。</p>
-<p>還沒參加的話，現在寄回還來得及排 PR。</p>
+<p>還沒參加的話，截止前寄回就能收到個人報告。</p>
 <a class="btn" style="background:#06C755" href="${line}">LINE 輸入「模擬考」領題本</a>
 <a class="btn" style="border:1px solid rgba(255,255,255,.4)" href="https://www.minghuiedu.com/mock-exam">看參加方式</a>
 </main></body></html>`;
