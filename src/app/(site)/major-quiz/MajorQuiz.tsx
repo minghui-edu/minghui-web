@@ -2,18 +2,16 @@
 
 import { useEffect, useRef } from 'react';
 import './major-quiz.css';
+// 直接打包進頁面，點進來時已隨頁面預先載入，不用等第二次下載（原本 dynamic import 會卡一下）
+import { mountQuiz } from './quizEngine';
 
 export default function MajorQuiz() {
   const ref = useRef<HTMLElement>(null);
 
   useEffect(() => {
-    let cleanup: (() => void) | undefined;
-    let cancelled = false;
-    import('./quizEngine').then(({ mountQuiz }) => {
-      if (!cancelled && ref.current) cleanup = mountQuiz(ref.current);
-    });
+    if (!ref.current) return;
+    const cleanup: (() => void) | undefined = mountQuiz(ref.current);
     return () => {
-      cancelled = true;
       cleanup?.();
     };
   }, []);
