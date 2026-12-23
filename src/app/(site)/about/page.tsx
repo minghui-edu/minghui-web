@@ -124,6 +124,12 @@ const coreValues = [
 
 const mediaItems = [
   {
+    outlet: 'ETtoday 雲論',
+    title: '考場口訣能信嗎？五年學測算給你看，規律最明顯的是數學：明慧教育創辦人賴森奎投書（2026/12/20）',
+    href: 'https://forum.ettoday.net/news/3291272',
+    image: 'https://cdn2.ettoday.net/images/2742/e2742559.jpg',
+  },
+  {
     outlet: '工商時報',
     title: '人機協作新時代 財經新聞更接地氣：明慧教育創辦人賴森奎受訪（2026/12/2）',
     href: 'https://www.ctee.com.tw/news/20261202700123-439901',
