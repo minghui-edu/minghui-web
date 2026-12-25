@@ -13,6 +13,7 @@ import { notesForArticle } from '@/lib/subjectNotes';
 import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
+import { ArticleActions, getArticleActions, splitForActions } from './ArticleActions';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -182,7 +183,10 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const modified = article.updatedAt ?? article.publishedAt;
   const authorUrl = article.author?.id ? `/tutor/${article.author.id}` : undefined;
   const faq = extractFaq(article.body);
-  const [bodyTop, bodyRest] = splitForTopCta(article.body);
+  // 指定文章用自己的前段與文中按鈕，取代前段推薦卡
+  const actions = getArticleActions(slug);
+  const parts = actions ? splitForActions(article.body, actions.mid?.before) : null;
+  const [bodyTop, bodyRest] = parts ? [parts.intro, parts.middle] : splitForTopCta(article.body);
   const firstNote = subjectNotes[0];
   const topCta: TopCta =
     article.category === 'exploration'
@@ -323,7 +327,9 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="article-body">
           <PortableText value={bodyTop} components={bodyComponentsFor(slug)} />
         </div>
-        {trialNote ? (
+        {actions ? (
+          <ArticleActions block={actions.front} location="article_top" slug={slug} />
+        ) : trialNote ? (
           <div
             className="not-prose my-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6"
             style={{ background: 'var(--cream)', border: '1px solid var(--border)', borderLeft: '4px solid #06C755' }}
@@ -425,6 +431,14 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         <div className="article-body">
           <PortableText value={bodyRest} components={bodyComponentsFor(slug)} />
         </div>
+        {actions?.mid && parts && parts.rest.length > 0 && (
+          <>
+            <ArticleActions block={actions.mid} location="article_mid" slug={slug} />
+            <div className="article-body">
+              <PortableText value={parts.rest} components={bodyComponentsFor(slug)} />
+            </div>
+          </>
+        )}
 
         {subjectNotes.length > 0 && (
           <section data-section="article_notes" className="mt-12" aria-labelledby="subject-notes-heading">
