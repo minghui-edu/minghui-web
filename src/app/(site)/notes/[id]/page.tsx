@@ -323,6 +323,20 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 <ShoppingCart aria-hidden="true" size={17} />
                 立即購買
               </a>
+              {bundle && bundleOriginal != null && (
+                <a
+                  href={bundle.url!}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="note_purchase_click"
+                  data-cta-location="page_hero_bundle"
+                  data-item-name={bundle.id}
+                  className="inline-flex items-center py-1 text-sm font-semibold underline underline-offset-4 hover:no-underline md:text-right"
+                  style={{ color: 'var(--accent-light)' }}
+                >
+                  {bundle.name} NT$ {bundle.price.toLocaleString()}，省 {(bundleOriginal - bundle.price).toLocaleString()} 元 →
+                </a>
+              )}
               <p className="text-xs leading-relaxed md:text-right" style={{ color: 'rgba(255,255,255,0.6)' }}>
                 付款後到官方 LINE 輸入「已付款」，一天內寄出 PDF
                 <br />
