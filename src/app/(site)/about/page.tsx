@@ -124,6 +124,12 @@ const coreValues = [
 
 const mediaItems = [
   {
+    outlet: '自由時報 自由評論網',
+    title: '數B答對率五年一直降，文組考生先穩基本盤：明慧教育創辦人賴森奎解析五年數學B（2026/12/21）',
+    href: 'https://talk.ltn.com.tw/article/breakingnews/5678585',
+    image: 'https://img.ltn.com.tw/Upload/talk/page/800S/2026/12/20/phpJe6IHg.jpg',
+  },
+  {
     outlet: 'ETtoday 雲論',
     title: '考場口訣能信嗎？五年學測算給你看，規律最明顯的是數學：明慧教育創辦人賴森奎解析五年學測（2026/12/20）',
     href: 'https://forum.ettoday.net/news/3291272',

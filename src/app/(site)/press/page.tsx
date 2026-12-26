@@ -23,6 +23,7 @@ export const metadata: Metadata = {
 };
 
 const PAST_MEDIA = [
+  { outlet: '自由時報 自由評論網', date: '2026/12', kind: '專文', title: '數B答對率五年一直降 文組考生先穩基本盤', href: 'https://talk.ltn.com.tw/article/breakingnews/5678585' },
   { outlet: 'ETtoday 雲論', date: '2026/12', kind: '專文', title: '考場口訣能信嗎？五年學測算給你看 規律最明顯的是數學', href: 'https://forum.ettoday.net/news/3291272' },
   { outlet: '工商時報', date: '2026/12', kind: '受訪', title: '人機協作新時代 財經新聞更接地氣', href: 'https://www.ctee.com.tw/news/20261202700123-439901' },
   { outlet: '壹電視 NEXT TV', date: '2021', kind: '受訪', title: '「黃金家教」台大碩士生專題', href: 'https://www.youtube.com/watch?v=5OYc3CdTUEQ' },
@@ -317,7 +318,7 @@ export default function PressPage() {
               </figcaption>
             </figure>
             <p className="leading-relaxed" style={{ color: 'var(--muted)' }}>
-              國立臺灣大學學士、碩士，北京大學生物醫學博士班。高中家教 12 年，創辦 DELC 科系探索營並舉辦十屆，經營 YouTube 頻道「Go To NTU 奎哥我要上台大」。曾接受工商時報、壹電視、民視、1111 人力銀行等媒體採訪，並在 ETtoday 雲論發表學測專文。
+              國立臺灣大學學士、碩士，北京大學生物醫學博士班。高中家教 12 年，創辦 DELC 科系探索營並舉辦十屆，經營 YouTube 頻道「Go To NTU 奎哥我要上台大」。曾接受工商時報、壹電視、民視、1111 人力銀行等媒體採訪，並在 ETtoday 雲論、自由時報自由評論網發表學測專文。
             </p>
             <h3 className="font-bold mt-6 mb-3" style={{ color: 'var(--navy)' }}>受訪與報導</h3>
             <ul className="space-y-2 text-sm mb-2" style={{ color: 'var(--muted)' }}>
