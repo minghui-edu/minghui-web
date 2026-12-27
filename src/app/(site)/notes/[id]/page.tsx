@@ -10,6 +10,8 @@ import NoteCarousel, { type CarouselEndCard } from '@/components/ui/NoteCarousel
 import PaymentHelp from '@/components/ui/PaymentHelp';
 import { JsonLd } from '@/components/JsonLd';
 import { bundleForNote, lineMessageUrl } from '@/lib/noteBundles';
+import { demoForNote } from '@/lib/noteDemos';
+import NoteDemoQuiz from '@/components/notes/NoteDemoQuiz';
 
 /* ─── Shared layout token ───────────────────── */
 const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
@@ -106,6 +108,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
   const trialHref = note.trialKeyword ? lineMessageUrl(note.trialKeyword) : null;
   const trialLabel = `免費試讀${note.trialPages ? ` ${note.trialPages} 頁` : ''}`;
   const bundle = bundleForNote(id);
+  const demo = demoForNote(id);
   const bundleOriginal = bundle && note.price != null ? note.price * bundle.slugs.length : null;
   const paperLabel = note.paperPrice != null ? `購買紙本版 NT$ ${note.paperPrice.toLocaleString()}` : '購買紙本版';
 
@@ -424,6 +427,18 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   合購
                 </span>
               </a>
+            )}
+
+            {/* 一題示範：先作答，再看筆記哪一節能解 */}
+            {demo && (
+              <div data-section="note_demo" id="demo"
+                className="p-5 sm:p-8 scroll-mt-24"
+                style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
+              >
+                <h2 className="font-display font-bold text-lg mb-1" style={{ color: 'var(--navy)' }}>一題真題，看這本筆記怎麼用</h2>
+                <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>先自己選答案，再看筆記哪一節能解這題。</p>
+                <NoteDemoQuiz demoId={demo.id} location="note_page" />
+              </div>
             )}
 
             {/* ② 新版結構化說明（三欄），若都未填則 fallback 顯示舊 description */}

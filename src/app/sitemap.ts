@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { sanityClient } from '@/lib/sanity/client';
 import { TOOLS } from '@/lib/tools/defs';
+import { NOTE_DEMOS } from '@/lib/noteDemos';
 
 const BASE_URL = 'https://www.minghuiedu.com';
 
@@ -27,6 +28,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${BASE_URL}/portfolio-review`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/mock-exam`, changeFrequency: 'weekly', priority: 0.7 },
     { url: `${BASE_URL}/press`, changeFrequency: 'weekly', priority: 0.6 },
+    { url: `${BASE_URL}/which-note`, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${BASE_URL}/try`, changeFrequency: 'monthly', priority: 0.7 },
+    ...NOTE_DEMOS.map((d) => ({ url: `${BASE_URL}/try/${d.id}`, changeFrequency: 'monthly' as const, priority: 0.65 })),
     { url: `${BASE_URL}/privacy`, changeFrequency: 'yearly', priority: 0.2 },
     ...TOOLS.map((t) => ({ url: `${BASE_URL}/tools/${t.slug}`, changeFrequency: 'monthly' as const, priority: 0.65 })),
   ];

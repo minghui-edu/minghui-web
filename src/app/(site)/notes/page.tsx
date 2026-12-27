@@ -180,6 +180,14 @@ export default async function NotesPage() {
               免費試讀（LINE 輸入「試閱」）
             </TrackedLink>
           </div>
+          <p className="mt-5 text-sm flex flex-wrap gap-x-6 gap-y-2">
+            <Link href="/which-note" data-track="cta_click" data-cta-location="notes_hero" data-item-name="which_note" className="underline underline-offset-4" style={{ color: 'var(--accent-light)' }}>
+              不知道買哪本？看選書表
+            </Link>
+            <Link href="/try" data-track="cta_click" data-cta-location="notes_hero" data-item-name="try" className="underline underline-offset-4" style={{ color: 'var(--accent-light)' }}>
+              先試一題真題，再決定
+            </Link>
+          </p>
           <ul className="mt-8 grid gap-2 max-w-3xl">
             {trustPoints.map((t) => (
               <li key={t} className="text-sm flex gap-2" style={{ color: 'rgba(255,255,255,0.6)' }}>
