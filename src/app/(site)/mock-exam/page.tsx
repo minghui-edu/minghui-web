@@ -190,7 +190,7 @@ export default function MockExamPage() {
 
           {/* 聯合模考 */}
           <aside data-section="mock_joint" className="p-6" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderTop: '3px solid var(--accent)' }}>
-            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>第 3 次聯合模考｜學測前最後一次</p>
+            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>第 3 次聯合模考</p>
             <p className="font-display font-bold text-2xl mb-1" style={{ color: '#fff' }}>考前衝刺卷，現在開放</p>
             <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>截止前寄回，收到個人報告和詳解，前三名在明慧 IG、Threads 公布。</p>
             <DeadlineStatus />
@@ -357,7 +357,7 @@ export default function MockExamPage() {
             <LineButton location="top3_challenge" label="LINE 輸入「模擬考」免費領題本" />
           </div>
           <p className="text-base font-bold" style={{ color: 'var(--navy)' }}>
-            第 3 次聯合模考是考前衝刺卷，難度高於學測，也是學測前最後一次：12/28（一）發題本、1/1（五）23:59 截止、1/3（日）收到報告，前三名一樣在明慧 IG、Threads 公布。
+            第 3 次聯合模考是考前衝刺卷，難度高於學測：12/28（一）發題本、1/1（五）23:59 截止、1/3（日）收到報告，前三名一樣在明慧 IG、Threads 公布。
             <a href="#joint" className="underline underline-offset-4 ml-2" style={{ color: 'var(--accent)' }}>怎麼參加</a>
           </p>
         </div>
