@@ -28,7 +28,7 @@ type Paper = {
 
 const FREE: Paper[] = [
   { tag: '全範圍', name: '第 1 回', spec: '20 題・100 分鐘', level: '比學測簡單（熱身卷）', date: '聯合模考 12/20（日）截止，12/22 公布前三名', start: '2026-12-15T00:00:00+08:00', end: '2026-12-20T23:59:59+08:00', note: '現在可以自己寫，寫完到報告網頁對答案', url: 'minghuiedu.com/mock/1' },
-  { tag: '全範圍', name: '第 2 回', spec: '20 題・100 分鐘', level: '比照學測', date: '12/23（三）發題本，12/27（日）23:59 截止寄回，12/29（二）寄報告', start: '2026-12-23T00:00:00+08:00', end: '2026-12-27T23:59:59+08:00', note: '截止後 12/28 起開放報告網頁', url: 'minghuiedu.com/mock/2' },
+  { tag: '全範圍', name: '第 2 回', spec: '20 題・100 分鐘', level: '比照學測', date: '聯合模考 12/27（日）截止，前三名已公布', start: '2026-12-23T00:00:00+08:00', end: '2026-12-27T23:59:59+08:00', note: '現在可以自己寫，寫完到報告網頁對答案', url: 'minghuiedu.com/mock/2' },
   { tag: '分冊卷', name: '分冊 A　第一冊', spec: '12 題・60 分鐘', level: '比照學測', date: '已釋出', always: '隨時可寫', note: '數與式、指數與對數、多項式函數、直線與圓', url: 'minghuiedu.com/mock/a' },
   { tag: '分冊卷', name: '分冊 B　第二冊', spec: '12 題・60 分鐘', level: '比照學測', date: '已釋出', always: '隨時可寫', note: '數列與級數、數據分析、排列組合與機率、三角比', url: 'minghuiedu.com/mock/b' },
 ];
@@ -79,23 +79,18 @@ const REPORT = [
 ];
 
 const JOINT = [
+  { k: '第 3 次｜考前衝刺卷', v: '12/28（一）發題本，1/1（五）23:59 截止寄回，1/3（日）寄報告、公布前三名。難度高於學測' },
+  { k: '第 2 回', v: '已結束，前三名：威碩、CC、睿' },
   { k: '第 1 回', v: '已結束，前三名：CC、威碩、小吳' },
-  { k: '第 2 回', v: '12/23（三）釋出，12/27（日）23:59 截止寄回，12/29（二）寄報告、公布前三名' },
-  { k: '考前衝刺卷', v: '1/3（日）發題本，1/10（日）23:59 截止寄回，1/13（三）寄報告' },
 ];
 
-const TOP3 = [{ name: 'CC' }, { name: '威碩' }, { name: '小吳' }];
+/** 第 2 回前三名；第 1 回前三名寫在下方一行 */
+const TOP3 = [{ name: '威碩' }, { name: 'CC' }, { name: '睿' }];
 
 const SAMPLES = [
   { src: '/mock-exam/report-advice.jpg', h: 595, cap: '怎麼進步：老師寫給你的建議', note: '看完你的計算過程，寫出失分原因和學測前的準備方向。' },
   { src: '/mock-exam/report-mistake.jpg', h: 1047, cap: '錯題對照：你的作答和詳解並排', note: '你在卷子上寫的過程放左邊，標出哪一步出錯。' },
   { src: '/mock-exam/report-similar.jpg', h: 1010, cap: '類題：照你的錯題出題', note: '每一道錯題配一題同觀念的新題，答案在最後一頁。' },
-];
-
-const PRIZES = [
-  { rank: '第 1 名', gift: '明慧筆記任選 3 本＋數學A分冊模擬卷' },
-  { rank: '第 2 名', gift: '明慧筆記任選 2 本＋數學A分冊模擬卷' },
-  { rank: '第 3 名', gift: '明慧筆記任選 1 本＋數學A分冊模擬卷' },
 ];
 
 function LineButton({ location, label }: { location: string; label: string }) {
@@ -195,10 +190,11 @@ export default function MockExamPage() {
 
           {/* 聯合模考 */}
           <aside data-section="mock_joint" className="p-6" style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)', borderTop: '3px solid var(--accent)' }}>
-            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>想知道自己的位置</p>
-            <p className="font-display font-bold text-2xl mb-1" style={{ color: '#fff' }}>第 1、2 回聯合模考</p>
+            <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>第 3 次聯合模考｜學測前最後一次</p>
+            <p className="font-display font-bold text-2xl mb-1" style={{ color: '#fff' }}>考前衝刺卷，現在開放</p>
             <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.7)' }}>截止前寄回，收到個人報告和詳解，前三名在明慧 IG、Threads 公布。</p>
             <DeadlineStatus />
+            <div className="mt-4"><LineButton location="joint3" label="LINE 輸入「模擬考」領題本" /></div>
             <dl className="divide-y mt-4" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
               {JOINT.map((r) => (
                 <div key={r.k} className="py-2.5 text-sm" style={{ borderColor: 'rgba(255,255,255,0.1)' }}>
@@ -207,7 +203,7 @@ export default function MockExamPage() {
                 </div>
               ))}
             </dl>
-            <a href="#top3" className="text-xs underline underline-offset-4 mt-3 inline-block" style={{ color: 'rgba(255,255,255,0.7)' }}>第 1 回前三名、怎麼寄回</a>
+            <a href="#top3" className="text-xs underline underline-offset-4 mt-3 inline-block" style={{ color: 'rgba(255,255,255,0.7)' }}>第 2 回前三名、怎麼寄回</a>
           </aside>
         </div>
       </section>
@@ -323,21 +319,20 @@ export default function MockExamPage() {
         </div>
       </section>
 
-      {/* ── 第 1 回前三名 ── */}
+      {/* ── 第 2 回前三名 ── */}
       <section id="top3" data-section="mock_top3" className="py-16" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
-          <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent)' }}>12/22 公布</p>
-          <h2 className="font-display font-bold text-2xl md:text-3xl mb-6" style={{ color: 'var(--navy)' }}>第 1 回聯合模考前三名</h2>
+          <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent)' }}>12/28 公布</p>
+          <h2 className="font-display font-bold text-2xl md:text-3xl mb-6" style={{ color: 'var(--navy)' }}>第 2 回聯合模考前三名</h2>
           <div className="grid md:grid-cols-3 gap-4 mb-4">
             {TOP3.map((t, i) => (
               <div key={t.name} className="bg-white p-5" style={{ border: '1px solid var(--border)', borderTop: '3px solid var(--accent)' }}>
                 <p className="text-sm font-semibold mb-1" style={{ color: 'var(--accent)' }}>第 {i + 1} 名</p>
-                <p className="font-display font-bold text-2xl mb-2" style={{ color: 'var(--navy)' }}>{t.name}</p>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{PRIZES[i].gift}</p>
+                <p className="font-display font-bold text-2xl" style={{ color: 'var(--navy)' }}>{t.name}</p>
               </div>
             ))}
           </div>
-          <p className="text-sm mb-12" style={{ color: 'var(--muted)' }}>恭喜三位！依公告規則，同分先比非選題，再比寄出時間。得獎同學請直接回覆報告信，告訴我們想選的筆記。</p>
+          <p className="text-sm mb-12" style={{ color: 'var(--muted)' }}>恭喜三位！依公告規則，同分先比非選題，再比寄出時間。第 1 回前三名：CC、威碩、小吳。</p>
 
           <h3 className="font-bold text-xl mb-2" style={{ color: 'var(--navy)' }}>每位寄回的同學，都收到這樣一份報告</h3>
           <p className="text-sm mb-6 max-w-2xl" style={{ color: 'var(--muted)' }}>
@@ -355,14 +350,14 @@ export default function MockExamPage() {
 
           <div className="p-6 md:p-8 mb-6" style={{ background: 'var(--navy)' }}>
             <p className="text-xs font-semibold tracking-[0.15em] mb-2" style={{ color: 'var(--accent-light)' }}>挑戰看看</p>
-            <p className="font-display font-bold text-xl md:text-2xl mb-3" style={{ color: '#fff' }}>第 1 回得分率最低：第 3 題分貝、第 17 題平面向量</p>
+            <p className="font-display font-bold text-xl md:text-2xl mb-3" style={{ color: '#fff' }}>第 2 回得分率最低：第 3 題線面夾角、第 4 題合併標準差、第 17 題圓內接四邊形</p>
             <p className="text-sm leading-relaxed mb-5 max-w-2xl" style={{ color: 'rgba(255,255,255,0.75)' }}>
-              這兩題全體大約只有六成拿到分。第 1 回題本可以免費領，自己計時寫，寫完到報告網頁輸入答案，馬上看到得分和要補的概念。
+              這三題大約只有一半的同學拿到分。第 2 回題本可以免費領，自己計時寫，寫完到報告網頁輸入答案，馬上看到得分和要補的概念。
             </p>
             <LineButton location="top3_challenge" label="LINE 輸入「模擬考」免費領題本" />
           </div>
           <p className="text-base font-bold" style={{ color: 'var(--navy)' }}>
-            第 2 回難度比照學測：12/23（三）發題本、12/27（日）23:59 截止、12/29（二）收到報告，前三名一樣在明慧 IG、Threads 公布。學測前最後一次是考前衝刺卷（難度高於學測）：1/3 發題本、1/10 截止。
+            第 3 次聯合模考是考前衝刺卷，難度高於學測，也是學測前最後一次：12/28（一）發題本、1/1（五）23:59 截止、1/3（日）收到報告，前三名一樣在明慧 IG、Threads 公布。
             <a href="#joint" className="underline underline-offset-4 ml-2" style={{ color: 'var(--accent)' }}>怎麼參加</a>
           </p>
         </div>
@@ -371,25 +366,25 @@ export default function MockExamPage() {
       {/* ── 聯合模考 ── */}
       <section id="joint" data-section="mock_joint_detail" className="py-16" style={{ background: 'var(--surface)' }}>
         <div className={inner}>
-          <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: 'var(--navy)' }}>第 2 回聯合模考：寄回拿個人報告</h2>
+          <h2 className="font-display font-bold text-2xl md:text-3xl mb-3" style={{ color: 'var(--navy)' }}>第 3 次聯合模考（考前衝刺卷）：寄回拿個人報告</h2>
           <p className="text-sm mb-6 max-w-2xl" style={{ color: 'var(--muted)' }}>
-            第 2 回截止前不公布答案。想知道自己在所有參加者中的位置，12/27（日）23:59 前照下面方式寄回；過了截止日，一樣可以自己寫、用報告網頁對答案。
+            LINE 輸入「模擬考」領題本。截止前不公布答案，1/1（五）23:59 前照下面方式寄回，1/3（日）收到個人報告和完整詳解。
           </p>
           <ol className="space-y-3 mb-6 max-w-3xl">
             <li className="text-sm leading-relaxed" style={{ color: 'var(--navy)' }}>
-              <b>1.</b> 計時 100 分鐘，答案直接寫在題本上，封面填稱呼與用時。
+              <b>1.</b> 計時 100 分鐘，答案直接寫在題本上，選擇題圈在「作答」列，封面填稱呼與用時。
             </li>
             <li className="text-sm leading-relaxed" style={{ color: 'var(--navy)' }}>
               <b>2.</b> 截止前把封面和每一頁拍照或掃描成 PDF，寄到 timy@minghuiedu.com，主旨寫「模擬考＋你的稱呼」。
             </li>
             <li className="text-sm leading-relaxed" style={{ color: 'var(--navy)' }}>
-              <b>3.</b> 公布日回信寄你的個人報告（你在全體中的位置、參考級分、老師看完計算過程寫的改進建議、照錯題出的類題）和完整詳解，同一天在明慧 IG、Threads 公布前三名。
+              <b>3.</b> 1/3（日）回信寄你的個人報告（每題得失、參考級分、老師看完計算過程寫的改進建議、照錯題出的類題）和完整詳解，同一天在明慧 IG、Threads 公布前三名。
             </li>
           </ol>
           <p className="text-sm p-4 mb-10" style={{ background: 'var(--cream)', color: 'var(--navy)' }}>
             圈選圈清楚、改過的擦乾淨，選填數字一格一個，非選題字跡工整；照片正面、整頁、不反光。看不清楚的地方只能以未作答計分。
           </p>
-          <h3 className="font-bold text-lg mb-4" style={{ color: 'var(--navy)' }}>第 2 回前三名</h3>
+          <h3 className="font-bold text-lg mb-4" style={{ color: 'var(--navy)' }}>第 3 次前三名怎麼選</h3>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
             前三名限高三、重考生，準時寄回、用時 100 分鐘內、寫前沒看過答案。同分先比非選題，再比寄出時間。前三名用封面寫的稱呼公布。
           </p>
