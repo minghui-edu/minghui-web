@@ -280,7 +280,7 @@ export default async function NotesPage() {
                             {item.subject?.[0] ?? '筆'}
                           </span>
                         )}
-                        {/* 熱門：只有後台填了蝦皮售出數的筆記才標 */}
+                        {/* 熱門：只有後台填了售出數的筆記才標 */}
                         {item.shopeeSold && (
                           <span className="absolute bottom-3 left-3 text-sm font-bold px-3 py-1" style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
                             熱門筆記
@@ -297,7 +297,7 @@ export default async function NotesPage() {
                         </h3>
                         {item.shopeeSold && (
                           <p className="text-sm font-semibold mb-2" style={{ color: 'var(--navy)' }}>
-                            蝦皮已售出 {item.shopeeSold} 本
+                            已售出 {item.shopeeSold} 本
                             {item.shopeeRating != null && <>・<span aria-hidden="true" style={{ color: 'var(--accent)' }}>★</span> {item.shopeeRating} 星</>}
                           </p>
                         )}
