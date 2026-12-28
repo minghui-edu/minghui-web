@@ -5,7 +5,8 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, X, ZoomIn } from 'lucide-react';
 import { track } from '@/lib/analytics';
 
-type CarouselImage = { src: string; alt: string };
+/** ratio＝寬／高，框會跟著每張圖的比例走，內頁不裁切 */
+type CarouselImage = { src: string; alt: string; ratio: number };
 
 /** 輪播最後一張「看更多」卡片：試讀或購買 */
 export type CarouselEndCard = {
@@ -28,6 +29,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
   const [lightbox, setLightbox] = useState<number | null>(null);
   const [lbVisible, setLbVisible] = useState(false);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  const lbScroll = useRef<HTMLDivElement>(null);
   const seenPages = useRef(new Set<number>([0]));
 
   // 翻頁追蹤：每一張第一次被看到時送一次（第 1 張不送）
@@ -109,6 +111,9 @@ export default function NoteCarousel({ images, endCard }: Props) {
     return () => window.removeEventListener('note-preview', onOpen);
   }, [images.length, openLightbox]);
 
+  // 放大檢視換頁時回到頁首
+  useEffect(() => { lbScroll.current?.scrollTo(0, 0); }, [lightbox]);
+
   useEffect(() => {
     if (lightbox === null) return;
     document.body.style.overflow = 'hidden';
@@ -129,11 +134,13 @@ export default function NoteCarousel({ images, endCard }: Props) {
   return (
     <>
       {/* ── Carousel ───────────────────────────── */}
-      <div className="select-none" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+      {/* 桌機：縮圖在左、大圖在右；手機：大圖在上、縮圖在下 */}
+      <div className="select-none flex flex-col lg:flex-row-reverse lg:justify-center lg:items-start gap-3 lg:gap-6">
+        <div className="relative w-full lg:max-w-[760px]" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
         {onEnd && endCard ? (
           <div
-            className="relative w-full flex flex-col items-center justify-center text-center px-6"
-            style={{ aspectRatio: '1/1', background: 'var(--navy)', border: '1px solid var(--border)' }}
+            className="relative w-full aspect-square lg:aspect-[4/3] flex flex-col items-center justify-center text-center px-6"
+            style={{ background: 'var(--navy)', border: '1px solid var(--border)' }}
           >
             <p className="font-display font-bold text-xl mb-2" style={{ color: '#fff' }}>{endCard.title}</p>
             {endCard.sub && (
@@ -173,7 +180,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
           type="button"
           className="relative w-full overflow-hidden cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 active:brightness-90"
           style={{
-            aspectRatio: '1/1',
+            aspectRatio: images[current].ratio,
             background: 'rgba(11,10,63,0.04)',
             border: '1px solid var(--border)',
             touchAction: 'manipulation',
@@ -190,11 +197,11 @@ export default function NoteCarousel({ images, endCard }: Props) {
             alt={images[current].alt}
             fill
             className="object-contain"
-            sizes="(max-width: 768px) 100vw, 560px"
+            sizes="(max-width: 1024px) 100vw, 760px"
             priority={current === 0}
           />
           <div
-            className="absolute bottom-3 right-3 flex items-center gap-1 px-2 py-1 text-[11px] font-medium pointer-events-none"
+            className="absolute bottom-3 right-3 flex items-center gap-1 px-2 py-1 text-[11px] lg:text-sm font-medium pointer-events-none"
             style={{ background: 'rgba(0,0,0,0.48)', color: '#fff' }}
           >
             <ZoomIn size={11} aria-hidden="true" />
@@ -204,7 +211,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
             <span
               aria-hidden="true"
               onClick={(e) => { e.stopPropagation(); next(); }}
-              className="absolute bottom-3 left-3 text-[11px] font-medium px-2 py-1 cursor-pointer"
+              className="absolute bottom-3 left-3 text-[11px] lg:text-sm font-medium px-2 py-1 cursor-pointer"
               style={{ background: 'rgba(0,0,0,0.48)', color: '#fff' }}
             >
               {current + 1} / {total} ›
@@ -219,7 +226,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
             <button
               type="button"
               onClick={prev}
-              className="absolute left-0 top-1/2 -translate-y-1/2 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:brightness-125 active:scale-90"
+              className="absolute left-0 top-[min(50%,320px)] -translate-y-1/2 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:brightness-125 active:scale-90"
               style={{
                 width: '44px',
                 height: '44px',
@@ -236,7 +243,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
             <button
               type="button"
               onClick={next}
-              className="absolute right-0 top-1/2 -translate-y-1/2 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:brightness-125 active:scale-90"
+              className="absolute right-0 top-[min(50%,320px)] -translate-y-1/2 flex items-center justify-center focus-visible:outline focus-visible:outline-2 focus-visible:outline-white hover:brightness-125 active:scale-90"
               style={{
                 width: '44px',
                 height: '44px',
@@ -253,9 +260,11 @@ export default function NoteCarousel({ images, endCard }: Props) {
           </>
         )}
 
+        </div>
+
         {/* Thumbnails */}
         {total > 1 && (
-          <div className="flex gap-2 mt-3 overflow-x-auto pb-1">
+          <div className="flex gap-2 overflow-x-auto pb-1 lg:grid lg:grid-cols-2 lg:gap-3 lg:shrink-0 lg:overflow-visible lg:pb-0">
             {images.map((img, i) => (
               <button
                 key={i}
@@ -263,20 +272,18 @@ export default function NoteCarousel({ images, endCard }: Props) {
                 onClick={() => setCurrent(i)}
                 aria-label={`第 ${i + 1} 張`}
                 aria-pressed={i === current}
-                className="relative shrink-0 overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 hover:opacity-80 active:scale-95"
+                className="relative shrink-0 w-[60px] h-[84px] lg:w-[92px] lg:h-[130px] overflow-hidden focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 hover:opacity-80 active:scale-95"
                 style={{
-                  width: '60px',
-                  height: '60px',
-                  border: i === current ? '2px solid var(--accent)' : '2px solid transparent',
+                  border: i === current ? '2px solid var(--accent)' : '2px solid var(--border)',
                   background: 'rgba(11,10,63,0.04)',
-                  opacity: i === current ? 1 : 0.5,
+                  opacity: i === current ? 1 : 0.7,
                   touchAction: 'manipulation',
                   WebkitTapHighlightColor: 'transparent',
                   transition: 'opacity 150ms ease, border-color 150ms ease, transform 100ms ease',
                   outlineColor: 'var(--accent)',
                 }}
               >
-                <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="60px" />
+                <Image src={img.src} alt={img.alt} fill className="object-cover object-top" sizes="92px" />
               </button>
             ))}
             {endCard && (
@@ -285,10 +292,8 @@ export default function NoteCarousel({ images, endCard }: Props) {
                 onClick={() => setCurrent(images.length)}
                 aria-label="看更多"
                 aria-pressed={onEnd}
-                className="shrink-0 flex items-center justify-center text-[11px] font-semibold leading-tight text-center"
+                className="shrink-0 w-[60px] h-[84px] lg:w-[92px] lg:h-[130px] flex items-center justify-center text-[11px] lg:text-sm font-semibold leading-tight text-center"
                 style={{
-                  width: '60px',
-                  height: '60px',
                   background: 'var(--navy)',
                   color: '#fff',
                   border: onEnd ? '2px solid var(--accent)' : '2px solid transparent',
@@ -319,12 +324,13 @@ export default function NoteCarousel({ images, endCard }: Props) {
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEndLb}
         >
-          {/* Image */}
+          {/* Image：整頁照寬度放大，超過螢幕高度就上下捲動 */}
+          <div ref={lbScroll} className="absolute inset-0 overflow-y-auto flex py-6 sm:py-10" style={{ overscrollBehavior: 'contain' }}>
           <div
-            className="relative"
+            className="relative m-auto shrink-0 bg-white"
             style={{
-              width: 'min(90vw, 640px)',
-              height: 'min(90vh, 640px)',
+              width: 'min(94vw, 1000px)',
+              aspectRatio: images[lightbox].ratio,
               transform: lbVisible ? 'scale(1)' : 'scale(0.95)',
               transition: 'transform 200ms ease',
             }}
@@ -335,8 +341,9 @@ export default function NoteCarousel({ images, endCard }: Props) {
               alt={images[lightbox].alt}
               fill
               className="object-contain"
-              sizes="90vw"
+              sizes="94vw"
             />
+          </div>
           </div>
 
           {/* Counter */}
@@ -346,7 +353,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
               onClick={(e) => { e.stopPropagation(); nextLb(); }}
               aria-label="下一張"
               className="absolute bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium px-3 py-1"
-              style={{ background: 'rgba(255,255,255,0.1)', color: 'rgba(255,255,255,0.6)' }}
+              style={{ background: 'rgba(0,0,0,0.6)', color: '#fff' }}
             >
               {lightbox + 1} / {images.length} ›
             </button>
@@ -360,7 +367,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
             style={{
               width: '48px',
               height: '48px',
-              background: 'rgba(255,255,255,0.1)',
+              background: 'rgba(0,0,0,0.55)',
               color: '#fff',
               touchAction: 'manipulation',
               WebkitTapHighlightColor: 'transparent',
@@ -381,7 +388,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
                 style={{
                   width: '48px',
                   height: '48px',
-                  background: 'rgba(255,255,255,0.1)',
+                  background: 'rgba(0,0,0,0.55)',
                   color: '#fff',
                   touchAction: 'manipulation',
                   WebkitTapHighlightColor: 'transparent',
@@ -398,7 +405,7 @@ export default function NoteCarousel({ images, endCard }: Props) {
                 style={{
                   width: '48px',
                   height: '48px',
-                  background: 'rgba(255,255,255,0.1)',
+                  background: 'rgba(0,0,0,0.55)',
                   color: '#fff',
                   touchAction: 'manipulation',
                   WebkitTapHighlightColor: 'transparent',

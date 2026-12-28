@@ -20,7 +20,7 @@ export default function PaymentHelp({ align = 'left', location }: { align?: 'lef
   const alignCls = align === 'right' ? 'md:text-right' : align === 'center' ? 'text-center' : '';
 
   return (
-    <div className={`text-xs leading-relaxed space-y-1.5 max-w-[22rem] ${alignCls}`} style={{ color: 'rgba(255,255,255,0.65)' }}>
+    <div className={`text-xs lg:text-sm leading-relaxed space-y-1.5 max-w-[22rem] ${alignCls}`} style={{ color: 'rgba(255,255,255,0.75)' }}>
       {inApp && (
         <p className="px-3 py-2 font-semibold" style={{ background: 'rgba(232,144,39,0.18)', color: 'var(--accent-light)' }}>
           你正在 App 內開啟網頁。建議點右上角「⋯」選「用瀏覽器開啟」再付款，比較不會刷卡失敗。

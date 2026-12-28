@@ -54,6 +54,8 @@ type SanityNote = {
   level?: string;
   price?: number;
   purchaseUrl?: string;
+  shopeeSold?: string;
+  shopeeRating?: number;
 };
 
 /* ─── Data ──────────────────────────────────── */
@@ -133,7 +135,7 @@ function HeroVisual() {
 export default async function NotesPage() {
   const notes: SanityNote[] = await sanityClient.fetch(
     `*[_type == "note" && isAvailable == true] | order(coalesce(sortOrder, 999) asc, _createdAt desc) {
-      _id, title, slug, cover, subject, tagline, category, pages, trialKeyword, level, price, purchaseUrl
+      _id, title, slug, cover, subject, tagline, category, pages, trialKeyword, level, price, purchaseUrl, shopeeSold, shopeeRating
     }`
   );
 
@@ -278,6 +280,12 @@ export default async function NotesPage() {
                             {item.subject?.[0] ?? '筆'}
                           </span>
                         )}
+                        {/* 熱門：只有後台填了蝦皮售出數的筆記才標 */}
+                        {item.shopeeSold && (
+                          <span className="absolute bottom-3 left-3 text-sm font-bold px-3 py-1" style={{ background: 'var(--accent)', color: 'var(--navy)' }}>
+                            熱門筆記
+                          </span>
+                        )}
                       </Link>
                       <div className="p-5 flex flex-col flex-grow">
                         <div className="flex flex-wrap gap-2 mb-2 text-[11px] font-medium">
@@ -287,6 +295,12 @@ export default async function NotesPage() {
                         <h3 className="font-bold text-base leading-snug mb-2" style={{ color: 'var(--navy)' }}>
                           <Link href={`/notes/${item.slug.current}`}>{item.title}</Link>
                         </h3>
+                        {item.shopeeSold && (
+                          <p className="text-sm font-semibold mb-2" style={{ color: 'var(--navy)' }}>
+                            蝦皮已售出 {item.shopeeSold} 本
+                            {item.shopeeRating != null && <>・<span aria-hidden="true" style={{ color: 'var(--accent)' }}>★</span> {item.shopeeRating} 星</>}
+                          </p>
+                        )}
                         {item.tagline && <p className="text-sm leading-relaxed flex-grow mb-4" style={{ color: 'var(--muted)' }}>{item.tagline}</p>}
                         <div className="flex items-end justify-between gap-3 mt-auto mb-4">
                           <div className="font-display font-bold text-2xl" style={{ color: 'var(--accent)' }}>

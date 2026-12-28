@@ -17,7 +17,7 @@ export function CoverZoom({ children, itemName }: { children: React.ReactNode; i
     >
       {children}
       <span
-        className="absolute bottom-1.5 right-1.5 flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-medium"
+        className="absolute bottom-1.5 right-1.5 flex items-center gap-1 px-1.5 lg:px-2.5 py-0.5 lg:py-1 text-[10px] lg:text-sm font-medium"
         style={{ background: 'rgba(0,0,0,0.55)', color: '#fff' }}
       >
         <ZoomIn size={10} aria-hidden="true" />

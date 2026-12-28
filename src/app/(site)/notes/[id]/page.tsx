@@ -14,7 +14,14 @@ import { demoForNote } from '@/lib/noteDemos';
 import NoteDemoQuiz from '@/components/notes/NoteDemoQuiz';
 
 /* ─── Shared layout token ───────────────────── */
-const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
+/* 這幾本的第一張預覽是短目錄或書名頁，幾乎空白；改由有內容的那一頁開場（數字是後台圖片的索引，從 0 起算） */
+const PREVIEW_LEAD: Record<string, number> = {
+  biology_note: 2, chemistry_note: 2, earth_science_note: 2, physics_note: 2,
+  civics_note: 4, history_note: 2, geography_note: 2,
+  huikao_biology_note: 2, huikao_physchem_note: 2, vocab337_note: 3,
+};
+
+const inner = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -113,10 +120,18 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
   const paperLabel = note.paperPrice != null ? `購買紙本版 NT$ ${note.paperPrice.toLocaleString()}` : '購買紙本版';
 
   /* Preview images → carousel-ready array */
-  const carouselImages = (note.previewImages ?? []).map((img, i) => ({
-    src: urlFor(img).width(800).height(800).fit('clip').url(),
-    alt: `${note.title} 筆記預覽 ${i + 1}`,
-  }));
+  /* 只指定寬度：同時給寬高時 Sanity 會把 A4 內頁裁成正方形，上下會被切掉 */
+  const allPreviews = note.previewImages ?? [];
+  const lead = allPreviews[PREVIEW_LEAD[id] ?? 0];
+  const orderedPreviews = lead ? [lead, ...allPreviews.filter((img) => img !== lead)] : allPreviews;
+  const carouselImages = orderedPreviews.map((img, i) => {
+    const size = /-(\d+)x(\d+)-/.exec(img.asset?._ref ?? '');
+    return {
+      src: urlFor(img).width(1000).fit('max').url(),
+      alt: `${note.title} 筆記預覽 ${i + 1}`,
+      ratio: size ? Number(size[1]) / Number(size[2]) : 1,
+    };
+  });
 
   /* 輪播最後一張：有試讀就導試讀，沒有就導購買 */
   const endCard: CarouselEndCard | undefined = trialHref
@@ -183,7 +198,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
       <JsonLd data={productSchema} />
 
       {/* ── Header ────────────────────────────── */}
-      <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>
+      <section className="relative overflow-hidden py-20 lg:py-16" style={{ background: 'var(--navy)' }}>
         <div className="dot-grid absolute inset-0 pointer-events-none" aria-hidden="true" />
         <div className={`relative ${inner}`}>
 
@@ -198,16 +213,16 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-8">
             {/* Title block */}
-            <div className="flex gap-6 items-start flex-1 min-w-0">
+            <div className="flex gap-6 lg:gap-8 items-start flex-1 min-w-0">
               {/* Cover thumbnail */}
               <div
-                className="relative shrink-0 overflow-hidden w-28 h-28 md:w-56 md:h-56"
+                className="relative shrink-0 overflow-hidden w-28 h-28 md:w-56 md:h-56 lg:w-80 lg:h-80"
                 style={{ border: '2px solid rgba(232,144,39,0.4)' }}
               >
                 {note.cover && carouselImages.length > 0 ? (
                   <CoverZoom itemName={note.title}>
                     <Image
-                      src={urlFor(note.cover).width(480).height(480).fit('crop').url()}
+                      src={urlFor(note.cover).width(800).height(800).fit('crop').url()}
                       alt={note.title}
                       fill
                       className="object-cover"
@@ -215,7 +230,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   </CoverZoom>
                 ) : note.cover ? (
                   <Image
-                    src={urlFor(note.cover).width(480).height(480).fit('crop').url()}
+                    src={urlFor(note.cover).width(800).height(800).fit('crop').url()}
                     alt={note.title}
                     fill
                     className="object-cover"
@@ -237,7 +252,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       data-track="filter_click"
                       data-filter-value={note.subject}
                       data-cta-location="note_tag"
-                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1 hover:brightness-125"
+                      className="text-[11px] lg:text-sm font-semibold tracking-wide px-2.5 lg:px-3 py-1 hover:brightness-125"
                       style={{ background: 'rgba(232,144,39,0.15)', color: 'var(--accent-light)', border: '1px solid rgba(232,144,39,0.3)' }}
                     >
                       {note.subject}
@@ -249,8 +264,8 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       data-track="filter_click"
                       data-filter-value={note.level}
                       data-cta-location="note_tag"
-                      className="text-[11px] font-semibold tracking-wide px-2.5 py-1 hover:brightness-125"
-                      style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.5)', border: '1px solid rgba(255,255,255,0.12)' }}
+                      className="text-[11px] lg:text-sm font-semibold tracking-wide px-2.5 lg:px-3 py-1 hover:brightness-125"
+                      style={{ background: 'rgba(255,255,255,0.07)', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.12)' }}
                     >
                       {note.level}
                     </Link>
@@ -258,15 +273,15 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 </div>
                 <h1
                   className="font-display font-bold leading-tight mb-2"
-                  style={{ color: '#FFFFFF', fontSize: 'clamp(1.25rem, 3vw, 1.75rem)' }}
+                  style={{ color: '#FFFFFF', fontSize: 'clamp(1.25rem, 2.9vw, 2.25rem)' }}
                 >
                   {note.title}
                 </h1>
                 {note.tagline && (
-                  <p className="text-base mb-2" style={{ color: 'var(--accent-light)' }}>{note.tagline}</p>
+                  <p className="text-base lg:text-lg leading-relaxed mb-2 lg:mb-3" style={{ color: 'var(--accent-light)' }}>{note.tagline}</p>
                 )}
                 {(note.author || note.pages) && (
-                  <p className="text-sm mb-3" style={{ color: 'rgba(255,255,255,0.45)' }}>
+                  <p className="text-sm lg:text-base mb-3 lg:mb-4" style={{ color: 'rgba(255,255,255,0.7)' }}>
                     {[note.author, note.pages ? `PDF 電子檔 ${note.pages} 頁` : null, '可自行列印'].filter(Boolean).join(' · ')}
                   </p>
                 )}
@@ -279,8 +294,8 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                         data-track="filter_click"
                         data-filter-value={tag}
                         data-cta-location="note_tag"
-                        className="text-[10px] px-2 py-0.5 font-medium hover:brightness-150"
-                        style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.45)', border: '1px solid rgba(255,255,255,0.1)' }}
+                        className="text-[10px] lg:text-sm px-2 lg:px-2.5 py-0.5 lg:py-1 font-medium hover:brightness-150"
+                        style={{ background: 'rgba(255,255,255,0.06)', color: 'rgba(255,255,255,0.7)', border: '1px solid rgba(255,255,255,0.1)' }}
                       >
                         {tag}
                       </Link>
@@ -292,7 +307,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
 
             {/* Price + CTA */}
             <div data-section="buy_box" className="shrink-0 flex flex-col items-start md:items-end gap-3">
-              <div className="font-display font-bold" style={{ color: 'var(--accent-light)', fontSize: '2rem' }}>
+              <div className="font-display font-bold text-[2rem] lg:text-[2.75rem] leading-tight" style={{ color: 'var(--accent-light)' }}>
                 {priceLabel}
               </div>
               {note.shopeeUrl && (note.shopeeSold || note.shopeeRating != null) && (
@@ -321,9 +336,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 data-track={note.purchaseUrl ? 'note_purchase_click' : undefined}
                 data-cta-location="hero"
                 data-item-name={note.title}
-                className="hero-cta-primary inline-flex items-center gap-2 px-7 py-4 font-semibold text-sm tracking-wide"
+                className="hero-cta-primary inline-flex items-center gap-2 px-7 lg:px-10 py-4 font-semibold text-sm lg:text-lg tracking-wide"
               >
-                <ShoppingCart aria-hidden="true" size={17} />
+                <ShoppingCart aria-hidden="true" size={19} />
                 立即購買
               </a>
               {bundle && bundleOriginal != null && (
@@ -334,13 +349,13 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   data-track="note_purchase_click"
                   data-cta-location="page_hero_bundle"
                   data-item-name={bundle.id}
-                  className="inline-flex items-center py-1 text-sm font-semibold underline underline-offset-4 hover:no-underline md:text-right"
+                  className="inline-flex items-center py-1 text-sm lg:text-base font-semibold underline underline-offset-4 hover:no-underline md:text-right"
                   style={{ color: 'var(--accent-light)' }}
                 >
                   {bundle.name} NT$ {bundle.price.toLocaleString()}，省 {(bundleOriginal - bundle.price).toLocaleString()} 元 →
                 </a>
               )}
-              <p className="text-xs leading-relaxed md:text-right" style={{ color: 'rgba(255,255,255,0.6)' }}>
+              <p className="text-xs lg:text-sm leading-relaxed md:text-right" style={{ color: 'rgba(255,255,255,0.75)' }}>
                 付款後到官方 LINE 輸入「已付款」，一天內寄出 PDF
                 <br />
                 數位商品寄出後無法退款，建議先看目錄與試讀
@@ -394,13 +409,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
             {/* ① 筆記預覽（輪播） */}
             {carouselImages.length > 0 && (
               <div data-section="preview"
-                className="p-8"
+                className="p-4 sm:p-8"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
               >
-                <h2 className="font-display font-bold text-lg mb-6" style={{ color: 'var(--navy)' }}>筆記預覽</h2>
-                <div className="max-w-xs sm:max-w-sm mx-auto relative">
-                  <NoteCarousel images={carouselImages} endCard={endCard} />
-                </div>
+                <h2 className="font-display font-bold text-lg lg:text-xl mb-6" style={{ color: 'var(--navy)' }}>筆記預覽</h2>
+                <NoteCarousel images={carouselImages} endCard={endCard} />
               </div>
             )}
 
@@ -435,7 +448,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 className="p-5 sm:p-8 scroll-mt-24"
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
               >
-                <h2 className="font-display font-bold text-lg mb-1" style={{ color: 'var(--navy)' }}>一題真題，看這本筆記怎麼用</h2>
+                <h2 className="font-display font-bold text-lg lg:text-xl mb-1" style={{ color: 'var(--navy)' }}>一題真題，看這本筆記怎麼用</h2>
                 <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>{demo.essay ? '先自己想兩分鐘，再看筆記怎麼幫你下筆。' : '先自己選答案，再看筆記怎麼解這題。'}</p>
                 <NoteDemoQuiz demoId={demo.id} location="note_page" />
               </div>
@@ -453,9 +466,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(11,10,63,0.06)' }}>
                         <Users aria-hidden="true" size={18} style={{ color: 'var(--navy)' }} />
                       </div>
-                      <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>適合誰</h2>
+                      <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>適合誰</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.targetAudience)}</p>
+                    <p className="text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.targetAudience)}</p>
                   </div>
                 )}
 
@@ -468,9 +481,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(30,86,160,0.06)' }}>
                         <Star aria-hidden="true" size={18} style={{ color: '#1E56A0' }} />
                       </div>
-                      <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>筆記特色</h2>
+                      <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>筆記特色</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.features)}</p>
+                    <p className="text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.features)}</p>
                   </div>
                 )}
 
@@ -483,9 +496,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                       <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(15,81,50,0.06)' }}>
                         <UserRound aria-hidden="true" size={18} style={{ color: '#0F5132' }} />
                       </div>
-                      <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>關於作者</h2>
+                      <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>關於作者</h2>
                     </div>
-                    <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.aboutAuthor)}</p>
+                    <p className="text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.aboutAuthor)}</p>
                   </div>
                 )}
               </>
@@ -498,9 +511,9 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(11,10,63,0.06)' }}>
                     <BookOpen aria-hidden="true" size={18} style={{ color: 'var(--navy)' }} />
                   </div>
-                  <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>筆記簡介</h2>
+                  <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>筆記簡介</h2>
                 </div>
-                <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.description)}</p>
+                <p className="text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)', whiteSpace: 'pre-line' }}>{renderBold(note.description)}</p>
               </div>
             ) : null}
 
@@ -514,7 +527,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(201,162,39,0.08)' }}>
                     <BookOpen aria-hidden="true" size={18} style={{ color: 'var(--accent)' }} />
                   </div>
-                  <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>免費試閱：書中內容摘錄</h2>
+                  <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>免費試閱：書中內容摘錄</h2>
                 </div>
                 <p className="text-xs mb-6" style={{ color: 'var(--muted)' }}>以下節錄自完整版筆記，完整內容請見上方目錄。</p>
                 <div className="space-y-7">
@@ -528,12 +541,12 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                         <div className="space-y-2">
                           {lines.map((line, i) =>
                             line.startsWith('・') ? (
-                              <p key={i} className="flex items-start gap-2 text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>
+                              <p key={i} className="flex items-start gap-2 text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)' }}>
                                 <span className="shrink-0 mt-2 w-1.5 h-1.5 rounded-full" style={{ background: 'var(--accent)' }} aria-hidden="true" />
                                 <span>{line.slice(1)}</span>
                               </p>
                             ) : (
-                              <p key={i} className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{line}</p>
+                              <p key={i} className="text-sm lg:text-base leading-relaxed" style={{ color: 'var(--muted)' }}>{line}</p>
                             )
                           )}
                         </div>
@@ -572,7 +585,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(15,81,50,0.06)' }}>
                     <List aria-hidden="true" size={18} style={{ color: '#0F5132' }} />
                   </div>
-                  <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>內容目錄</h2>
+                  <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>內容目錄</h2>
                 </div>
                 <TocList items={note.contents} cta={moreCta} hint={tocHint} />
               </div>
@@ -588,11 +601,11 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                   <div className="w-9 h-9 flex items-center justify-center shrink-0" style={{ background: 'rgba(30,86,160,0.06)' }}>
                     <Package aria-hidden="true" size={18} style={{ color: '#1E56A0' }} />
                   </div>
-                  <h2 className="font-display font-bold text-lg" style={{ color: 'var(--navy)' }}>購買包含</h2>
+                  <h2 className="font-display font-bold text-lg lg:text-xl" style={{ color: 'var(--navy)' }}>購買包含</h2>
                 </div>
                 <ul className="space-y-2.5">
                   {note.includes.map((item) => (
-                    <li key={item} className="flex items-center gap-3 text-sm" style={{ color: 'var(--muted)' }}>
+                    <li key={item} className="flex items-center gap-3 text-sm lg:text-base" style={{ color: 'var(--muted)' }}>
                       <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#1E56A0' }} aria-hidden="true" />
                       {trialHref && item.includes('試讀') ? (
                         <a
