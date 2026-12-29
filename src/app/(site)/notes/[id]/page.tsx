@@ -436,7 +436,7 @@ export default async function NoteDetailPage({ params }: { params: Promise<{ id:
                 style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}
               >
                 <h2 className="font-display font-bold text-lg mb-1" style={{ color: 'var(--navy)' }}>一題真題，看這本筆記怎麼用</h2>
-                <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>先自己選答案，再看筆記哪一節能解這題。</p>
+                <p className="text-sm mb-6" style={{ color: 'var(--muted)' }}>{demo.essay ? '先自己想兩分鐘，再看筆記怎麼幫你下筆。' : '先自己選答案，再看筆記怎麼解這題。'}</p>
                 <NoteDemoQuiz demoId={demo.id} location="note_page" />
               </div>
             )}
