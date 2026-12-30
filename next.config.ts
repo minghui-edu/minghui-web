@@ -63,6 +63,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'cdn2.ettoday.net' },
       { protocol: 'https', hostname: 'img.ltn.com.tw' },
       { protocol: 'https', hostname: 'images.storm.mg' },
+      { protocol: 'https', hostname: 'news-images.tvbs.com.tw' },
     ],
   },
   transpilePackages: ['next-sanity'],

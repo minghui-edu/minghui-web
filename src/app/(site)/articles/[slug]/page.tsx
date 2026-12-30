@@ -16,7 +16,7 @@ import { ArticleStickyCta } from './ArticleStickyCta';
 import { ARTICLE_BUY_NOTES, ArticleActions, getArticleActions, splitForActions, type ArticleBuy } from './ArticleActions';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { JsonLd } from '@/components/JsonLd';
-import { COLUMNS, INTERVIEWS, founderSchema, mediaForArticle } from '@/lib/media';
+import { COLUMNS, INTERVIEW_OUTLETS, founderSchema, mediaForArticle } from '@/lib/media';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -548,7 +548,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               {article.author.shortExp && <p className="text-sm" style={{ color: 'var(--muted)' }}>{article.author.shortExp}</p>}
               {isFounder && (
                 <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--muted)' }}>
-                  專文刊登：{COLUMNS.map((m) => m.outlet).join('、')}。曾受訪：{INTERVIEWS.filter((m) => m.kind === '受訪').map((m) => m.outlet).join('、')}。
+                  專文刊登：{COLUMNS.map((m) => m.outlet).join('、')}。受訪與報導：{INTERVIEW_OUTLETS.join('、')}。
                 </p>
               )}
             </div>

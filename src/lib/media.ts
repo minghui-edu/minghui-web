@@ -11,6 +11,8 @@ export type MediaItem = {
   title: string;
   href: string;
   image: string;
+  /** 只列在完整清單，不放進首頁與文章作者區的媒體名稱 */
+  listOnly?: boolean;
   /** 主題相同的站內文章，文末作者區會放這篇專文 */
   articles?: string[];
 };
@@ -48,6 +50,25 @@ export const MEDIA: MediaItem[] = [
     image: '/media/ctee-2026-12-02-laisenkui.jpg',
   },
   {
+    id: 'setn', outlet: '三立 iNEWS', date: '2023/6', isoDate: '2023-06-19', kind: '受訪',
+    title: '不再領死薪水？年輕人傾「兼職」工時短、賺更多',
+    href: 'https://www.youtube.com/watch?v=8anF_6WZcJo',
+    image: 'https://img.youtube.com/vi/8anF_6WZcJo/hqdefault.jpg',
+  },
+  {
+    id: 'tvbs', outlet: 'TVBS', date: '2022/1', isoDate: '2022-01-03', kind: '受訪',
+    title: '貧富差距再加劇 台半數受雇勞工月領不到4萬2',
+    href: 'https://news.tvbs.com.tw/life/1681033',
+    image: 'https://news-images.tvbs.com.tw/legacy/img/upload/2022/01/03/20220103224812-ed1bbf68.jpg',
+  },
+  {
+    id: 'xueba', outlet: 'YouTube「學霸會客室」', date: '2021/7', isoDate: '2021-07-11', kind: '受訪',
+    title: '家教經驗、時間管理與大考準備心態（56 分鐘專訪）',
+    href: 'https://www.youtube.com/watch?v=Lkretd2UJnI',
+    image: 'https://img.youtube.com/vi/Lkretd2UJnI/hqdefault.jpg',
+    listOnly: true,
+  },
+  {
     id: 'nexttv', outlet: '壹電視 NEXT TV', date: '2021', kind: '受訪',
     title: '「黃金家教」台大碩士生專題',
     href: 'https://www.youtube.com/watch?v=5OYc3CdTUEQ',
@@ -55,9 +76,22 @@ export const MEDIA: MediaItem[] = [
   },
   {
     id: 'ftv', outlet: '民視新聞', date: '2021/4', isoDate: '2021-04-06', kind: '受訪',
-    title: '擔任家教收13學生 台大碩士生',
-    href: 'https://tw.news.yahoo.com/%E6%93%94%E4%BB%BB%E5%AE%B6%E6%95%99%E6%94%B613%E5%AD%B8%E7%94%9F-%E5%8F%B0%E5%A4%A7%E7%A2%A9%E5%A3%AB%E7%94%9F%E5%B9%B4%E8%96%AA%E9%80%BE%E7%99%BE%E8%90%AC-054224903.html',
-    image: 'https://img.youtube.com/vi/kp4nQ12KSN8/hqdefault.jpg',
+    title: '家教達人專訪：台大碩士生同時帶13名學生',
+    href: 'https://www.ftvnews.com.tw/news/detail/2021406F02M1',
+    image: 'https://img.youtube.com/vi/x4VwOh1skMc/hqdefault.jpg',
+  },
+  {
+    id: 'apple', outlet: '蘋果新聞網', date: '2021/4', isoDate: '2021-04-07', kind: '受訪',
+    title: '學霸就是不一樣！24歲碩士生教6年存款200萬',
+    href: 'https://www.youtube.com/watch?v=-nMvGQMXIxw',
+    image: 'https://img.youtube.com/vi/-nMvGQMXIxw/hqdefault.jpg',
+  },
+  {
+    id: '1111-tutor', outlet: '1111家教網', date: '2021/4', isoDate: '2021-04-08', kind: '受訪',
+    title: '24歲學霸碩士生教6年存款200萬！',
+    href: 'https://tutor.1111.com.tw/postDetail.asp?aNo=49',
+    image: 'https://img.youtube.com/vi/nN2UR9u9Kr4/hqdefault.jpg',
+    listOnly: true,
   },
   {
     id: '1111', outlet: '1111人力銀行', date: '2021', kind: '受訪',
@@ -75,6 +109,9 @@ export const MEDIA: MediaItem[] = [
 
 export const COLUMNS = MEDIA.filter((m) => m.kind === '專文');
 export const INTERVIEWS = MEDIA.filter((m) => m.kind !== '專文');
+
+/** 首頁與文章作者區用的媒體名稱 */
+export const INTERVIEW_OUTLETS = INTERVIEWS.filter((m) => !m.listOnly).map((m) => m.outlet);
 
 export const mediaForArticle = (slug: string) => MEDIA.find((m) => m.articles?.includes(slug));
 

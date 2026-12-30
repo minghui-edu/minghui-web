@@ -2,7 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, ShieldCheck, BookOpen, Tent } from 'lucide-react';
 import { TrackedInternalLink } from '@/components/ui/TrackedLink';
-import { COLUMNS, INTERVIEWS, founderSchema } from '@/lib/media';
+import { COLUMNS, INTERVIEW_OUTLETS, founderSchema } from '@/lib/media';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import FloatingTestimonials from '@/components/home/FloatingTestimonials';
 import ExamCountdown from '@/components/home/ExamCountdown';
@@ -642,7 +642,7 @@ export default async function HomePage() {
               </div>
               <div>
                 <dt className="font-semibold" style={{ color: 'var(--accent)' }}>受訪與報導</dt>
-                <dd style={{ color: 'var(--navy)' }}>{INTERVIEWS.map((m) => m.outlet).join('、')}</dd>
+                <dd style={{ color: 'var(--navy)' }}>{INTERVIEW_OUTLETS.join('、')}</dd>
               </div>
             </dl>
             <TrackedInternalLink
