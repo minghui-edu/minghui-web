@@ -13,7 +13,7 @@ import { notesForArticle } from '@/lib/subjectNotes';
 import { ArticleCardItem } from '../ArticlesGrid';
 import { ArticleReadTracker } from './ArticleReadTracker';
 import { ArticleStickyCta } from './ArticleStickyCta';
-import { ArticleActions, getArticleActions, splitForActions } from './ArticleActions';
+import { ARTICLE_BUY_NOTES, ArticleActions, getArticleActions, splitForActions, type ArticleBuy } from './ArticleActions';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { JsonLd } from '@/components/JsonLd';
 
@@ -185,6 +185,21 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const faq = extractFaq(article.body);
   // 指定文章用自己的前段與文中按鈕，取代前段推薦卡
   const actions = getArticleActions(slug);
+  const buyNote = ARTICLE_BUY_NOTES[slug];
+  const buyDoc = buyNote
+    ? await sanityClient
+        .fetch<{ title: string; price?: number; purchaseUrl?: string } | null>(
+          `*[_type == "note" && isActive != false && slug.current == $note][0]{ title, price, purchaseUrl }`,
+          { note: buyNote.note },
+          { next: { revalidate: 86400 } }
+        )
+        .catch(() => null)
+    : null;
+  // 後台缺價格或購買連結時不顯示
+  const buy: ArticleBuy | null =
+    buyNote && buyDoc?.price && buyDoc.purchaseUrl
+      ? { label: buyNote.label, title: buyDoc.title, price: buyDoc.price, href: buyDoc.purchaseUrl }
+      : null;
   const parts = actions ? splitForActions(article.body, actions.mid?.before) : null;
   const [bodyTop, bodyRest] = parts ? [parts.intro, parts.middle] : splitForTopCta(article.body);
   const firstNote = subjectNotes[0];
@@ -328,7 +343,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
           <PortableText value={bodyTop} components={bodyComponentsFor(slug)} />
         </div>
         {actions ? (
-          <ArticleActions block={actions.front} location="article_top" slug={slug} />
+          <ArticleActions block={actions.front} location="article_top" slug={slug} buy={buy} />
         ) : trialNote ? (
           <div
             className="not-prose my-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 sm:p-6"

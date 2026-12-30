@@ -89,6 +89,12 @@ export function getArticleActions(slug: string): ArticleActionPlan | null {
   return null;
 }
 
+/** 前段免費按鈕下方另放購買連結的文章 → 筆記 slug；書名、價格與綠界連結都從後台帶 */
+export const ARTICLE_BUY_NOTES: Record<string, { note: string; label: string }> = {
+  'gsat-115-math-b-solutions': { note: 'gsat_mathb_5yr', label: '數B 五年真題拆解（111～115）' },
+};
+export type ArticleBuy = { label: string; title: string; price: number; href: string };
+
 /* eslint-disable-next-line @typescript-eslint/no-explicit-any */
 export function splitForActions(body: any[], before?: string): { intro: any[]; middle: any[]; rest: any[] } {
   const isH2 = (b: { _type?: string; style?: string }) => b?._type === 'block' && b.style === 'h2';
@@ -102,7 +108,7 @@ export function splitForActions(body: any[], before?: string): { intro: any[]; m
 }
 
 /** 文章按鈕區塊。GA4 送 article_cta_click（LINE 另送 line_click），cta_location：前段 article_top、文中 article_mid */
-export function ArticleActions({ block, location, slug }: { block: ActionBlock; location: 'article_top' | 'article_mid'; slug: string }) {
+export function ArticleActions({ block, location, slug, buy }: { block: ActionBlock; location: 'article_top' | 'article_mid'; slug: string; buy?: ArticleBuy | null }) {
   return (
     <div
       className="not-prose my-8 p-5 sm:p-6"
@@ -134,6 +140,25 @@ export function ArticleActions({ block, location, slug }: { block: ActionBlock; 
           );
         })}
       </div>
+      {buy && (
+        <p className="mt-4 pt-4 text-sm leading-relaxed" style={{ borderTop: '1px solid var(--border)', color: 'var(--muted)' }}>
+          想把五年的題目一次練完：
+          <a
+            href={buy.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track="note_purchase_click"
+            data-cta-location="article_solution_buy"
+            data-item-name={buy.title}
+            data-content-id={slug}
+            className="inline-flex items-center gap-1 py-2 font-semibold underline underline-offset-4"
+            style={{ color: 'var(--navy)' }}
+          >
+            {buy.label}NT$ {buy.price}
+            <ChevronRight aria-hidden="true" size={15} />
+          </a>
+        </p>
+      )}
     </div>
   );
 }
