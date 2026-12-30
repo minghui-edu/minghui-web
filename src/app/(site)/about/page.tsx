@@ -136,6 +136,12 @@ const coreValues = [
 
 const mediaItems = [
   {
+    outlet: '風傳媒',
+    title: '整理 7,505 道二階面試題，教授最常問的是這幾件事：明慧教育創辦人賴森奎解析二階面試（2026/12/26）',
+    href: 'https://www.storm.mg/article/11192995',
+    image: 'https://images.storm.mg/i/w_1600,h_900,g_sm,s_png/gallery/2162243/6DWlsIgSEv9tjWpREUcbUZLz44vgLMtiTGyHln8z.jpg',
+  },
+  {
     outlet: '自由時報 自由評論網',
     title: '數B答對率五年一直降，文組考生先穩基本盤：明慧教育創辦人賴森奎解析五年數學B（2026/12/21）',
     href: 'https://talk.ltn.com.tw/article/breakingnews/5678585',

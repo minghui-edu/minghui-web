@@ -62,6 +62,7 @@ const nextConfig: NextConfig = {
       { protocol: 'https', hostname: 'img.youtube.com' },
       { protocol: 'https', hostname: 'cdn2.ettoday.net' },
       { protocol: 'https', hostname: 'img.ltn.com.tw' },
+      { protocol: 'https', hostname: 'images.storm.mg' },
     ],
   },
   transpilePackages: ['next-sanity'],
