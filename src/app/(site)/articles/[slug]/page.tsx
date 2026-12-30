@@ -16,6 +16,7 @@ import { ArticleStickyCta } from './ArticleStickyCta';
 import { ARTICLE_BUY_NOTES, ArticleActions, getArticleActions, splitForActions, type ArticleBuy } from './ArticleActions';
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { JsonLd } from '@/components/JsonLd';
+import { COLUMNS, INTERVIEWS, founderSchema, mediaForArticle } from '@/lib/media';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -120,8 +121,6 @@ function bodyComponentsFor(slug: string): PortableTextComponents {
   };
 }
 
-const FOUNDER_SAME_AS = ['https://www.youtube.com/@gotontu4507'];
-
 /* 文末「常見問題」：## 常見問題 之後，每個 ### 是問題，到下一個標題前的段落是答案 */
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 function extractFaq(body: any[]): { q: string; a: string }[] {
@@ -182,6 +181,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   const url = `${BASE_URL}/articles/${slug}`;
   const modified = article.updatedAt ?? article.publishedAt;
   const authorUrl = article.author?.id ? `/tutor/${article.author.id}` : undefined;
+  const isFounder = article.author?.name === '賴森奎';
+  const relatedMedia = isFounder ? mediaForArticle(slug) : undefined;
   const faq = extractFaq(article.body);
   // 指定文章用自己的前段與文中按鈕，取代前段推薦卡
   const actions = getArticleActions(slug);
@@ -271,7 +272,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         name: article.author?.name,
         ...(article.author?.title && { description: article.author.title }),
         ...(authorUrl && { url: `${BASE_URL}${authorUrl}` }),
-        ...(article.author?.name === '賴森奎' && { sameAs: FOUNDER_SAME_AS }),
+        ...(isFounder && founderSchema),
       },
       publisher: { '@type': 'Organization', name: '明慧教育', url: BASE_URL },
       mainEntityOfPage: url,
@@ -545,8 +546,30 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               )}
               {article.author.title && <p className="text-sm" style={{ color: 'var(--muted)' }}>{article.author.title}</p>}
               {article.author.shortExp && <p className="text-sm" style={{ color: 'var(--muted)' }}>{article.author.shortExp}</p>}
+              {isFounder && (
+                <p className="text-sm mt-1 leading-relaxed" style={{ color: 'var(--muted)' }}>
+                  專文刊登：{COLUMNS.map((m) => m.outlet).join('、')}。曾受訪：{INTERVIEWS.filter((m) => m.kind === '受訪').map((m) => m.outlet).join('、')}。
+                </p>
+              )}
             </div>
           </div>
+        )}
+        {relatedMedia && (
+          <p className="mt-5 p-4 text-sm leading-relaxed" style={{ background: 'var(--cream)', borderLeft: '4px solid var(--accent)', color: 'var(--navy)' }}>
+            作者在{relatedMedia.outlet}的相關專文：
+            <a
+              href={relatedMedia.href}
+              target="_blank"
+              rel="noopener"
+              data-track="media_click"
+              data-cta-location="article_author"
+              data-item-name={relatedMedia.outlet}
+              data-content-id={slug}
+              className="font-semibold underline underline-offset-4"
+            >
+              {relatedMedia.title}
+            </a>
+          </p>
         )}
       </article>
 

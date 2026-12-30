@@ -7,8 +7,13 @@ import { sanityClient } from '@/lib/sanity/client';
 import { urlFor } from '@/lib/sanity/image';
 import { lineMsg } from '../lineLink';
 import { JsonLd } from '@/components/JsonLd';
+import { TrackedLink } from '@/components/ui/TrackedLink';
+import { COLUMNS, INTERVIEWS, founderProfileSchema } from '@/lib/media';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
+
+/** 創辦人頁：搜尋「賴森奎」時的第一個結果，另放媒體受訪與專文 */
+const FOUNDER_SLUG = 'teacher_001';
 
 const inner = 'max-w-4xl mx-auto px-4 sm:px-6 lg:px-8';
 
@@ -65,6 +70,14 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const tutor: Tutor | null = await sanityClient.fetch(TUTOR_QUERY, { id });
   if (!tutor) return {};
+  if (id === FOUNDER_SLUG) {
+    return {
+      title: '賴森奎｜明慧教育創辦人、媒體受訪與升學專文',
+      description:
+        '賴森奎（奎哥），台灣大學學士、碩士，明慧教育與 DELC 科系探索營創辦人，家教 12 年。專文刊登於風傳媒、自由評論網、ETtoday 雲論，曾接受工商時報、民視、壹電視採訪。',
+      alternates: { canonical: `https://www.minghuiedu.com/tutor/${id}` },
+    };
+  }
   return {
     title: `${tutor.name} — 師資介紹`,
     description: tutor.intro?.slice(0, 100),
@@ -99,7 +112,7 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
   return (
     <div>
 
-      <JsonLd data={personSchema} />
+      <JsonLd data={id === FOUNDER_SLUG ? founderProfileSchema : personSchema} />
 
       {/* ── Header ────────────────────────────── */}
       <section className="relative overflow-hidden py-20" style={{ background: 'var(--navy)' }}>
@@ -221,6 +234,37 @@ export default async function TutorDetailPage({ params }: { params: Promise<{ id
                 </div>
               );
             })}
+            {id === FOUNDER_SLUG && (
+              <div id="media" className="p-8 scroll-mt-20" style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)' }}>
+                <h2 className="font-display font-bold text-xl mb-5" style={{ color: 'var(--navy)' }}>媒體受訪與專文</h2>
+                {[
+                  { label: '刊登專文', items: COLUMNS },
+                  { label: '受訪與報導', items: INTERVIEWS },
+                ].map((g) => (
+                  <div key={g.label} className="mb-6">
+                    <h3 className="font-bold mb-2" style={{ color: 'var(--accent)' }}>{g.label}</h3>
+                    <ul className="space-y-3">
+                      {g.items.map((m) => (
+                        <li key={m.id} className="leading-relaxed">
+                          <span className="block text-sm" style={{ color: 'var(--muted)' }}>{m.outlet}・{m.date}</span>
+                          <TrackedLink
+                            href={m.href}
+                            target="_blank"
+                            rel="noopener"
+                            ga={{ event: 'media_click', location: 'founder_profile', name: m.outlet }}
+                            className="font-semibold underline underline-offset-4"
+                            style={{ color: 'var(--navy)' }}
+                          >
+                            {m.title}
+                          </TrackedLink>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <Link href="/press" className="font-semibold underline underline-offset-4" style={{ color: 'var(--navy)' }}>記者與媒體：研究數據、照片與聯絡方式</Link>
+              </div>
+            )}
           </div>
         </div>
       </section>

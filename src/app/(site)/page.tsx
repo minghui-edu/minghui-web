@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, ShieldCheck, BookOpen, Tent } from 'lucide-react';
 import { TrackedInternalLink } from '@/components/ui/TrackedLink';
+import { COLUMNS, INTERVIEWS, founderSchema } from '@/lib/media';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import FloatingTestimonials from '@/components/home/FloatingTestimonials';
 import ExamCountdown from '@/components/home/ExamCountdown';
@@ -172,7 +173,7 @@ const organizationSchema = {
   description: '明慧教育提供科系探索營隊、海外名校遊學、專業家教媒合、高分筆記與論文顧問服務，幫助學生找到未來的方向。旗下品牌 DELC 台大科系探索營由明慧教育主辦。',
   foundingDate: '2025',
   areaServed: 'TW',
-  founder: { '@type': 'Person', name: '賴森奎', url: 'https://www.minghuiedu.com/about', sameAs: ['https://www.instagram.com/timy0514'] },
+  founder: founderSchema,
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',
@@ -625,6 +626,33 @@ export default async function HomePage() {
                 </span>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── 媒體受訪與專文（清單在 lib/media.ts）── */}
+      <section data-section="media" className="pb-16" style={{ background: 'var(--surface)' }}>
+        <div className={inner}>
+          <div className="p-6 md:p-8" style={{ border: '1px solid var(--border)', borderLeft: '4px solid var(--accent)', background: 'var(--cream)' }}>
+            <h2 className="font-display font-bold text-xl md:text-2xl mb-4" style={{ color: 'var(--navy)' }}>媒體受訪與專文</h2>
+            <dl className="grid gap-3 text-base leading-relaxed md:grid-cols-2 md:gap-8">
+              <div>
+                <dt className="font-semibold" style={{ color: 'var(--accent)' }}>創辦人專文刊登</dt>
+                <dd style={{ color: 'var(--navy)' }}>{COLUMNS.map((m) => m.outlet).join('、')}</dd>
+              </div>
+              <div>
+                <dt className="font-semibold" style={{ color: 'var(--accent)' }}>受訪與報導</dt>
+                <dd style={{ color: 'var(--navy)' }}>{INTERVIEWS.map((m) => m.outlet).join('、')}</dd>
+              </div>
+            </dl>
+            <TrackedInternalLink
+              href="/about#media"
+              ga={{ event: 'internal_click', location: 'home_media', name: '媒體受訪與專文' }}
+              className="inline-block mt-5 font-semibold underline underline-offset-4"
+              style={{ color: 'var(--navy)' }}
+            >
+              看每一篇報導與專文
+            </TrackedInternalLink>
           </div>
         </div>
       </section>

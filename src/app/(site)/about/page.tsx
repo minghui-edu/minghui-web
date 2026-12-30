@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { CheckCircle, Facebook, Instagram, Youtube, MessageCircle, Target, TrendingUp, Compass, ExternalLink } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { JsonLd } from '@/components/JsonLd';
+import { MEDIA, founderSchema } from '@/lib/media';
 
 export const metadata: Metadata = {
   title: '關於明慧教育',
@@ -101,7 +102,7 @@ const timeline: {
     year: '2026',
     items: [
       '分析五年學測六科共 970 道選擇題，寫成六篇預印本論文，資料開放媒體引用',
-      '創辦人在 ETtoday 雲論、自由時報自由評論網發表學測專文，並接受工商時報採訪',
+      '創辦人在 ETtoday 雲論、自由時報自由評論網、風傳媒發表升學專文，並接受工商時報採訪',
       '科系探索講座再獲臺北市政府青年局補助',
       '推出 200 多支免費互動圖解與 90 多篇升學文章',
       '完成 DELC 第九屆、第十屆科系探索領袖營，以及東京名校文化探索計劃',
@@ -131,51 +132,6 @@ const coreValues = [
     desc: '升學不只是考試，更是找到人生方向的過程。透過營隊、遊學與深度諮詢， 93% 參與學生在踏入大學前，就對未來有更清晰的輪廓、更清楚未來科系選擇。',
     color: '#1E56A0',
     bg: 'rgba(30,86,160,0.06)',
-  },
-];
-
-const mediaItems = [
-  {
-    outlet: '風傳媒',
-    title: '整理 7,505 道二階面試題，教授最常問的是這幾件事：明慧教育創辦人賴森奎解析二階面試（2026/12/26）',
-    href: 'https://www.storm.mg/article/11192995',
-    image: 'https://images.storm.mg/i/w_1600,h_900,g_sm,s_png/gallery/2162243/6DWlsIgSEv9tjWpREUcbUZLz44vgLMtiTGyHln8z.jpg',
-  },
-  {
-    outlet: '自由時報 自由評論網',
-    title: '數B答對率五年一直降，文組考生先穩基本盤：明慧教育創辦人賴森奎解析五年數學B（2026/12/21）',
-    href: 'https://talk.ltn.com.tw/article/breakingnews/5678585',
-    image: 'https://img.ltn.com.tw/Upload/talk/page/800S/2026/12/20/phpJe6IHg.jpg',
-  },
-  {
-    outlet: 'ETtoday 雲論',
-    title: '考場口訣能信嗎？五年學測算給你看，規律最明顯的是數學：明慧教育創辦人賴森奎解析五年學測（2026/12/20）',
-    href: 'https://forum.ettoday.net/news/3291272',
-    image: 'https://cdn2.ettoday.net/images/2742/e2742559.jpg',
-  },
-  {
-    outlet: '工商時報',
-    title: '人機協作新時代 財經新聞更接地氣：明慧教育創辦人賴森奎受訪（2026/12/2）',
-    href: 'https://www.ctee.com.tw/news/20261202700123-439901',
-    image: '/media/ctee-2026-12-02-laisenkui.jpg',
-  },
-  {
-    outlet: '壹電視 NEXT TV',
-    title: '台大碩士生「黃金家教」年收破百萬，家教行程滿檔，學生凌晨2點也要上課！',
-    href: 'https://youtu.be/5OYc3CdTUEQ?si=kp3iLx6QLt60Hm0W',
-    image: 'https://img.youtube.com/vi/5OYc3CdTUEQ/hqdefault.jpg',
-  },
-  {
-    outlet: '1111人力銀行',
-    title: '明慧教育創辦人賴森奎，因家教經驗豐富，受邀分享未來線上教育趨勢',
-    href: 'https://youtu.be/QQ3POug3gwc?si=2YKW_lthl3m05PWm&t=136',
-    image: 'https://img.youtube.com/vi/QQ3POug3gwc/hqdefault.jpg',
-  },
-  {
-    outlet: 'ETtoday 財經雲',
-    title: '台大男擔任家教，一週教13名學生，成績、家教、活動樣樣兼顧，網全跪了',
-    href: 'https://finance.ettoday.net/news/1958005',
-    image: 'https://cdn2.ettoday.net/images/4276/e4276749.jpg',
   },
 ];
 
@@ -214,17 +170,7 @@ const organizationSchema = {
   },
   description: '明慧教育 2025 年由台大校友賴森奎創立。創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。',
   foundingDate: '2025',
-  founders: [
-    {
-      '@type': 'Person',
-      name: '賴森奎',
-      jobTitle: '創辦人',
-      alumniOf: {
-        '@type': 'CollegeOrUniversity',
-        name: '國立臺灣大學',
-      },
-    },
-  ],
+  founders: [founderSchema],
   areaServed: 'TW',
   knowsAbout: ['升學輔導', '科系探索', '海外遊學', '家教媒合'],
 };
@@ -464,18 +410,18 @@ export default function AboutPage() {
       </section>
 
       {/* ── 媒體報導 ───────────────────────────── */}
-      <section className="py-20" style={{ background: 'var(--cream)' }}>
+      <section id="media" className="py-20 scroll-mt-20" style={{ background: 'var(--cream)' }}>
         <div className={inner}>
           <div className="text-center mb-14">
-            <SectionLabel>媒體報導</SectionLabel>
+            <SectionLabel>媒體受訪與專文</SectionLabel>
             <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
-              媒體這樣說我們
+              受訪報導與刊登專文
             </h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {mediaItems.map((item, idx) => (
+            {MEDIA.map((item) => (
               <TrackedLink
-                key={idx}
+                key={item.id}
                 href={item.href}
                 ga={{ event: 'media_click', location: 'card', name: item.outlet }}
                 target="_blank"
@@ -499,13 +445,13 @@ export default function AboutPage() {
                     className="text-[11px] font-semibold tracking-[0.12em] uppercase mb-3 px-2 py-1 self-start"
                     style={{ background: 'var(--accent-dim)', color: 'var(--accent)' }}
                   >
-                    {item.outlet}
+                    {item.outlet}・{item.kind}
                   </span>
                   <p className="font-display font-bold text-base leading-snug flex-grow mb-5" style={{ color: 'var(--navy)' }}>
                     {item.title}
                   </p>
                   <span className="inline-flex items-center gap-1.5 text-xs font-semibold" style={{ color: 'var(--accent)' }}>
-                    閱讀報導
+                    {item.kind === '專文' ? '閱讀專文' : '看報導'}・{item.date}
                     <ExternalLink aria-hidden="true" size={12} className="transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:group-hover:translate-x-0 motion-reduce:group-hover:translate-y-0" />
                   </span>
                 </div>
