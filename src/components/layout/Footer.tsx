@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
+import { COMPANY } from '@/lib/company';
 import { Facebook, Instagram, Youtube, MessageCircle, Mail } from 'lucide-react';
 
 const quickLinks = [
@@ -131,11 +132,12 @@ export default function Footer() {
         {/* Bottom bar */}
         <div
           className="mt-12 pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs"
-          style={{ borderTop: '1px solid rgba(255,255,255,0.06)', color: '#4A5A6A' }}
+          style={{ borderTop: '1px solid rgba(255,255,255,0.06)', color: '#94A3B8' }}
         >
           <span>
             © {new Date().getFullYear()} 明慧教育. All rights reserved.
-            <Link href="/privacy" className="ml-3 underline hover:text-white transition-colors duration-150">隱私權說明</Link>
+            <Link href="/about#company" className="block sm:inline mt-1 sm:mt-0 sm:ml-3 underline hover:text-white transition-colors duration-150">{COMPANY.legalName}・統一編號 {COMPANY.taxId}</Link>
+            <Link href="/privacy" className="inline-block mt-1 sm:mt-0 sm:ml-3 underline hover:text-white transition-colors duration-150">隱私權說明</Link>
           </span>
           <div className="flex items-center gap-2">
             <span className="w-4 h-px" style={{ background: 'var(--accent)', opacity: 0.4 }} aria-hidden="true" />

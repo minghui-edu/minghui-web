@@ -2,7 +2,8 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ChevronRight, ShieldCheck, BookOpen, Tent } from 'lucide-react';
 import { TrackedInternalLink } from '@/components/ui/TrackedLink';
-import { COLUMNS, INTERVIEW_OUTLETS, founderSchema } from '@/lib/media';
+import { COLUMNS, INTERVIEW_OUTLETS } from '@/lib/media';
+import { ORG_ID, WEBSITE_ID, organizationSchema } from '@/lib/org';
 import TestimonialsCarousel from '@/components/home/TestimonialsCarousel';
 import FloatingTestimonials from '@/components/home/FloatingTestimonials';
 import ExamCountdown from '@/components/home/ExamCountdown';
@@ -162,18 +163,9 @@ function ServiceCard({ num, title, desc, cta, href, accentVar, accentBg, accentB
 
 const SHOPEE_SHOP_URL = 'https://shopee.tw/b03502107';
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'EducationalOrganization',
-  '@id': 'https://www.minghuiedu.com/#organization',
-  name: '明慧教育',
-  alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
-  url: 'https://www.minghuiedu.com',
-  logo: 'https://www.minghuiedu.com/logo.svg',
-  description: '明慧教育提供科系探索營隊、海外名校遊學、專業家教媒合、高分筆記與論文顧問服務，幫助學生找到未來的方向。旗下品牌 DELC 台大科系探索營由明慧教育主辦。',
-  foundingDate: '2025',
-  areaServed: 'TW',
-  founder: founderSchema,
+// 評分只放首頁，因為首頁看得到這個數字
+const homeOrganizationSchema = {
+  ...organizationSchema,
   aggregateRating: {
     '@type': 'AggregateRating',
     ratingValue: '4.9',
@@ -182,44 +174,16 @@ const organizationSchema = {
     ratingCount: '500',
     description: '蝦皮賣場 500 則買家評價，平均 4.9 星',
   },
-  sameAs: [
-    'https://www.instagram.com/minghuiedu',
-    'https://www.threads.com/@minghuiedu',
-    'https://www.youtube.com/@gotontu4507',
-    'https://lin.ee/OPD3JbH',
-    SHOPEE_SHOP_URL,
-  ],
-  brand: {
-    '@type': 'Brand',
-    name: 'DELC 台大科系探索營',
-    alternateName: ['DELC', 'DELC 科系探索營', 'Discover, Explore, Learn, Create'],
-    url: 'https://www.minghuiedu.com/exploration',
-    sameAs: [
-      'https://www.facebook.com/delc2022',
-      'https://www.instagram.com/delc_2022',
-    ],
-  },
-  contactPoint: [
-    {
-      '@type': 'ContactPoint',
-      email: 'timy@minghuiedu.com',
-      contactType: 'customer service',
-      availableLanguage: 'Chinese',
-    },
-    {
-      '@type': 'ContactPoint',
-      url: 'https://lin.ee/OPD3JbH',
-      contactType: 'customer service',
-      contactOption: 'LINE 官方帳號',
-      availableLanguage: 'Chinese',
-    },
-  ],
 };
 
 const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
+  '@id': WEBSITE_ID,
   name: '明慧教育',
+  alternateName: ['Minghui Education', 'minghuiedu.com'],
+  inLanguage: 'zh-TW',
+  publisher: { '@id': ORG_ID },
   url: 'https://www.minghuiedu.com',
 };
 
@@ -268,7 +232,7 @@ export default async function HomePage() {
   const carouselItems = textMapped.length > 0 ? textMapped : undefined;
   return (
     <div>
-      <JsonLd data={[organizationSchema, websiteSchema]} />
+      <JsonLd data={[homeOrganizationSchema, websiteSchema]} />
 
       {/* ── Hero ──────────────────────────────── */}
       <section data-section="hero"

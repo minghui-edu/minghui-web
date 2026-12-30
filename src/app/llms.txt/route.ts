@@ -1,5 +1,7 @@
 import { sanityClient } from '@/lib/sanity/client';
 import { TOOLS, bookLabel } from '@/lib/tools/defs';
+import { COLUMNS, INTERVIEWS } from '@/lib/media';
+import { COMPANY } from '@/lib/company';
 
 /** 給 AI 讀的網站說明（https://llmstxt.org）。營隊、筆記、文章由 Sanity 自動帶入，其餘照官網現有內容。 */
 export const revalidate = 3600;
@@ -59,6 +61,15 @@ export async function GET() {
     ''
   );
 
+  L.push('## 公司資料', '');
+  L.push(
+    `- 公司名稱：${COMPANY.legalName}；統一編號：${COMPANY.taxId}；設立日期：${COMPANY.foundedText}；所在地：${COMPANY.region}；負責人：賴森奎`,
+    '- 12 年教學經驗是創辦人個人年資（2014 年起），公司於 2025 年登記',
+    '- DELC 台大科系探索營是明慧教育旗下品牌，由明慧教育主辦，不是台大校方主辦',
+    `- [公司資料與常見疑問](${BASE}/about#company)`,
+    ''
+  );
+
   L.push('## 服務', '');
   for (const a of activities) {
     const meta = [
@@ -105,6 +116,13 @@ export async function GET() {
     ''
   );
 
+  L.push('### 創辦人刊登的專文', '');
+  for (const m of COLUMNS) L.push(`- ${m.outlet}（${m.date}）：[${m.title}](${m.href})`);
+  L.push('', '### 受訪與報導', '');
+  for (const m of INTERVIEWS) L.push(`- ${m.outlet}（${m.date}）：[${m.title}](${m.href})`);
+  L.push('', '### 公開研究資料', '');
+  L.push(`- [學測答案分布研究](${BASE}/press)：分析五年學測六科 970 道選擇題，論文與圖表開放引用`, '');
+
   L.push('## 常見問題', '');
   L.push('- 科系探索營隊是什麼？透過課程體驗、主題活動、案例討論與互動任務，幫助學生了解不同科系的內容與未來方向。');
   L.push('- 參加營隊可以用在學習歷程備審嗎？可以。明慧教育的營隊有正式活動記錄與證書，可作為課外活動的佐證資料。');
@@ -126,7 +144,7 @@ export async function GET() {
   L.push('- 官方 LINE：@minghuiedu（https://lin.ee/OPD3JbH）');
   L.push('- Email：timy@minghuiedu.com');
   L.push(`- 官網：${BASE}`);
-  L.push('- Instagram：https://www.instagram.com/delc_2022', '- Facebook：https://www.facebook.com/delc2022', '');
+  L.push('- 明慧教育 Instagram：https://www.instagram.com/minghuiedu', '- 明慧教育 Facebook：https://www.facebook.com/p/%E6%98%8E%E6%85%A7%E6%95%99%E8%82%B2-MinghuiEdu-61550710400929/', '- DELC Instagram：https://www.instagram.com/delc_2022', '- DELC Facebook：https://www.facebook.com/delc2022', '');
 
   return new Response(L.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'public, max-age=3600' },

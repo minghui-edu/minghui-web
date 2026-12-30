@@ -3,7 +3,9 @@ import Image from 'next/image';
 import { CheckCircle, Facebook, Instagram, Youtube, MessageCircle, Target, TrendingUp, Compass, ExternalLink } from 'lucide-react';
 import { TrackedLink } from '@/components/ui/TrackedLink';
 import { JsonLd } from '@/components/JsonLd';
-import { MEDIA, founderSchema } from '@/lib/media';
+import { MEDIA } from '@/lib/media';
+import { COMPANY } from '@/lib/company';
+import { organizationSchema } from '@/lib/org';
 
 export const metadata: Metadata = {
   title: '關於明慧教育',
@@ -142,38 +144,38 @@ const socials = [
   { href: 'https://www.youtube.com/@gotontu4507', label: '明慧教育 YouTube 頻道', icon: Youtube, handle: 'YouTube 頻道' },
 ];
 
-/* ─── Structured Data ───────────────────────── */
+const companyFacts: { label: string; value: string }[] = [
+  { label: '公司名稱', value: COMPANY.legalName },
+  { label: '統一編號', value: COMPANY.taxId },
+  { label: '設立日期', value: COMPANY.foundedText },
+  { label: '負責人', value: '賴森奎' },
+  { label: '所在地', value: COMPANY.region },
+  { label: '旗下品牌', value: 'DELC 台大科系探索營' },
+];
 
-const organizationSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'Organization',
-  '@id': 'https://www.minghuiedu.com/#organization',
-  name: '明慧教育',
-  alternateName: ['Minghui Education', '明慧教育 Minghui Education'],
-  sameAs: [
-    'https://www.instagram.com/minghuiedu',
-    'https://www.threads.com/@minghuiedu',
-    'https://www.youtube.com/@gotontu4507',
-    'https://lin.ee/OPD3JbH',
-    'https://shopee.tw/b03502107',
-  ],
-  brand: {
-    '@type': 'Brand',
-    name: 'DELC 台大科系探索營',
-    url: 'https://www.minghuiedu.com/exploration',
-    sameAs: ['https://www.facebook.com/delc2022', 'https://www.instagram.com/delc_2022'],
+const ftv = MEDIA.find((m) => m.id === 'ftv');
+
+const companyFaqs: { q: string; a: string; link?: { href: string; label: string } }[] = [
+  {
+    q: '公司 2025 年成立，12 年教學經驗怎麼算？',
+    a: '12 年是創辦人賴森奎個人的教學年資，從 2014 年開始教學算起。公司是 2025 年才正式登記。民視 2021 年 4 月採訪他時，報導就寫到他從高三開始當家教，資歷超過 6 年。',
+    link: ftv && { href: ftv.href, label: '看民視 2021 年的報導' },
   },
-  url: 'https://www.minghuiedu.com',
-  logo: {
-    '@type': 'ImageObject',
-    url: 'https://www.minghuiedu.com/logo.png',
+  {
+    q: '明慧教育和 DELC 是什麼關係？',
+    a: 'DELC 是明慧教育旗下的科系探索營品牌，2022 年由賴森奎創立，目前由明慧教育主辦。',
   },
-  description: '明慧教育 2025 年由台大校友賴森奎創立。創辦人賴森奎 12 年家教與教學生涯中，教過的學生有 120 多位錄取世界前 100 名校。',
-  foundingDate: '2025',
-  founders: [founderSchema],
-  areaServed: 'TW',
-  knowsAbout: ['升學輔導', '科系探索', '海外遊學', '家教媒合'],
-};
+  {
+    q: 'DELC 台大科系探索營是台大校方主辦的嗎？',
+    a: '不是。主辦單位是明慧教育，活動地點在台大及周邊，由各科系的學長姐分享。',
+  },
+  {
+    q: '怎麼確認找到的是這一家明慧教育？',
+    a: `名稱相近的單位不少，請認明公司名稱「${COMPANY.legalName}」與統一編號 ${COMPANY.taxId}，可以在經濟部商工登記公示資料查到。官網是 www.minghuiedu.com，官方 LINE 是 @minghuiedu。`,
+  },
+];
+
+/* ─── Structured Data ───────────────────────── */
 
 const webPageSchema = {
   '@context': 'https://schema.org',
@@ -404,6 +406,48 @@ export default function AboutPage() {
                   );
                 })}
               </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── 公司資料 ───────────────────────────── */}
+      <section id="company" className="pb-20 scroll-mt-20" style={{ background: 'var(--surface)' }}>
+        <div className={inner}>
+          <div className="text-center mb-12">
+            <SectionLabel>公司資料</SectionLabel>
+            <h2 className="font-display font-bold text-3xl md:text-4xl" style={{ color: 'var(--navy)' }}>
+              公司資料與常見疑問
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 lg:gap-12">
+            <dl className="lg:col-span-2 self-start" style={{ border: '1px solid var(--border)', borderTop: '3px solid var(--accent)' }}>
+              {companyFacts.map(({ label, value }, i) => (
+                <div key={label} className="flex gap-4 px-6 py-4 text-base" style={i ? { borderTop: '1px solid var(--border)' } : undefined}>
+                  <dt className="w-20 shrink-0" style={{ color: 'var(--muted)' }}>{label}</dt>
+                  <dd className="font-semibold" style={{ color: 'var(--navy)' }}>{value}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="lg:col-span-3 space-y-7">
+              {companyFaqs.map(({ q, a, link }) => (
+                <div key={q}>
+                  <h3 className="font-bold text-lg mb-2" style={{ color: 'var(--navy)' }}>{q}</h3>
+                  <p className="text-base leading-relaxed" style={{ color: 'var(--muted)' }}>{a}</p>
+                  {link && (
+                    <TrackedLink
+                      href={link.href}
+                      ga={{ event: 'media_click', location: 'about_company', name: '民視新聞' }}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-block mt-2 text-base font-semibold underline underline-offset-4"
+                      style={{ color: 'var(--accent)' }}
+                    >
+                      {link.label}
+                    </TrackedLink>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
         </div>

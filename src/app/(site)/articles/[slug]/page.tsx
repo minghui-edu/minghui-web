@@ -17,6 +17,7 @@ import { ARTICLE_BUY_NOTES, ArticleActions, getArticleActions, splitForActions, 
 import { NewsletterSignup } from '@/components/NewsletterSignup';
 import { JsonLd } from '@/components/JsonLd';
 import { COLUMNS, INTERVIEW_OUTLETS, founderSchema, mediaForArticle } from '@/lib/media';
+import { ORG_ID, organizationSchema } from '@/lib/org';
 
 export const revalidate = 86400; // 一天重新產生一次；後台改內容時由 /api/revalidate 立即更新
 
@@ -274,7 +275,8 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         ...(authorUrl && { url: `${BASE_URL}${authorUrl}` }),
         ...(isFounder && founderSchema),
       },
-      publisher: { '@type': 'Organization', name: '明慧教育', url: BASE_URL },
+      publisher: { '@type': 'Organization', '@id': ORG_ID, name: '明慧教育', url: BASE_URL, logo: organizationSchema.logo },
+      inLanguage: 'zh-TW',
       mainEntityOfPage: url,
     },
     {
