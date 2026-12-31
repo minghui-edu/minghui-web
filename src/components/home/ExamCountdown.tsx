@@ -63,7 +63,7 @@ const PHASES: Phase[] = [
   {
     until: '2027-01-21',
     title: '調作息，確認考場規則',
-    tip: '起床時間對齊考試時間，准考證、文具和考場規則提前確認。',
+    tip: '起床時間對齊考試時間，應試有效證件正本、文具和考場規則提前確認。',
     links: [
       { href: '/articles/gsat-final-week', label: '學測前一週清單' },
       { href: '/articles/gsat-exam-day-rules', label: '考場規則與入場時間' },
