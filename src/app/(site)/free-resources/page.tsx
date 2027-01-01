@@ -91,6 +91,12 @@ const AFTER_GSAT_ITEMS: PdfItem[] = [
 const WEB_ITEMS: WebItem[] = [
   {
     tag: '數學A',
+    title: '學測數學A 考前 12 個掉分點（PDF）',
+    desc: '從三次聯合模考的常錯題整理出來，每點附正確做法和 30 秒自測題，共 8 頁，直接下載。',
+    href: '/free/gsat-math-a-12-mistakes.pdf',
+  },
+  {
+    tag: '數學A',
     title: '數學A 免費模擬考 4 份',
     desc: '全範圍第 1、2 回加第一、二冊分冊卷，寫完輸入答案就拿到得分率和補強方向報告。',
     href: '/mock-exam',
